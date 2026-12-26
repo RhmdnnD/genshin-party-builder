@@ -1,5 +1,5 @@
 import { seasonState, type GameData } from '../data'
-import type { Boss, Element, Mode, Reaction } from '../shared/schema'
+import { ELEMENTS, type Boss, type Element, type Mode, type Reaction } from '../shared/schema'
 import type { PureTeam } from './expand'
 
 /** tier: 2 cocok, 1 cukup, 0 kurang. fine: nilai rinci untuk memutus seri. */
@@ -13,11 +13,14 @@ export type FitContext = {
 }
 
 const NEUTRAL: Fit = { tier: 1, fine: 0 }
-const SWIRLABLE: Element[] = ['Pyro', 'Hydro', 'Electro', 'Cryo']
+/** Himpunan elemen sebagai bit, karena dihitung untuk ribuan tim per bos. */
+const BIT = Object.fromEntries(ELEMENTS.map((e, i) => [e, 1 << i])) as Record<Element, number>
+const maskOf = (...elements: Element[]) => elements.reduce((mask, e) => mask | BIT[e], 0)
+const SWIRLABLE = maskOf('Pyro', 'Hydro', 'Electro', 'Cryo')
 
-const pair = (a: Element, b: Element) => (e: Set<Element>) => e.has(a) && e.has(b)
-const withAny = (a: Element) => (e: Set<Element>) => e.has(a) && SWIRLABLE.some(s => e.has(s))
-const REACTIONS: Record<Reaction, (elements: Set<Element>) => boolean> = {
+const pair = (a: Element, b: Element) => (mask: number) => (mask & BIT[a]) > 0 && (mask & BIT[b]) > 0
+const withAny = (a: Element) => (mask: number) => (mask & BIT[a]) > 0 && (mask & SWIRLABLE) > 0
+const REACTIONS: Record<Reaction, (mask: number) => boolean> = {
   Vaporize: pair('Pyro', 'Hydro'),
   Melt: pair('Pyro', 'Cryo'),
   Freeze: pair('Hydro', 'Cryo'),
@@ -37,13 +40,23 @@ export function eligibleForIt(id: string, data: GameData): boolean {
   return guests.includes(id) || (element !== undefined && elements.includes(element))
 }
 
-function fitBoss(team: FitTeam, boss: Boss, data: GameData): Fit {
-  const elementOf = (id: string) => data.characters.get(id)!.element
-  const elements = new Set(team.members.map(elementOf))
-  const fine = boss.favoredElements.filter(e => elements.has(e)).length
-    + boss.favoredReactions.filter(r => REACTIONS[r](elements)).length
-  if (boss.resistedElements.includes(elementOf(team.mainId))) return { tier: 0, fine }
-  return { tier: fine > 0 ? 2 : 1, fine }
+/** Nilai hanya bergantung pada elemen tim dan elemen karakter utama, jadi cukup dihitung sekali per pasangan. */
+function createBossFit(boss: Boss, data: GameData): (team: FitTeam) => Fit {
+  const bits = new Map([...data.characters].map(([id, c]) => [id, BIT[c.element]]))
+  const resisted = maskOf(...boss.resistedElements)
+  const cache = new Map<number, Fit>()
+  return ({ members: [a, b, c, d], mainId }) => {
+    const mask = bits.get(a)! | bits.get(b)! | bits.get(c)! | bits.get(d)!
+    const main = bits.get(mainId)!
+    const key = mask * 1024 + main
+    let fit = cache.get(key)
+    if (!fit) {
+      const fine = boss.favoredElements.filter(e => mask & BIT[e]).length
+        + boss.favoredReactions.filter(r => REACTIONS[r](mask)).length
+      cache.set(key, (fit = { tier: main & resisted ? 0 : fine > 0 ? 2 : 1, fine }))
+    }
+    return fit
+  }
 }
 
 /** Membagi nilai menjadi tiga tingkat memakai batas dari semua tim KQM. */
@@ -74,7 +87,8 @@ export function createFit(mode: Mode, data: GameData, all: FitTeam[], today: str
   }
   if (seasonState(data.season[mode], today) !== 'active') return { mode, stale: true, fit: () => NEUTRAL }
   if (mode === 'so') {
-    return { mode, stale: false, fit: (team, boss = 0) => fitBoss(team, data.season.so.bosses[boss]!, data) }
+    const bosses = data.season.so.bosses.map(boss => createBossFit(boss, data))
+    return { mode, stale: false, fit: (team, boss = 0) => bosses[boss]!(team) }
   }
   return {
     mode, stale: false,

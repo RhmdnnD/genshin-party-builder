@@ -1,0 +1,140 @@
+import type { GameData } from '../data'
+import { patchesBehind } from '../shared/versions'
+import { personOf, teamKey, type Source } from './expand'
+import type { Fit } from './fit'
+import type { Team } from './substitute'
+
+export type RankedTeam = Team & { fit: Fit; hasStar: boolean; staleGuide: boolean; score: number }
+
+const MAX_PATCHES_BEHIND = 8
+const MAX_AGE_DAYS = 336
+/** Tim susunan sendiri selalu di bawah tim KQM dengan pengganti (maksimal 3 pengganti). */
+const AUTO_PENALTY = 4
+
+const BEAM = 200
+const POOL_TOP = 150
+const POOL_PER_MAIN = 3
+/** Lanjutan yang dicoba per keadaan. Pool terurut, jadi yang pertama cocok selalu yang terbaik. */
+const BRANCH = 40
+
+const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000
+
+/** Tim dianggap lama hanya jika semua panduan asalnya lama. */
+export function isStale(sources: Source[], current: string, today: string): boolean {
+  return sources.length > 0 && sources.every(s =>
+    s.version ? patchesBehind(s.version, current) > MAX_PATCHES_BEHIND : daysBetween(s.modified, today) > MAX_AGE_DAYS)
+}
+
+/**
+ * Satu angka yang digitnya adalah urutan prioritas: bintang, tingkat, pengganti, umur panduan, nilai rinci.
+ * Setiap digit cukup lebar untuk jumlah empat tim, jadi nilai set cukup dijumlahkan.
+ */
+function scoreOf(star: boolean, fit: Fit, substitutions: number, stale: boolean): number {
+  let score = Number(star)
+  score = score * 9 + fit.tier
+  score = score * 17 + (AUTO_PENALTY - Math.min(substitutions, AUTO_PENALTY))
+  score = score * 5 + Number(!stale)
+  return score + fit.fine / 1024
+}
+/** Lebih besar dari nilai satu set penuh, supaya set yang lebih lengkap selalu menang. */
+const FILLED = 5 * 9 * 17 * 5
+
+/** Bagian nilai yang tidak bergantung pada bos, jadi cukup dihitung sekali per tim. */
+type Traits = { team: Team; hasStar: boolean; staleGuide: boolean; substitutions: number }
+
+export function createTraits(starred: Set<string>, data: GameData, today: string): (team: Team) => Traits {
+  const cache = new Map<string, boolean>()
+  const staleSource = (source: Source) => {
+    let stale = cache.get(source.slug)
+    if (stale === undefined) cache.set(source.slug, (stale = isStale([source], data.currentVersion, today)))
+    return stale
+  }
+  return team => ({
+    team,
+    hasStar: team.members.some(id => starred.has(id)),
+    staleGuide: team.sources.length > 0 && team.sources.every(staleSource),
+    substitutions: team.origin === 'auto' ? AUTO_PENALTY : team.substitutions.length,
+  })
+}
+
+const scoreTraits = (t: Traits, fit: Fit) => scoreOf(t.hasStar, fit, t.substitutions, t.staleGuide)
+
+/**
+ * Tim terurut untuk satu slot, dipangkas menjadi yang terbaik ditambah wakil setiap karakter utama.
+ * Nilai seri tidak menambah isi pool: urutan masukan sudah tetap, jadi potongannya pun tetap.
+ * Objek hasil baru dibuat setelah dipangkas karena calonnya ribuan.
+ */
+export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null): RankedTeam[] {
+  const scored: { traits: Traits; fit: Fit; score: number }[] = []
+  for (const t of traits) {
+    const value = fit(t.team)
+    if (value) scored.push({ traits: t, fit: value, score: scoreTraits(t, value) })
+  }
+  scored.sort((a, b) => b.score - a.score)
+  const perMain = new Map<string, number>()
+  return scored
+    .filter(({ traits: { team } }, i) => {
+      const seen = perMain.get(team.mainId) ?? 0
+      perMain.set(team.mainId, seen + 1)
+      return i < POOL_TOP || seen < POOL_PER_MAIN
+    })
+    .map(s => ({ ...s.traits.team, fit: s.fit, hasStar: s.traits.hasStar, staleGuide: s.traits.staleGuide, score: s.score }))
+    .sort(compareTeams)
+}
+
+export function rankTeam(team: Team, fit: Fit, starred: Set<string>, data: GameData, today: string): RankedTeam {
+  const traits = createTraits(starred, data, today)(team)
+  return { ...team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score: scoreTraits(traits, fit) }
+}
+
+/** Negatif berarti `a` lebih dulu. */
+export function compareTeams(a: RankedTeam, b: RankedTeam): number {
+  if (a.score !== b.score) return b.score - a.score
+  const [ka, kb] = [teamKey(a.members), teamKey(b.members)]
+  return ka < kb ? -1 : ka > kb ? 1 : 0
+}
+
+type Candidate = { team: RankedTeam; people: number[] }
+type State = { picks: (RankedTeam | null)[]; people: number[]; value: number }
+
+/** Memilih satu tim per pool tanpa karakter yang sama. Setiap pool harus sudah terurut. */
+export function chooseSet(pools: RankedTeam[][]): (RankedTeam | null)[] {
+  const numbers = new Map<string, number>()
+  const numberOf = (id: string) => {
+    const person = personOf(id)
+    if (!numbers.has(person)) numbers.set(person, numbers.size)
+    return numbers.get(person)!
+  }
+  const candidates = new Map<RankedTeam[], Candidate[]>()
+  for (const pool of pools) {
+    if (!candidates.has(pool)) candidates.set(pool, pool.map(team => ({ team, people: team.members.map(numberOf) })))
+  }
+
+  const used = new Uint8Array(numbers.size)
+  let states: State[] = [{ picks: [], people: [], value: 0 }]
+  pools.forEach((pool, level) => {
+    const isLast = level === pools.length - 1
+    const limit = level === 0 ? Infinity : isLast ? 1 : BRANCH
+    // Lanjutan disimpan ringkas dulu; keadaan lengkap hanya dibuat untuk yang bertahan.
+    const next: { from: State; pick: Candidate | null; value: number }[] = []
+    for (const from of states) {
+      for (const p of from.people) used[p] = 1
+      let found = 0
+      for (const pick of candidates.get(pool)!) {
+        const [a, b, c, d] = pick.people as [number, number, number, number]
+        if (used[a] || used[b] || used[c] || used[d]) continue
+        next.push({ from, pick, value: from.value + FILLED + pick.team.score })
+        if (++found >= limit) break
+      }
+      next.push({ from, pick: null, value: from.value })
+      for (const p of from.people) used[p] = 0
+    }
+    next.sort((a, b) => b.value - a.value)
+    states = (level === 0 ? next : next.slice(0, BEAM)).map(({ from, pick, value }) => ({
+      picks: [...from.picks, pick?.team ?? null],
+      people: pick ? [...from.people, ...pick.people] : from.people,
+      value,
+    }))
+  })
+  return states[0]!.picks
+}

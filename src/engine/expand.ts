@@ -19,7 +19,7 @@ export type PureTeam = {
 
 const MAX_GENERIC_SLOTS = 2
 /** Pengisi per slot umum. Tanpa batas ini data nyata menghasilkan hampir 200 ribu tim. */
-const MAX_FILLERS = 5
+const MAX_FILLERS = 4
 
 export const isTraveler = (id: string) => id.startsWith('traveler-')
 /** Semua elemen Traveler adalah satu orang. */
@@ -36,8 +36,13 @@ function indexOf(id: string): number {
 
 /** Sama seperti teamKey, tetapi berupa angka karena dihitung puluhan ribu kali per klik. */
 function numericKey([a, b, c, d]: Members): number {
-  const sorted = [indexOf(a), indexOf(b), indexOf(c), indexOf(d)].sort((x, y) => x - y) as [number, number, number, number]
-  return ((sorted[0] * 1024 + sorted[1]) * 1024 + sorted[2]) * 1024 + sorted[3]
+  const [i, j, k, l] = [indexOf(a), indexOf(b), indexOf(c), indexOf(d)]
+  const [lowA, highA] = i < j ? [i, j] : [j, i]
+  const [lowB, highB] = k < l ? [k, l] : [l, k]
+  const [first, x] = lowA < lowB ? [lowA, lowB] : [lowB, lowA]
+  const [y, last] = highA < highB ? [highA, highB] : [highB, highA]
+  const [second, third] = x < y ? [x, y] : [y, x]
+  return ((first * 1024 + second) * 1024 + third) * 1024 + last
 }
 
 export type Filling = { id: string; generic: boolean; cons?: string }
@@ -114,22 +119,30 @@ export function topFillings(fillings: Filling[], starred: Set<string>, data: Gam
 /** Semua kombinasi pengisi slot tanpa orang yang sama. */
 export function combine(template: Template, slots: Filling[][]): PureTeam[] {
   const [a, b, c, d] = slots as [Filling[], Filling[], Filling[], Filling[]]
-  const same = (p: Filling, q: Filling) => personOf(p.id) === personOf(q.id)
+  const same = (p: Filling, q: Filling) => p.id === q.id || (isTraveler(p.id) && isTraveler(q.id))
   const teams: PureTeam[] = []
-  for (const w of a) for (const x of b) for (const y of c) for (const z of d) {
-    if (same(w, x) || same(w, y) || same(w, z) || same(x, y) || same(x, z) || same(y, z)) continue
-    const picks = [w, x, y, z]
-    const members: Members = [w.id, x.id, y.id, z.id]
-    teams.push({
-      templateId: template.id,
-      members,
-      mainId: members[template.mainSlot]!,
-      name: template.name,
-      generic: picks.map(p => p.generic),
-      labels: template.labels,
-      conditions: picks.flatMap(p => (p.cons ? [{ id: p.id, cons: p.cons }] : [])),
-      sources: [template.source],
-    })
+  const sources = [template.source]
+  for (const w of a) for (const x of b) {
+    if (same(w, x)) continue
+    for (const y of c) {
+      if (same(w, y) || same(x, y)) continue
+      for (const z of d) {
+        if (same(w, z) || same(x, z) || same(y, z)) continue
+        const members: Members = [w.id, x.id, y.id, z.id]
+        const conditions: PureTeam['conditions'] = []
+        for (const { id, cons } of [w, x, y, z]) if (cons) conditions.push({ id, cons })
+        teams.push({
+          templateId: template.id,
+          members,
+          mainId: members[template.mainSlot]!,
+          name: template.name,
+          generic: [w.generic, x.generic, y.generic, z.generic],
+          labels: template.labels,
+          conditions,
+          sources,
+        })
+      }
+    }
   }
   return teams
 }

@@ -1,0 +1,127 @@
+import { seasonState, type GameData } from '../data'
+import type { Mode } from '../shared/schema'
+import { createTeamBook, isTraveler, personOf, type Members, type TeamBook } from './expand'
+import { createFit, eligibleForIt, explorationScore, type FitContext } from './fit'
+import { findAlmostTeams, type AlmostTeam } from './missing'
+import { chooseSet, compareTeams, createTraits, rankPool, rankTeam, type RankedTeam } from './rank'
+import { buildTeams, type Team } from './substitute'
+
+export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string }
+export type Result = {
+  slots: { label: string; team: RankedTeam | null }[]
+  alternatives: RankedTeam[]
+  nearlyComplete: AlmostTeam[]
+  seasonStale: boolean
+  itEligible: number | null
+}
+export type Engine = {
+  data: GameData
+  book: TeamBook
+  /** Karakter yang boleh dipakai di mode ini, tanpa ID yang tidak dikenal. */
+  usable(req: Request): Set<string>
+  fit(req: Request): FitContext
+  recommend(req: Request): Result
+}
+
+const ALTERNATIVES: Record<Mode, number> = { sa: 3, so: 0, it: 0, exploration: 2 }
+const MAX_NEARLY_COMPLETE = 5
+const AUTO_CANDIDATES = 12
+const GOOD_SUSTAIN = 2
+
+function slotLabels(mode: Mode, data: GameData): string[] {
+  if (mode === 'so') return data.season.so.bosses.map(b => b.name)
+  if (mode === 'exploration') return ['Tim utama']
+  return Array.from({ length: mode === 'sa' ? 2 : 4 }, (_, i) => `Tim ${i + 1}`)
+}
+
+/** Tim exploration yang disusun sendiri dari karakter paling nyaman untuk jelajah. */
+function autoTeams(owned: Set<string>, starred: Set<string>, data: GameData): Team[] {
+  const byScore = [...owned].sort((a, b) =>
+    Number(starred.has(b)) - Number(starred.has(a))
+    || explorationScore(b, data) - explorationScore(a, data) || (a < b ? -1 : 1))
+  const travelers = byScore.filter(isTraveler)
+  const ids = byScore.filter(id => !isTraveler(id) || id === travelers[0]).slice(0, AUTO_CANDIDATES)
+  const sustain = (id: string) => (data.notes[id]?.exploration.sustain ?? 0) >= GOOD_SUSTAIN
+  const needsSustain = ids.some(sustain)
+  const teams: Team[] = []
+  for (let a = 0; a < ids.length; a++)
+    for (let b = a + 1; b < ids.length; b++)
+      for (let c = b + 1; c < ids.length; c++)
+        for (let d = c + 1; d < ids.length; d++) {
+          const members: Members = [ids[a]!, ids[b]!, ids[c]!, ids[d]!]
+          if (needsSustain && !members.some(sustain)) continue
+          teams.push({
+            templateId: 'auto', members, name: null, generic: [], labels: [], conditions: [], sources: [],
+            mainId: members.find(id => data.notes[id]?.roles.includes('dps')) ?? members[0],
+            origin: 'auto', substitutions: [],
+          })
+        }
+  return teams
+}
+
+const shared = (a: RankedTeam, b: RankedTeam) => a.members.filter(m => b.members.includes(m)).length
+
+export function createEngine(data: GameData): Engine {
+  const book = createTeamBook(data)
+  const contexts = new Map<string, FitContext>()
+
+  function fit({ mode, today }: Request): FitContext {
+    const key = `${mode} ${today}`
+    let context = contexts.get(key)
+    if (!context) contexts.set(key, (context = createFit(mode, data, book.all, today)))
+    return context
+  }
+  const itActive = (req: Request) => req.mode === 'it' && seasonState(data.season.it, req.today) === 'active'
+  function usable(req: Request): Set<string> {
+    return new Set(req.owned.filter(id => data.characters.has(id) && (!itActive(req) || eligibleForIt(id, data))))
+  }
+
+  function recommend(req: Request): Result {
+    const owned = usable(req)
+    const starred = new Set(req.starred.filter(id => owned.has(id)))
+    const context = fit(req)
+    const teams = buildTeams(book, owned, starred, data)
+    if (req.mode === 'exploration') teams.push(...autoTeams(owned, starred, data))
+
+    const traits = teams.map(createTraits(starred, data, req.today))
+    const rank = (boss: number) => rankPool(traits, team => context.fit(team, boss))
+
+    const labels = slotLabels(req.mode, data)
+    const isBoss = req.mode === 'so'
+    const firstPool = rank(0)
+    const chosen = chooseSet(labels.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
+    if (!isBoss) chosen.sort((a, b) => (a && b ? compareTeams(a, b) : Number(!a) - Number(!b)))
+
+    const shown = chosen.filter(t => t !== null)
+    const alternatives: RankedTeam[] = []
+    for (const team of firstPool) {
+      if (alternatives.length >= ALTERNATIVES[req.mode]) break
+      if ([...shown, ...alternatives].every(t => shared(t, team) <= 2)) alternatives.push(team)
+    }
+
+    return {
+      slots: labels.map((label, i) => ({ label, team: chosen[i]! })),
+      alternatives,
+      nearlyComplete: shown.length > 0 ? [] : nearlyComplete(owned, starred, req),
+      seasonStale: context.stale,
+      itEligible: itActive(req) ? new Set([...owned].map(personOf)).size : null,
+    }
+  }
+
+  function nearlyComplete(owned: Set<string>, starred: Set<string>, req: Request): AlmostTeam[] {
+    const context = fit(req)
+    return findAlmostTeams(book, owned, starred, data)
+      .flatMap(almost => {
+        const value = context.fit(almost.team)
+        if (!value) return []
+        const team: Team = { ...almost.team, origin: 'kqm', substitutions: [] }
+        return [{ almost, ranked: rankTeam(team, value, starred, data, req.today) }]
+      })
+      .sort((a, b) => compareTeams(a.ranked, b.ranked))
+      .filter(({ ranked }, i, list) => i === 0 || compareTeams(list[i - 1]!.ranked, ranked) !== 0)
+      .slice(0, MAX_NEARLY_COMPLETE)
+      .map(({ almost }) => almost)
+  }
+
+  return { data, book, usable, fit, recommend }
+}
