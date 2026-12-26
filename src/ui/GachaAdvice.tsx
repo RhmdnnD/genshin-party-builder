@@ -75,6 +75,7 @@ export function GachaAdvice({ advice, stars, data }: Props) {
         </List>
       </div>
       <p className="hint">Web ini tidak tahu banner yang sedang berjalan.</p>
+      <p className="hint">Slot bebas seperti Flex pada contoh tim diisi dari karaktermu.</p>
     </section>
   )
 }

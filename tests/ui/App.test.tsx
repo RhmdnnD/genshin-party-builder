@@ -142,3 +142,18 @@ test('sumber data dan keterangan tidak berafiliasi', () => {
   expect(footer.getByRole('link', { name: /YShelper/ })).toBeVisible()
   expect(footer.getByText('Tidak berafiliasi dengan HoYoverse atau KQM.')).toBeVisible()
 })
+
+test('anggota yang kami pilih untuk slot umum disebutkan', () => {
+  show(['xiangling', 'bennett', 'yelan', 'sucrose'])
+  expect(screen.getAllByText(/^Pilihan kami: .*Sucrose \(slot Flex\)/)[0]).toBeVisible()
+  show(huTaoTeam)
+  expect(screen.queryByText(/^Pilihan kami/)).toBeNull()
+})
+
+test('elemen tertulis di kartu tim dan roster, bukan hanya warna', () => {
+  show(huTaoTeam)
+  expect(card('Tim 1').getByText('Pyro')).toBeVisible()
+  expect(card('Tim 1').getAllByText('Geo')).toHaveLength(2)
+  const tile = owned('Hu Tao').closest('li')!
+  expect(within(tile).getByText('Pyro')).not.toHaveClass('sr-only')
+})

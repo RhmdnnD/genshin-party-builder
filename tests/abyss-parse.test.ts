@@ -1,5 +1,5 @@
 import raw from '../src/data/generated/characters.json'
-import { parseAbyss } from '../scripts/abyss-parse'
+import { abyssProblem, parseAbyss } from '../scripts/abyss-parse'
 import { CharacterSchema } from '../src/shared/schema'
 
 const characters = CharacterSchema.array().parse(raw)
@@ -37,3 +37,13 @@ test.each([[{ code: 500 }], [null], [{ ...abyssFixture, result: [] }], [{ ...aby
   'bentuk Abyss yang salah ditolak', value => {
     expect(() => parseAbyss(value, characters)).toThrow()
   })
+
+test('data Abyss yang terpotong ditolak', () => {
+  const data = (n: number) => ({
+    updatedAt: '2026-12-27', gameVersion: '7.3', usage: Object.fromEntries(Array.from({ length: n }, (_, i) => [`c${i}`, 1])),
+  })
+  expect(abyssProblem(data(100), data(1))).toBe('YShelper: karakter turun dari 100 menjadi 1')
+  expect(abyssProblem(data(100), data(89))).not.toBeNull()
+  expect(abyssProblem(data(100), data(90))).toBeNull()
+  expect(abyssProblem(null, data(1))).toBeNull()
+})

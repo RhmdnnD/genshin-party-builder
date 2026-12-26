@@ -18,6 +18,15 @@ function collectRows(value: unknown, rows: z.infer<typeof RowSchema>[] = []) {
   return rows
 }
 
+const MAX_DROP = 0.1
+
+/** Alasan menolak data baru yang terlihat terpotong, atau null jika boleh dipakai. */
+export function abyssProblem(prev: AbyssData | null, next: AbyssData): string | null {
+  if (!prev) return null
+  const [before, after] = [prev, next].map(d => Object.keys(d.usage).length) as [number, number]
+  return after < before * (1 - MAX_DROP) ? `YShelper: karakter turun dari ${before} menjadi ${after}` : null
+}
+
 export function parseAbyss(json: unknown, characters: Character[]): { data: AbyssData; issues: string[] } {
   const response = ResponseSchema.parse(json)
   const rows = collectRows(response.result)

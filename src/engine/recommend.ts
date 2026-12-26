@@ -3,7 +3,7 @@ import type { Mode } from '../shared/schema'
 import { createTeamBook, isTraveler, personOf, type Members, type TeamBook } from './expand'
 import { createFit, eligibleForIt, explorationScore, type Fit, type FitContext } from './fit'
 import { coreOf, findAlmostTeams, type AlmostTeam } from './missing'
-import { chooseSet, compareTeams, createTraits, createRanker, rankPool, type RankedTeam } from './rank'
+import { chooseSet, compareTeams, createTraits, createRanker, findFullerSet, rankPool, type RankedTeam } from './rank'
 import { buildTeams, type Team } from './substitute'
 
 export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string }
@@ -23,7 +23,7 @@ export type Engine = {
   teams(req: Request): Team[]
   /**
    * Peringkat sebuah tim di mode ini. Untuk SO dipakai bos yang paling cocok.
-   * null berarti tim tidak boleh dipakai atau nilainya di bawah `floor`.
+   * null berarti tim tidak boleh dipakai atau kekuatannya di bawah `floor`.
    */
   ranker(req: Request): (team: Team, floor?: number) => RankedTeam | null
   recommend(req: Request): Result
@@ -118,12 +118,17 @@ export function createEngine(data: GameData): Engine {
     const context = fit(req)
 
     const traits = teams(req).map(createTraits(starred, data, req.today))
-    const rank = (boss: number) => rankPool(traits, team => context.fit(team, boss))
+    const rank = (boss: number, top?: number) => rankPool(traits, team => context.fit(team, boss), top)
 
     const labels = slotLabels(req.mode, data)
     const isBoss = req.mode === 'so'
     const firstPool = rank(0)
-    const chosen = chooseSet(labels.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
+    let chosen = chooseSet(labels.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
+    if (chosen.includes(null) && firstPool.length > 0) {
+      const everything = rank(0, Infinity)
+      const pools = labels.map((_, i) => (isBoss && i > 0 ? rank(i, Infinity) : everything))
+      chosen = findFullerSet(pools, chosen) ?? chosen
+    }
     if (!isBoss) chosen.sort((a, b) => (a && b ? compareTeams(a, b) : Number(!a) - Number(!b)))
 
     const shown = chosen.filter(t => t !== null)

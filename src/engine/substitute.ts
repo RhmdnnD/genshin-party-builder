@@ -68,5 +68,5 @@ export function buildTeams(book: TeamBook, owned: Set<string>, starred: Set<stri
     if (slots.some(s => s.length === 0)) return substitute(template, slots, find)
     return combine(template, slots).map(team => ({ ...team, origin: 'kqm', substitutions: [] }))
   })
-  return mergeTeams(teams, t => t.substitutions.length * 10 + countGeneric(t))
+  return mergeTeams(teams, t => t.substitutions.length * 10 + countGeneric(t), t => t.substitutions.map(s => s.replacement).sort().join())
 }

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import type { GameData } from '../data'
-import type { Source } from '../engine/expand'
+import type { PureTeam, Source } from '../engine/expand'
 import { isStale, type RankedTeam } from '../engine/rank'
 import type { Substitution } from '../engine/substitute'
 import { patchIndex } from '../shared/versions'
@@ -20,6 +20,7 @@ export function TeamMembers({ members, missing, starred, data }: MembersProps) {
           <li key={id} data-element={character.element} data-missing={id === missing || undefined}>
             <span className="initials" aria-hidden="true">{initials(character.name)}</span>
             <span className="member-name">{character.name}</span>
+            <span className="element">{character.element}</span>
             {starred.has(id) && <span className="member-star" role="img" aria-label="berbintang">★</span>}
           </li>
         )
@@ -53,9 +54,14 @@ export function GuideLinks({ sources, data, today }: { sources: Source[]; data: 
   )
 }
 
-const describe = (s: Substitution, data: GameData) => (s.generic
-  ? `Slot ${s.missing} diisi ${nameOf(s.replacement, data)}`
-  : `${nameOf(s.missing, data)} belum ada, diganti ${nameOf(s.replacement, data)}`)
+const describe = (s: Substitution, data: GameData) =>
+  `${nameOf(s.missing, data)} belum ada, diganti ${nameOf(s.replacement, data)}`
+
+/** KQM hanya menulis jenis slotnya, misalnya Flex; orangnya kami yang pilih. */
+export function OurPicks({ team, data }: { team: PureTeam; data: GameData }) {
+  const picks = team.members.flatMap((id, i) => (team.generic[i] ? [`${nameOf(id, data)} (slot ${team.labels[i]})`] : []))
+  return picks.length > 0 ? <p className="picks">Pilihan kami: {picks.join(', ')}</p> : null
+}
 
 type Props = {
   label: string
@@ -72,13 +78,14 @@ export function TeamCard({ label, hint, team, showFit, starred, data, today }: P
   let body: ReactNode = <p className="empty">Karakter yang tersisa belum cukup untuk tim ini.</p>
   if (team) {
     const notes = [
-      ...team.substitutions.map(s => describe(s, data)),
+      ...team.substitutions.filter(s => !s.generic).map(s => describe(s, data)),
       ...team.conditions.map(c => `${nameOf(c.id, data)} perlu ${c.cons}`),
     ]
     body = (
       <>
         <TeamMembers members={team.members} starred={starred} data={data} />
         {notes.length > 0 && <ul className="notes">{notes.map(n => <li key={n}>{n}</li>)}</ul>}
+        <OurPicks team={team} data={data} />
         <div className="origin">
           <span className="badge" data-origin={team.origin}>{ORIGINS[team.origin]}</span>
           {showFit && <span>Kecocokan: {TIERS[team.fit.tier]}</span>}

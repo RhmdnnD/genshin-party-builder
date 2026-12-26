@@ -67,6 +67,8 @@ button:hover { border-color: var(--muted); }
 .tile-main { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; padding: 6px 0 6px 8px; cursor: pointer; }
 .tile-main input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .tile-name { font-size: .85rem; line-height: 1.2; overflow-wrap: anywhere; }
+.tile-text { display: grid; min-width: 0; }
+.element { color: var(--el); font-size: .75rem; line-height: 1.2; }
 .tile:not([data-owned]) .tile-name { color: var(--muted); }
 .initials {
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px;
@@ -108,6 +110,7 @@ button:hover { border-color: var(--muted); }
 .member-name { max-width: 100%; font-size: .82rem; line-height: 1.2; overflow-wrap: break-word; }
 .member-star { position: absolute; top: 2px; right: 6px; color: var(--star); }
 .notes { padding: 8px 12px; background: var(--warn-bg); border-radius: 6px; font-size: .88rem; }
+.picks { color: var(--muted); font-size: .85rem; }
 .origin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--muted); font-size: .85rem; }
 .badge { padding: 1px 8px; border: 1px solid currentColor; border-radius: 4px; color: var(--accent); }
 .badge[data-origin='substitute'] { color: var(--star); }

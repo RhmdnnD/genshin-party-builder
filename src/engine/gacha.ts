@@ -1,6 +1,6 @@
 import { countGeneric, teamKey, type PureTeam } from './expand'
 import { coreOf, findAlmostTeams, type AlmostTeam } from './missing'
-import { compareTeams, type RankedTeam } from './rank'
+import { compareTeams, isStronger, type RankedTeam } from './rank'
 import type { Engine, Request } from './recommend'
 import type { Team } from './substitute'
 
@@ -32,24 +32,30 @@ function entryOf<K, V>(map: Map<K, V>, key: K, create: () => V): V {
   return value
 }
 
-/** Tim terbaik setiap bintang saat ini. */
+/** Tim terkuat setiap bintang saat ini. */
 function bestPerStar(teams: Team[], starred: Set<string>, rank: ReturnType<Engine['ranker']>): Map<string, RankedTeam> {
   const best = new Map<string, RankedTeam>()
   for (const team of teams) {
     const stars = team.members.filter(id => starred.has(id))
     if (stars.length === 0) continue
-    const ranked = rank(team, Math.min(...stars.map(id => best.get(id)?.score ?? -Infinity)))
-    if (ranked) for (const id of stars) if (better(ranked, best.get(id))) best.set(id, ranked)
+    const ranked = rank(team, Math.min(...stars.map(id => best.get(id)?.strength ?? -Infinity)))
+    if (ranked) for (const id of stars) {
+      const known = best.get(id)
+      if (!known || ranked.strength > known.strength) best.set(id, ranked)
+    }
   }
   return best
 }
 
-/** Karakter yang memberi tim lebih baik daripada tim terbaik sebuah bintang sekarang. */
+/** Karakter yang memberi tim lebih kuat daripada tim terkuat sebuah bintang sekarang. */
 function strengthen(options: Option[], now: Map<string, RankedTeam>, starred: Set<string>): StarAdvice[] {
   const best = new Map<string, Map<string, RankedTeam>>()
   for (const { missing, ranked } of options)
-    for (const star of ranked.members) {
-      if (!starred.has(star) || !better(ranked, now.get(star))) continue
+    for (const [slot, star] of ranked.members.entries()) {
+      // Bintang yang hanya kita taruh di slot umum bukan bagian dari tim yang disarankan KQM.
+      if (!starred.has(star) || ranked.generic[slot]) continue
+      const current = now.get(star)
+      if (current && !isStronger(ranked, current)) continue
       const byStar = entryOf(best, missing, () => new Map<string, RankedTeam>())
       if (better(ranked, byStar.get(star))) byStar.set(star, ranked)
     }

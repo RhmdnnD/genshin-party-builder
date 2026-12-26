@@ -1,4 +1,4 @@
-import type { GameData } from '../../src/data'
+import { loadGameData, type GameData } from '../../src/data'
 import { adviseGacha } from '../../src/engine/gacha'
 import { createEngine, type Request } from '../../src/engine/recommend'
 import { allIds, makeData, makeGuide } from './fixture'
@@ -117,4 +117,19 @@ test('tim dengan empat anggota yang sama dihitung sekali walau slot umumnya berb
   const yelan = advise({ owned: ['xiangling', 'bennett', 'sucrose'] }, data).unlock[0]!
   expect(yelan).toMatchObject({ id: 'yelan', count: 1 })
   expect(yelan.examples).toHaveLength(1)
+})
+
+test('bintang yang hanya mengisi slot umum tidak dianggap diperkuat', () => {
+  const data = withGuides(makeGuide('bennett', '7.0', ['hu-tao'], ['Bennett — Pyro DPS — Yelan — Zhongli']))
+  const r = advise({ owned: ['bennett', 'hu-tao', 'zhongli'], starred: ['hu-tao'] }, data)
+  expect(r.strengthen).toEqual([])
+  expect(ids(r.unlock)).toEqual(['yelan'])
+})
+
+test('lebih sedikit slot tebakan saja bukan alasan untuk gacha', () => {
+  // Data asli: ketiganya hampir tidak pernah dipakai di SA, tetapi panduannya menyebut keempat anggota.
+  const owned = ('hu-tao xingqiu yelan zhongli bennett xiangling raiden-shogun sucrose kaedehara-kazuha fischl nahida '
+    + 'kuki-shinobu diona jean').split(' ')
+  const r = advise({ owned, starred: ['hu-tao', 'raiden-shogun'] }, loadGameData())
+  for (const id of ['amber', 'yanfei', 'thoma']) expect(ids(r.strengthen)).not.toContain(id)
 })

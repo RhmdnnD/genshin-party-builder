@@ -4,7 +4,8 @@ import { countGeneric, personOf, teamKey, type Source } from './expand'
 import type { Fit } from './fit'
 import type { Team } from './substitute'
 
-export type RankedTeam = Team & { fit: Fit; hasStar: boolean; staleGuide: boolean; score: number }
+export type RankedTeam = Team & { fit: Fit; hasStar: boolean; staleGuide: boolean; score: number; strength: number }
+
 
 const MAX_PATCHES_BEHIND = 8
 const MAX_AGE_DAYS = 336
@@ -18,6 +19,8 @@ const POOL_TOP = 150
 const POOL_PER_MAIN = 3
 /** Lanjutan yang dicoba per keadaan. Pool terurut, jadi yang pertama cocok selalu yang terbaik. */
 const BRANCH = 40
+/** Batas pencarian set yang lebih penuh, supaya tetap di bawah beberapa milidetik. */
+const FULLER_SET_STEPS = 30_000
 
 const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000
 
@@ -68,7 +71,7 @@ const scoreTraits = (t: Traits, fit: Fit) => scoreOf(t.hasStar, fit, t.substitut
  * Nilai seri tidak menambah isi pool: urutan masukan sudah tetap, jadi potongannya pun tetap.
  * Objek hasil baru dibuat setelah dipangkas karena calonnya ribuan.
  */
-export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null): RankedTeam[] {
+export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null, top = POOL_TOP): RankedTeam[] {
   const scored: { traits: Traits; fit: Fit; score: number }[] = []
   for (const t of traits) {
     const value = fit(t.team)
@@ -80,23 +83,40 @@ export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null): Ran
     .filter(({ traits: { team } }, i) => {
       const seen = perMain.get(team.mainId) ?? 0
       perMain.set(team.mainId, seen + 1)
-      return i < POOL_TOP || seen < POOL_PER_MAIN
+      return i < top || seen < POOL_PER_MAIN
     })
     // Urutan akhir sama dengan compareTeams, tetapi kunci seri dihitung sekali per tim.
     .map(s => ({ ...s, key: teamKey(s.traits.team.members) }))
     .sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
-    .map(({ traits: { team, hasStar, staleGuide }, fit, score }) => ({ ...team, fit, hasStar, staleGuide, score }))
+    .map(({ traits, fit, score }) => ({
+      ...traits.team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score, strength: strengthOf(traits, fit),
+    }))
 }
 
-/** Mengembalikan null jika nilainya di bawah `floor`, tanpa membuat objek hasil. */
+/**
+ * Kekuatan tim untuk saran gacha: tingkat, lalu jumlah pengganti, lalu nilai rinci di belakang koma.
+ * Slot umum dan umur panduan hanya mengatur urutan tampil; keduanya tidak membuat tim lebih kuat.
+ */
+const strengthOf = (t: Traits, fit: Fit) =>
+  fit.tier * (AUTO_PENALTY + 1) + AUTO_PENALTY - Math.min(t.substitutions, AUTO_PENALTY) + fit.fine / 1024
+
+/** Nilai rinci harus naik jelas, karena selisih kecil tidak sepadan dengan biaya gacha. */
+const CLEAR_GAIN = 1.1
+export function isStronger(a: RankedTeam, b: RankedTeam): boolean {
+  const [x, y] = [Math.floor(a.strength), Math.floor(b.strength)]
+  return x > y || (x === y && a.fit.fine > b.fit.fine * CLEAR_GAIN)
+}
+
+/** Mengembalikan null jika kekuatannya di bawah `floor`, tanpa membuat objek hasil. */
 export type Ranker = (team: Team, fit: Fit, floor?: number) => RankedTeam | null
 
 export function createRanker(starred: Set<string>, data: GameData, today: string): Ranker {
   const traitsOf = createTraits(starred, data, today)
   return (team, fit, floor = -Infinity) => {
     const traits = traitsOf(team)
-    const score = scoreTraits(traits, fit)
-    return score < floor ? null : { ...team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score }
+    const strength = strengthOf(traits, fit)
+    if (strength < floor) return null
+    return { ...team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score: scoreTraits(traits, fit), strength }
   }
 }
 
@@ -105,6 +125,43 @@ export function compareTeams(a: RankedTeam, b: RankedTeam): number {
   if (a.score !== b.score) return b.score - a.score
   const [ka, kb] = [teamKey(a.members), teamKey(b.members)]
   return ka < kb ? -1 : ka > kb ? 1 : 0
+}
+
+const countTeams = (set: (RankedTeam | null)[]) => set.filter(t => t !== null).length
+
+/**
+ * Mencari set dengan lebih banyak tim daripada `found`, untuk kasus ketika pemangkasan di `chooseSet`
+ * membuang satu-satunya pembagian yang cukup. `pools` harus berisi semua tim. null jika tidak ada.
+ */
+export function findFullerSet(pools: RankedTeam[][], found: (RankedTeam | null)[]): (RankedTeam | null)[] | null {
+  const people = new Map<RankedTeam, string[]>()
+  for (const pool of new Set(pools)) for (const team of pool) people.set(team, team.members.map(personOf))
+  const used = new Set<string>()
+  const picks: (RankedTeam | null)[] = []
+  let steps = 0
+
+  function search(level: number, start: number, skips: number): boolean {
+    if (level === pools.length) return true
+    const pool = pools[level]!
+    // Pool yang sama berarti slotnya setara, jadi urutan lain dari tim yang sama tidak perlu dicoba lagi.
+    for (let i = start; i < pool.length; i++) {
+      if (--steps < 0) return false
+      const ids = people.get(pool[i]!)!
+      if (ids.some(id => used.has(id))) continue
+      ids.forEach(id => used.add(id))
+      picks[level] = pool[i]!
+      if (search(level + 1, pools[level + 1] === pool ? i + 1 : 0, skips)) return true
+      ids.forEach(id => used.delete(id))
+    }
+    picks[level] = null
+    return skips > 0 && search(level + 1, pools[level + 1] === pool ? start : 0, skips - 1)
+  }
+  for (let skips = 0; skips < pools.length - countTeams(found); skips++) {
+    steps = FULLER_SET_STEPS
+    used.clear()
+    if (search(0, 0, skips)) return picks
+  }
+  return null
 }
 
 type Candidate = { team: RankedTeam; people: number[] }

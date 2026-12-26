@@ -8,7 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
 import { AbyssDataSchema, CharacterSchema, KqmDataSchema } from '../src/shared/schema'
-import { parseAbyss } from './abyss-parse'
+import { abyssProblem, parseAbyss } from './abyss-parse'
 import { parseGuide, slugOf } from './kqm-parse'
 import { mergeKqm, type GuideResult } from './sync-merge'
 
@@ -77,6 +77,11 @@ async function syncKqm(): Promise<string[]> {
 
 async function syncAbyss(): Promise<string[]> {
   const { data, issues } = parseAbyss(JSON.parse(await fetchText(ABYSS)), characters)
+  const problem = abyssProblem(readData('abyss.json', AbyssDataSchema), data)
+  if (problem) {
+    console.log('YShelper: DITOLAK')
+    return [problem, ...issues]
+  }
   writeData('abyss.json', AbyssDataSchema.parse(data))
   console.log(`YShelper: versi ${data.gameVersion}, ${Object.keys(data.usage).length} karakter`)
   return issues

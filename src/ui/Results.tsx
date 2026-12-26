@@ -7,7 +7,7 @@ import type { Boss } from '../shared/schema'
 import { GachaAdvice } from './GachaAdvice'
 import { formatDate, namesOf } from './labels'
 import { RESULTS_ID, tabId } from './ModeTabs'
-import { GuideLinks, TeamCard, TeamMembers } from './TeamCard'
+import { GuideLinks, OurPicks, TeamCard, TeamMembers } from './TeamCard'
 
 const MIN_ROSTER = 4
 const VISIONARY_CAST = 22
@@ -91,6 +91,7 @@ export function Results({ engine, req }: { engine: Engine; req: Request }) {
                   {team.name && <span className="team-name">{team.name}</span>}
                 </p>
                 <TeamMembers members={team.members} missing={missing} starred={starred} data={data} />
+                <OurPicks team={team} data={data} />
                 <div className="origin"><GuideLinks sources={team.sources} data={data} today={req.today} /></div>
               </li>
             ))}

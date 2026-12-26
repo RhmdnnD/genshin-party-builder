@@ -173,19 +173,29 @@ export function mergeSources(a: Source[], b: Source[]): Source[] {
   return [...a, ...b.filter(s => !a.some(t => t.slug === s.slug))]
 }
 
-/** Menggabungkan tim dengan anggota sama dan mempertahankan yang nilainya paling kecil. */
-export function mergeTeams<T extends PureTeam>(teams: T[], cost: (team: T) => number): T[] {
+const guessedMembers = (team: PureTeam) => team.members.filter((_, i) => team.generic[i]).sort().join()
+
+/**
+ * Menggabungkan tim dengan anggota sama dan mempertahankan yang nilainya paling kecil.
+ * Nama dan sumber hanya digabung jika kedua barisnya sampai ke tim itu dengan cara yang sama. Panduan yang
+ * baru cocok setelah kita mengisi slot umum atau mengganti anggota tidak memuat tim tersebut.
+ * `basis` membedakan cara itu selain dari pengisi slot umum.
+ */
+export function mergeTeams<T extends PureTeam>(
+  teams: T[], cost: (team: T) => number, basis: (team: T) => string = () => '',
+): T[] {
   const byKey = new Map<number, T>()
   for (const team of teams) {
     const key = numericKey(team.members)
     const known = byKey.get(key)
-    if (!known) byKey.set(key, team)
-    else {
-      const [a, b] = [cost(known), cost(team)]
-      const kept = b < a ? team : known
-      // Nama baris yang diisi slot umum tidak berlaku untuk baris yang menyebut keempat karakternya.
-      const name = kept.name ?? (a === b ? team.name : null)
-      byKey.set(key, { ...kept, name, sources: mergeSources(known.sources, team.sources) })
+    if (!known) {
+      byKey.set(key, team)
+      continue
+    }
+    const [a, b] = [cost(known), cost(team)]
+    if (b < a) byKey.set(key, team)
+    else if (a === b && guessedMembers(known) === guessedMembers(team) && basis(known) === basis(team)) {
+      byKey.set(key, { ...known, name: known.name ?? team.name, sources: mergeSources(known.sources, team.sources) })
     }
   }
   return [...byKey.values()]

@@ -1,5 +1,6 @@
 import { createEngine, type Request } from '../../src/engine/recommend'
 import { personOf } from '../../src/engine/expand'
+import { loadGameData } from '../../src/data'
 import { allIds, makeData } from './fixture'
 
 const engine = createEngine(makeData())
@@ -89,4 +90,15 @@ test('ID yang tidak dikenal diabaikan', () => {
   const owned = ['hu-tao', 'xingqiu', 'zhongli', 'albedo']
   expect(engine.recommend(req('sa', { owned: [...owned, 'hilang'], starred: ['hilang'] })))
     .toEqual(engine.recommend(req('sa', { owned })))
+})
+
+test('IT: set yang lebih penuh ditemukan walau pilihan terbaik menghalanginya', () => {
+  const data = loadGameData()
+  const owned = ('nicole alyosha shenhe kujou-sara neuvillette xingqiu fischl nefer faruzan qiqi mitya diluc kuki-shinobu '
+    + 'mualani dori kamisato-ayato mavuika xilonen mona shikanoin-heizou ororon escoffier jahoda albedo kaedehara-kazuha '
+    + 'kirara ifa kaeya eula ganyu').split(' ').concat([...data.characters.keys()].filter(id => id.startsWith('traveler-')))
+  const { slots } = createEngine(data).recommend({ owned, starred: ['nicole', 'alyosha'], mode: 'it', today: '2027-01-05' })
+  expect(slots.filter(s => s.team)).toHaveLength(4)
+  const people = slots.flatMap(s => s.team!.members).map(personOf)
+  expect(new Set(people).size).toBe(16)
 })

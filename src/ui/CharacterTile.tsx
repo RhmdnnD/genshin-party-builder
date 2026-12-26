@@ -26,9 +26,11 @@ export const CharacterTile = memo(function CharacterTile({ character, owned, sta
           aria-labelledby={`${id}-name`} aria-describedby={`${id}-element`}
         />
         <span className="initials" data-rarity={rarity} aria-hidden="true">{initials(name)}</span>
-        <span className="tile-name" id={`${id}-name`}>{name}</span>
+        <span className="tile-text">
+          <span className="tile-name" id={`${id}-name`}>{name}</span>
+          <span className="element" id={`${id}-element`}>{element}</span>
+        </span>
       </label>
-      <span className="sr-only" id={`${id}-element`}>{element}</span>
       <button
         type="button" className="star" aria-pressed={starred} aria-label={`Prioritaskan ${name}`}
         title={`Prioritaskan ${name}`} onClick={() => onStar(character.id)}

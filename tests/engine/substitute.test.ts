@@ -77,3 +77,16 @@ test('baris bernama tanpa slot umum tidak meminjam nama dari baris berslot umum'
   const owned = new Set(['hu-tao', 'xingqiu', 'zhongli', 'albedo'])
   expect(buildTeams(createTeamBook(data), owned, new Set(), data)[0]!.name).toBeNull()
 })
+
+test('panduan yang tidak memuat tim itu tidak ikut menjadi sumber', () => {
+  const data = makeData({ kqm: { updatedAt: '2026-12-26', guides: [
+    makeGuide('hu-tao', '4.0', [], ['Hu Tao — Xingqiu — Zhongli — Sucrose']),
+    // Mencapai empat orang yang sama hanya lewat pengganti.
+    makeGuide('xingqiu', '7.2', [], ['Hu Tao — Xingqiu — Zhongli — Kazuha']),
+    // Mencapainya hanya karena slot Flex kita isi Sucrose.
+    makeGuide('zhongli', '7.1', ['sucrose'], ['Hu Tao — Xingqiu — Zhongli — Flex']),
+  ] } })
+  const teams = buildTeams(createTeamBook(data), new Set(['hu-tao', 'xingqiu', 'zhongli', 'sucrose']), new Set(), data)
+  expect(teams).toHaveLength(1)
+  expect(teams[0]!.sources.map(s => s.slug)).toEqual(['hu-tao-quickguide'])
+})
