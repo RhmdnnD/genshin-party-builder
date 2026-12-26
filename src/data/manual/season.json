@@ -1,0 +1,18 @@
+{
+  "so": {
+    "start": "2026-12-23",
+    "end": "2027-01-26",
+    "bosses": [
+      { "name": "Chimeric Shellspinner", "favoredElements": ["Cryo"], "favoredReactions": [], "resistedElements": [] },
+      { "name": "Guardian Blade of Drifting Snow", "favoredElements": ["Pyro"], "favoredReactions": ["Superconduct", "Melt"], "resistedElements": [] },
+      { "name": "Battle-Hardened Glacial Wolf", "favoredElements": [], "favoredReactions": ["Swirl"], "resistedElements": [] }
+    ]
+  },
+  "it": {
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "elements": ["Electro", "Cryo", "Anemo"],
+    "opening": ["yae-miko", "beidou", "sandrone", "charlotte", "yumemizuki-mizuki", "jahoda"],
+    "guests": ["nicole", "durin", "xilonen", "aino"]
+  }
+}
