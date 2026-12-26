@@ -113,3 +113,13 @@ test('halaman blokir bukan panduan', () => {
   expect(r.guide).toBeNull()
   expect(r.issues[0]!.kind).toBe('not-a-guide')
 })
+
+test.each(['Stellar-Conduct DPS', 'Cryo Stellar-Conduct DPS', 'Stellar Swirl DPS', 'Lunar-Bloom DPS'])(
+  'mekanik khusus "%s" tidak dianggap DPS biasa', label => {
+    expect(parseSlot(label, characters)).toBeNull()
+  })
+
+test('kalimat penjelasan bukan slot', () => {
+  const sentence = 'Electro teams rely on one unit that applies the element often enough for every other member to use'
+  expect(parseSlot(sentence, characters)).toBeNull()
+})

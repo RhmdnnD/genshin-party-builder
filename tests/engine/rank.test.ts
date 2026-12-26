@@ -6,10 +6,10 @@ import { makeData } from './fixture'
 const data = makeData()
 const today = '2026-12-27'
 
-type Spec = { star?: boolean; tier?: Fit['tier']; subs?: number; version?: string; fine?: number }
-function ranked(members: Members, { star = false, tier = 1, subs = 0, version = '7.0', fine = 0 }: Spec = {}): RankedTeam {
+type Spec = { star?: boolean; tier?: Fit['tier']; subs?: number; version?: string; fine?: number; generic?: number }
+function ranked(members: Members, { star = false, tier = 1, subs = 0, version = '7.0', fine = 0, generic = 0 }: Spec = {}): RankedTeam {
   const team = {
-    templateId: 't', members, mainId: members[0], name: null, generic: [], labels: [], conditions: [],
+    templateId: 't', members, mainId: members[0], name: null, generic: members.map((_, i) => i < generic), labels: [], conditions: [],
     sources: [{ slug: 's', url: 'https://keqingmains.com/q/s/', version, modified: '2026-10-01' }],
     origin: 'kqm' as const,
     substitutions: Array.from({ length: subs }, () => ({ missing: 'x', replacement: members[1], generic: false })),
@@ -24,6 +24,10 @@ test('urutan prioritas', () => {
   before({ tier: 2, subs: 2 }, { tier: 1, subs: 0 })
   before({ subs: 0, fine: 1 }, { subs: 1, fine: 99 })
   before({ subs: 0, version: '4.5' }, { subs: 1, version: '7.3' })
+  // Tim yang keempat anggotanya disebut KQM lebih pasti daripada yang slotnya kita isi sendiri.
+  before({ generic: 3, fine: 0 }, { generic: 4, fine: 99 })
+  before({ generic: 0, version: '4.5' }, { generic: 1, version: '7.3', fine: 99 })
+  before({ generic: 4 }, { generic: 0, subs: 1 })
   before({ version: '7.0', fine: 1 }, { version: '4.5', fine: 99 })
   // Sama-sama tidak lama: yang lebih cocok menang, bukan yang patch-nya paling baru.
   before({ version: '7.0', fine: 2 }, { version: '7.1', fine: 1 })
@@ -81,4 +85,14 @@ test('sama dengan pencarian lengkap pada kasus acak kecil', () => {
     expect(compatible(got)).toBe(true)
     expect(value(got)).toBeCloseTo(best, 6)
   }
+})
+
+test('slot umum di banyak tim tidak pernah mengalahkan tingkat kecocokan', () => {
+  const weak = (n: number) => ranked([`a${n}`, `b${n}`, `c${n}`, `d${n}`], { generic: 0 })
+  const fit = (n: number) => ranked([`a${n}`, `e${n}`, `f${n}`, `g${n}`], { tier: 2, generic: 4 })
+  const pools = [1, 2, 3, 4].map(n => sorted([weak(n), fit(n)]))
+  expect(chooseSet(pools).map(t => t!.fit.tier)).toEqual([2, 2, 2, 2])
+  const fewer = [1, 2, 3, 4].map(n => ranked([`a${n}`, `h${n}`, `i${n}`, `j${n}`], { subs: 1, generic: 0 }))
+  const pure = [1, 2, 3, 4].map(n => ranked([`a${n}`, `e${n}`, `f${n}`, `g${n}`], { subs: 0, generic: 4 }))
+  expect(chooseSet(pure.map((t, i) => sorted([t, fewer[i]!])))).toEqual(pure)
 })

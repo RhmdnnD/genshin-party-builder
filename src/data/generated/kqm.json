@@ -2554,53 +2554,6 @@
      "name": "Stellar-Conduct",
      "slots": [
       {
-       "label": "Stellar-Conduct DPS",
-       "options": [
-        {
-         "type": "role",
-         "role": "dps"
-        }
-       ]
-      },
-      {
-       "label": "Odette / Flex",
-       "options": [
-        {
-         "type": "character",
-         "id": "odette"
-        },
-        {
-         "type": "flex"
-        }
-       ]
-      },
-      {
-       "label": "Yae Miko / Flex",
-       "options": [
-        {
-         "type": "character",
-         "id": "yae-miko"
-        },
-        {
-         "type": "flex"
-        }
-       ]
-      },
-      {
-       "label": "Alyosha",
-       "options": [
-        {
-         "type": "character",
-         "id": "alyosha"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Stellar-Conduct",
-     "slots": [
-      {
        "label": "Sandrone / Cryo Traveler / Cyno",
        "options": [
         {
@@ -17236,88 +17189,6 @@
        ]
       },
       {
-       "label": "Electro (Quickburn) teams utilize a simultaneous Quicken and Burning aura to allow Electro characters to trigger both Aggravate and Overloaded from a single instance of Electro application.",
-       "options": [
-        {
-         "type": "element",
-         "element": "Electro"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Quickburn",
-     "slots": [
-      {
-       "label": "Cyno",
-       "options": [
-        {
-         "type": "character",
-         "id": "cyno"
-        }
-       ]
-      },
-      {
-       "label": "Nahida",
-       "options": [
-        {
-         "type": "character",
-         "id": "nahida"
-        }
-       ]
-      },
-      {
-       "label": "Thoma",
-       "options": [
-        {
-         "type": "character",
-         "id": "thoma"
-        }
-       ]
-      },
-      {
-       "label": "Hydro is a combination of Quickburn and Quickbloom (sometimes referred to as “Chaos”). It utilizes the simultaneous Quicken and Burning aura to trigger many Elemental Reactions: Aggravate, Burning, Overloaded, Vaporize, Spread, Hyperbloom, Burgeon, and Electro-Charged.",
-       "options": [
-        {
-         "type": "element",
-         "element": "Electro"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Quickburn",
-     "slots": [
-      {
-       "label": "Cyno",
-       "options": [
-        {
-         "type": "character",
-         "id": "cyno"
-        }
-       ]
-      },
-      {
-       "label": "Nahida",
-       "options": [
-        {
-         "type": "character",
-         "id": "nahida"
-        }
-       ]
-      },
-      {
-       "label": "Thoma",
-       "options": [
-        {
-         "type": "character",
-         "id": "thoma"
-        }
-       ]
-      },
-      {
        "label": "Fischl",
        "options": [
         {
@@ -19816,51 +19687,6 @@
        ]
       },
       {
-       "label": "Stellar-Conduct DPS",
-       "options": [
-        {
-         "type": "role",
-         "role": "dps"
-        }
-       ]
-      },
-      {
-       "label": "Electro",
-       "options": [
-        {
-         "type": "element",
-         "element": "Electro"
-        }
-       ]
-      },
-      {
-       "label": "Odette / Flex",
-       "options": [
-        {
-         "type": "character",
-         "id": "odette"
-        },
-        {
-         "type": "flex"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Stellar-Conduct",
-     "slots": [
-      {
-       "label": "C6 Diona",
-       "options": [
-        {
-         "type": "character",
-         "id": "diona",
-         "cons": "C6"
-        }
-       ]
-      },
-      {
        "label": "Sandrone",
        "options": [
         {
@@ -20040,63 +19866,6 @@
         {
          "type": "character",
          "id": "iansan"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Stellar Swirl",
-     "slots": [
-      {
-       "label": "C6 Diona",
-       "options": [
-        {
-         "type": "character",
-         "id": "diona",
-         "cons": "C6"
-        }
-       ]
-      },
-      {
-       "label": "Stellar Swirl DPS",
-       "options": [
-        {
-         "type": "role",
-         "role": "dps"
-        }
-       ]
-      },
-      {
-       "label": "Odette / Cryo Traveler / Cryo",
-       "options": [
-        {
-         "type": "character",
-         "id": "odette"
-        },
-        {
-         "type": "character",
-         "id": "traveler-cryo"
-        },
-        {
-         "type": "element",
-         "element": "Cryo"
-        }
-       ]
-      },
-      {
-       "label": "Cryo / Anemo / Flex",
-       "options": [
-        {
-         "type": "element",
-         "element": "Cryo"
-        },
-        {
-         "type": "element",
-         "element": "Anemo"
-        },
-        {
-         "type": "flex"
         }
        ]
       }
@@ -23403,59 +23172,6 @@
         {
          "type": "character",
          "id": "mavuika"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Stellar-Conduct",
-     "slots": [
-      {
-       "label": "Escoffier",
-       "options": [
-        {
-         "type": "character",
-         "id": "escoffier"
-        }
-       ]
-      },
-      {
-       "label": "Cryo Stellar-Conduct DPS",
-       "options": [
-        {
-         "type": "element",
-         "element": "Cryo",
-         "role": "dps"
-        }
-       ]
-      },
-      {
-       "label": "Yae / Electro",
-       "options": [
-        {
-         "type": "character",
-         "id": "yae-miko"
-        },
-        {
-         "type": "element",
-         "element": "Electro"
-        }
-       ]
-      },
-      {
-       "label": "Odette / Cryo / Flex",
-       "options": [
-        {
-         "type": "character",
-         "id": "odette"
-        },
-        {
-         "type": "element",
-         "element": "Cryo"
-        },
-        {
-         "type": "flex"
         }
        ]
       }
@@ -50561,54 +50277,6 @@
         {
          "type": "character",
          "id": "collei"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Lunar-Bloom",
-     "slots": [
-      {
-       "label": "Nilou",
-       "options": [
-        {
-         "type": "character",
-         "id": "nilou"
-        }
-       ]
-      },
-      {
-       "label": "Lunar-Bloom DPS",
-       "options": [
-        {
-         "type": "role",
-         "role": "dps"
-        }
-       ]
-      },
-      {
-       "label": "Lauma / Dendro",
-       "options": [
-        {
-         "type": "character",
-         "id": "lauma"
-        },
-        {
-         "type": "element",
-         "element": "Dendro"
-        }
-       ]
-      },
-      {
-       "label": "Columbina / Flex",
-       "options": [
-        {
-         "type": "character",
-         "id": "columbina"
-        },
-        {
-         "type": "flex"
         }
        ]
       }

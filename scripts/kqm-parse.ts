@@ -22,6 +22,11 @@ const ELEMENT_TERMS: [RegExp, Element[]][] = [
   [/^Burgeon\b/i, ['Pyro']],
 ]
 
+/** Mekanik yang hanya dimiliki karakter tertentu, jadi slotnya tidak bisa diisi sembarang DPS. */
+const SPECIAL_MECHANIC = /\b(stellar|lunar)\b/i
+/** Label terpanjang di KQM sekitar 45 huruf. Yang lebih panjang adalah kalimat penjelasan. */
+const MAX_LABEL = 70
+
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 export const slugOf = (url: string) => new URL(url).pathname.split('/').filter(Boolean).at(-1)!
@@ -37,6 +42,7 @@ function parseOption(raw: string, characters: Character[]): SlotOption[] | null 
   if (term) return term[1].map(element => ({ type: 'element', element }))
   // Nama asing yang kebetulan memuat elemen tetap harus dilaporkan, jadi Traveler tanpa elemen ditolak.
   if (/traveler/i.test(name)) return null
+  if (SPECIAL_MECHANIC.test(name)) return null
   const element = ELEMENTS.find(e => new RegExp(`\\b${e}\\b`, 'i').test(name))
   const isDps = /\bDPS\b/i.test(name)
   if (element) return [isDps ? { type: 'element', element, role: 'dps' } : { type: 'element', element }]
@@ -51,6 +57,7 @@ function parseOption(raw: string, characters: Character[]): SlotOption[] | null 
 const splitOptions = (text: string) => text.split('/').map(clean).filter(Boolean)
 
 export function parseSlot(text: string, characters: Character[]): Slot | null {
+  if (text.length > MAX_LABEL) return null
   const options = splitOptions(text).map(part => parseOption(part, characters))
   if (options.length === 0 || options.includes(null)) return null
   return { label: clean(text), options: options.flatMap(o => o!) }

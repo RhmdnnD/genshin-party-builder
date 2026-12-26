@@ -59,3 +59,21 @@ test('support tidak diganti DPS walau elemennya sama', () => {
   const owned = new Set(['keqing', 'fischl', 'sucrose', 'yoimiya'])
   expect(buildTeams(createTeamBook(d), owned, new Set(), d)).toEqual([])
 })
+
+test('nama tim diambil dari panduan lain jika panduan pertama tidak menulisnya', () => {
+  const lines = ['Hu Tao — Xingqiu — Zhongli — Albedo']
+  const data = makeData({ kqm: { updatedAt: '2026-12-26', guides: [
+    makeGuide('xingqiu', '7.0', [], lines), makeGuide('hu-tao', '7.0', [], lines, 'Vaporize'),
+  ] } })
+  const owned = new Set(['hu-tao', 'xingqiu', 'zhongli', 'albedo'])
+  expect(buildTeams(createTeamBook(data), owned, new Set(), data)[0]!.name).toBe('Vaporize')
+})
+
+test('baris bernama tanpa slot umum tidak meminjam nama dari baris berslot umum', () => {
+  const data = makeData({ kqm: { updatedAt: '2026-12-26', guides: [
+    makeGuide('hu-tao', '7.0', [], ['Hu Tao — Xingqiu — Zhongli — Albedo']),
+    makeGuide('albedo', '7.0', ['hu-tao', 'xingqiu', 'zhongli'], ['Albedo — DPS — Hydro — Zhongli'], 'Tim Geo'),
+  ] } })
+  const owned = new Set(['hu-tao', 'xingqiu', 'zhongli', 'albedo'])
+  expect(buildTeams(createTeamBook(data), owned, new Set(), data)[0]!.name).toBeNull()
+})

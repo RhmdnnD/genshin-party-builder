@@ -1,5 +1,5 @@
-import { createTeamBook, teamKey } from '../../src/engine/expand'
-import { find, keys, makeData } from './fixture'
+import { countGeneric, createTeamBook, teamKey } from '../../src/engine/expand'
+import { find, keys, makeData, makeGuide } from './fixture'
 
 const teams = createTeamBook(makeData()).all
 
@@ -43,4 +43,12 @@ test('karakter utama adalah DPS jika pemilik panduan hanya support', () => {
 
 test('syarat constellation dicatat', () => {
   expect(find(teams, ['candace', 'hu-tao', 'yelan', 'zhongli']).conditions).toEqual([{ id: 'candace', cons: 'C6' }])
+})
+
+test('tim dengan tiga anggota pengisi slot umum dibuang walau slotnya juga menyebut nama', () => {
+  const guide = makeGuide('bennett', '7.0', ['hu-tao', 'kaeya', 'sucrose'], ['Bennett — Yoimiya / DPS — Cryo — Kazuha / Anemo'])
+  const { all } = createTeamBook(makeData({ kqm: { updatedAt: '2026-12-26', guides: [guide] } }))
+  expect(all.every(t => countGeneric(t) <= 2)).toBe(true)
+  expect(keys(all)).toContain(teamKey(['bennett', 'yoimiya', 'kaeya', 'sucrose']))
+  expect(keys(all)).not.toContain(teamKey(['bennett', 'hu-tao', 'kaeya', 'sucrose']))
 })

@@ -1,6 +1,6 @@
 import type { GameData } from '../data'
 import { patchesBehind } from '../shared/versions'
-import { personOf, teamKey, type Source } from './expand'
+import { countGeneric, personOf, teamKey, type Source } from './expand'
 import type { Fit } from './fit'
 import type { Team } from './substitute'
 
@@ -10,6 +10,8 @@ const MAX_PATCHES_BEHIND = 8
 const MAX_AGE_DAYS = 336
 /** Tim susunan sendiri selalu di bawah tim KQM dengan pengganti (maksimal 3 pengganti). */
 const AUTO_PENALTY = 4
+
+const TEAM_SIZE = 4
 
 const BEAM = 200
 const POOL_TOP = 150
@@ -26,21 +28,22 @@ export function isStale(sources: Source[], current: string, today: string): bool
 }
 
 /**
- * Satu angka yang digitnya adalah urutan prioritas: bintang, tingkat, pengganti, umur panduan, nilai rinci.
+ * Satu angka yang digitnya adalah urutan prioritas: bintang, tingkat, pengganti, slot umum, umur panduan, nilai rinci.
  * Setiap digit cukup lebar untuk jumlah empat tim, jadi nilai set cukup dijumlahkan.
  */
-function scoreOf(star: boolean, fit: Fit, substitutions: number, stale: boolean): number {
+function scoreOf(star: boolean, fit: Fit, substitutions: number, generic: number, stale: boolean): number {
   let score = Number(star)
   score = score * 9 + fit.tier
   score = score * 17 + (AUTO_PENALTY - Math.min(substitutions, AUTO_PENALTY))
+  score = score * 17 + (TEAM_SIZE - generic)
   score = score * 5 + Number(!stale)
   return score + fit.fine / 1024
 }
 /** Lebih besar dari nilai satu set penuh, supaya set yang lebih lengkap selalu menang. */
-const FILLED = 5 * 9 * 17 * 5
+const FILLED = 5 * 9 * 17 * 17 * 5
 
 /** Bagian nilai yang tidak bergantung pada bos, jadi cukup dihitung sekali per tim. */
-type Traits = { team: Team; hasStar: boolean; staleGuide: boolean; substitutions: number }
+type Traits = { team: Team; hasStar: boolean; staleGuide: boolean; substitutions: number; generic: number }
 
 export function createTraits(starred: Set<string>, data: GameData, today: string): (team: Team) => Traits {
   const cache = new Map<string, boolean>()
@@ -54,10 +57,11 @@ export function createTraits(starred: Set<string>, data: GameData, today: string
     hasStar: team.members.some(id => starred.has(id)),
     staleGuide: team.sources.length > 0 && team.sources.every(staleSource),
     substitutions: team.origin === 'auto' ? AUTO_PENALTY : team.substitutions.length,
+    generic: countGeneric(team),
   })
 }
 
-const scoreTraits = (t: Traits, fit: Fit) => scoreOf(t.hasStar, fit, t.substitutions, t.staleGuide)
+const scoreTraits = (t: Traits, fit: Fit) => scoreOf(t.hasStar, fit, t.substitutions, t.generic, t.staleGuide)
 
 /**
  * Tim terurut untuk satu slot, dipangkas menjadi yang terbaik ditambah wakil setiap karakter utama.
@@ -78,8 +82,10 @@ export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null): Ran
       perMain.set(team.mainId, seen + 1)
       return i < POOL_TOP || seen < POOL_PER_MAIN
     })
-    .map(s => ({ ...s.traits.team, fit: s.fit, hasStar: s.traits.hasStar, staleGuide: s.traits.staleGuide, score: s.score }))
-    .sort(compareTeams)
+    // Urutan akhir sama dengan compareTeams, tetapi kunci seri dihitung sekali per tim.
+    .map(s => ({ ...s, key: teamKey(s.traits.team.members) }))
+    .sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .map(({ traits: { team, hasStar, staleGuide }, fit, score }) => ({ ...team, fit, hasStar, staleGuide, score }))
 }
 
 /** Mengembalikan null jika nilainya di bawah `floor`, tanpa membuat objek hasil. */

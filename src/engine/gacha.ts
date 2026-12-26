@@ -1,4 +1,4 @@
-import { teamKey, type PureTeam } from './expand'
+import { countGeneric, teamKey, type PureTeam } from './expand'
 import { coreOf, findAlmostTeams, type AlmostTeam } from './missing'
 import { compareTeams, type RankedTeam } from './rank'
 import type { Engine, Request } from './recommend'
@@ -16,6 +16,15 @@ type Option = AlmostTeam & { ranked: RankedTeam }
 /** Nilai seri bukan perbaikan. Urutan tim sudah tetap, jadi yang pertama selalu tim yang sama. */
 const better = (a: RankedTeam, b: RankedTeam | undefined) => !b || a.score > b.score
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : 1)
+
+/** Tim yang sama bisa ditulis tanpa nama di satu panduan dan bernama di panduan lain. */
+function withName(team: RankedTeam, missing: string, options: Option[]): RankedTeam {
+  if (team.name !== null) return team
+  const twin = options.find(o =>
+    o.missing === missing && o.team.name !== null && countGeneric(o.team) <= countGeneric(team)
+    && o.team.members.every(id => team.members.includes(id)))
+  return twin ? { ...team, name: twin.team.name } : team
+}
 
 function entryOf<K, V>(map: Map<K, V>, key: K, create: () => V): V {
   let value = map.get(key)
@@ -55,6 +64,7 @@ function strengthen(options: Option[], now: Map<string, RankedTeam>, starred: Se
     }))
     .sort((a, b) => b.helps.length - a.helps.length || compareTeams(a.helps[0]!.team, b.helps[0]!.team) || byId(a, b))
     .slice(0, MAX_ADVICE)
+    .map(a => ({ ...a, helps: a.helps.map(h => ({ ...h, team: withName(h.team, a.id, options) })) }))
 }
 
 /** Karakter yang membuat paling banyak baris tim KQM bisa dimainkan. */
@@ -73,6 +83,7 @@ function unlock(options: Option[]): NewTeamAdvice[] {
     })
     .sort((a, b) => b.count - a.count || compareTeams(a.examples[0]!, b.examples[0]!) || byId(a, b))
     .slice(0, MAX_ADVICE)
+    .map(a => ({ ...a, examples: a.examples.map(t => withName(t, a.id, options)) }))
 }
 
 export function adviseGacha(engine: Engine, req: Request): GachaAdvice {

@@ -17,7 +17,8 @@ export type PureTeam = {
   sources: Source[]
 }
 
-const MAX_GENERIC_SLOTS = 2
+/** Lebih dari ini, tim hampir seluruhnya tebakan kita dan bukan lagi tim KQM. */
+const MAX_GENERIC = 2
 /** Pengisi per slot umum. Tanpa batas ini data nyata menghasilkan hampir 200 ribu tim. */
 const MAX_FILLERS = 4
 
@@ -94,7 +95,7 @@ function mainSlotOf(slots: Filling[][], ownerId: string, data: GameData): number
 function compileTemplates(data: GameData): Template[] {
   return data.kqm.guides.flatMap(guide =>
     guide.teams.flatMap((team, index) => {
-      if (team.slots.filter(isGenericSlot).length > MAX_GENERIC_SLOTS) return []
+      if (team.slots.filter(isGenericSlot).length > MAX_GENERIC) return []
       const slots = team.slots.map(slot => fillSlot(slot, guide, data))
       return [{
         id: `${guide.slug}#${index}`,
@@ -146,6 +147,7 @@ export function combine(template: Template, slots: Filling[][]): PureTeam[] {
       if (same(w, y) || same(x, y)) continue
       for (const z of d) {
         if (same(w, z) || same(x, z) || same(y, z)) continue
+        if (Number(w.generic) + Number(x.generic) + Number(y.generic) + Number(z.generic) > MAX_GENERIC) continue
         const members: Members = [w.id, x.id, y.id, z.id]
         const conditions: PureTeam['conditions'] = []
         for (const { id, cons } of [w, x, y, z]) if (cons) conditions.push({ id, cons })
@@ -178,7 +180,13 @@ export function mergeTeams<T extends PureTeam>(teams: T[], cost: (team: T) => nu
     const key = numericKey(team.members)
     const known = byKey.get(key)
     if (!known) byKey.set(key, team)
-    else byKey.set(key, { ...(cost(team) < cost(known) ? team : known), sources: mergeSources(known.sources, team.sources) })
+    else {
+      const [a, b] = [cost(known), cost(team)]
+      const kept = b < a ? team : known
+      // Nama baris yang diisi slot umum tidak berlaku untuk baris yang menyebut keempat karakternya.
+      const name = kept.name ?? (a === b ? team.name : null)
+      byKey.set(key, { ...kept, name, sources: mergeSources(known.sources, team.sources) })
+    }
   }
   return [...byKey.values()]
 }
