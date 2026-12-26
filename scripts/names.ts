@@ -1,7 +1,12 @@
 import type { Character } from '../src/shared/schema'
 
 /** Nama panggilan yang tidak bisa ditebak dari nama resminya. */
-const ALIASES: Record<string, string> = { childe: 'tartaglia', ambor: 'amber' }
+const ALIASES: Record<string, string> = {
+  childe: 'tartaglia', ambor: 'amber', dmc: 'traveler-dendro',
+  // Salah ketik yang ada di panduan KQM.
+  xingqui: 'xingqiu', xinqiu: 'xingqiu', wriothesely: 'wriothesley', vent: 'venti',
+  lneffa: 'ineffa', chevereuse: 'chevreuse', charlottel: 'charlotte',
+}
 
 const squash = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
 

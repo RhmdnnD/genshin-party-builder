@@ -1,11 +1,11 @@
 import * as cheerio from 'cheerio'
-import { ELEMENTS, type Character, type Guide, type Slot, type SlotOption } from '../src/shared/schema'
+import { ELEMENTS, type Character, type Element, type Guide, type Slot, type SlotOption, type TeamTemplate } from '../src/shared/schema'
 import { parseVersion } from '../src/shared/versions'
 import { resolveName } from './names'
 
 export type ParseIssue = {
   slug: string
-  kind: 'unknown-name' | 'bad-slot-count' | 'no-teams' | 'not-a-guide'
+  kind: 'unknown-name' | 'bad-slot-count' | 'no-teams' | 'not-a-guide' | 'fetch-failed'
   detail: string
 }
 
@@ -14,26 +14,37 @@ const GENERIC_HEADINGS = new Set([
 ])
 const DASH = /\s*[—–]\s*/
 /** Penanda constellation: C6, C5-, C2+. */
-const CONS = /\(\s*(C\d[+-]?)\s*\)|\bC\d[+-]?(?=\s)/i
+const CONS = /\bC\d[+-]?/i
+/** Istilah yang berarti salah satu dari beberapa elemen. */
+const ELEMENT_TERMS: [RegExp, Element[]][] = [
+  [/^PHEC\b/i, ['Pyro', 'Hydro', 'Electro', 'Cryo']],
+  [/^Hyperbloom\b/i, ['Electro']],
+  [/^Burgeon\b/i, ['Pyro']],
+]
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 export const slugOf = (url: string) => new URL(url).pathname.split('/').filter(Boolean).at(-1)!
 
-function parseOption(text: string, characters: Character[]): SlotOption | null {
-  const cons = CONS.exec(text)?.[0].replace(/[()\s]/g, '').toUpperCase()
-  const name = clean(text.replace(CONS, ''))
+function parseOption(raw: string, characters: Character[]): SlotOption[] | null {
+  // "Hyperbloom: Dori" -> "Dori". Isi kurung selain constellation hanya catatan.
+  const text = raw.replace(/^[^:]+:\s*/, '')
+  const cons = CONS.exec(text)?.[0].toUpperCase()
+  const name = clean(text.replace(CONS, '').replace(/\([^)]*\)/g, ''))
   const id = resolveName(name, characters)
-  if (id) return cons ? { type: 'character', id, cons } : { type: 'character', id }
+  if (id) return [cons ? { type: 'character', id, cons } : { type: 'character', id }]
+  const term = ELEMENT_TERMS.find(([pattern]) => pattern.test(name))
+  if (term) return term[1].map(element => ({ type: 'element', element }))
   // Nama asing yang kebetulan memuat elemen tetap harus dilaporkan, jadi Traveler tanpa elemen ditolak.
   if (/traveler/i.test(name)) return null
   const element = ELEMENTS.find(e => new RegExp(`\\b${e}\\b`, 'i').test(name))
   const isDps = /\bDPS\b/i.test(name)
-  if (element) return isDps ? { type: 'element', element, role: 'dps' } : { type: 'element', element }
-  if (isDps) return { type: 'role', role: 'dps' }
-  if (/\bhealer\b/i.test(name)) return { type: 'role', role: 'healer' }
-  if (/\bshielder\b/i.test(name)) return { type: 'role', role: 'shielder' }
-  if (/^(flex|any)\b/i.test(name)) return { type: 'flex' }
+  if (element) return [isDps ? { type: 'element', element, role: 'dps' } : { type: 'element', element }]
+  if (isDps) return [{ type: 'role', role: 'dps' }]
+  if (/\bhealer\b/i.test(name)) return [{ type: 'role', role: 'healer' }]
+  if (/\bshielder\b/i.test(name)) return [{ type: 'role', role: 'shielder' }]
+  if (/^(support|buffer)$/i.test(name)) return [{ type: 'role', role: 'support' }]
+  if (/^((offensive|defensive|elemental) )?(flex|any|option)$/i.test(name)) return [{ type: 'flex' }]
   return null
 }
 
@@ -42,7 +53,15 @@ const splitOptions = (text: string) => text.split('/').map(clean).filter(Boolean
 export function parseSlot(text: string, characters: Character[]): Slot | null {
   const options = splitOptions(text).map(part => parseOption(part, characters))
   if (options.length === 0 || options.includes(null)) return null
-  return { label: clean(text), options: options as SlotOption[] }
+  return { label: clean(text), options: options.flatMap(o => o!) }
+}
+
+/** Empat slot dari satu baris tim, atau null jika teksnya bukan baris tim yang dikenal. */
+function parseTeamLine(text: string, characters: Character[]): TeamTemplate['slots'] | null {
+  const parts = text.split(DASH).filter(Boolean)
+  if (parts.length !== 4) return null
+  const slots = parts.map(part => parseSlot(part, characters))
+  return slots.includes(null) ? null : (slots as TeamTemplate['slots'])
 }
 
 export function parseGuide(
@@ -68,17 +87,30 @@ export function parseGuide(
   const teammates = new Set<string>()
   let teamName: string | null = null
   let teamNameLevel = 0
-  let inTeammates = false
+  let teammatesLevel: number | null = null
 
-  $('h1,h2,h3,h4,h5,h6,figcaption,table').each((_, el) => {
+  $('h1,h2,h3,h4,h5,h6,p,figcaption,table').each((_, el) => {
     const node = $(el)
-    if (/^h\d$/.test(el.tagName)) {
+    // Sebagian panduan menulis tim di paragraf atau judul. Di sana, teks lain bukan kesalahan.
+    if (el.tagName !== 'figcaption' && el.tagName !== 'table') {
+      const slots = parseTeamLine(clean(node.text()), characters)
+      if (slots) {
+        teams.push({ name: teamName, slots })
+        return
+      }
+      if (el.tagName === 'p') return
       const heading = clean(node.text())
       const level = Number(el.tagName[1])
-      if (/teammates/i.test(heading)) inTeammates = true
-      else if (level <= 3) inTeammates = false
-      if (inTeammates) return
       const generic = GENERIC_HEADINGS.has(heading.toLowerCase())
+      if (/teammate|synerg/i.test(heading)) {
+        teammatesLevel = level
+        return
+      }
+      if (teammatesLevel !== null) {
+        const isGroup = level > teammatesLevel || ELEMENTS.some(e => heading.startsWith(e))
+        if (isGroup && !generic) return
+        teammatesLevel = null
+      }
       // Judul umum di bawah "Reverse Vape" tetap bagian dari Reverse Vape; yang setingkat atau di atasnya bukan.
       if (generic && level > teamNameLevel) return
       teamName = generic ? null : heading
@@ -86,7 +118,7 @@ export function parseGuide(
       return
     }
     if (el.tagName === 'table') {
-      if (!inTeammates) return
+      if (teammatesLevel === null) return
       node.find('tr').each((_, tr) => {
         // Nama berada di sel pertama, atau di setiap sel bergambar pada tabel berbentuk kisi. Sel lain berisi penjelasan.
         $(tr).find('td').filter((i, td) => i === 0 || $(td).find('img').length > 0).find('strong,a').each((_, label) => {
@@ -107,8 +139,8 @@ export function parseGuide(
       report('bad-slot-count', caption)
       return
     }
-    const slots = parts.map(part => parseSlot(part, characters))
-    if (slots.includes(null)) {
+    const slots = parseTeamLine(caption, characters)
+    if (!slots) {
       for (const part of parts) {
         for (const option of splitOptions(part)) {
           if (!parseOption(option, characters)) report('unknown-name', option)
@@ -116,7 +148,7 @@ export function parseGuide(
       }
       return
     }
-    teams.push({ name: teamName, slots: slots as Guide['teams'][number]['slots'] })
+    teams.push({ name: teamName, slots })
   })
 
   if (teams.length === 0) {

@@ -23,6 +23,17 @@ test.each([
   ['Pyro Enabler', [{ type: 'element', element: 'Pyro' }]],
   ['Normal Attack DPS', [{ type: 'role', role: 'dps' }]],
   ['Flex', [{ type: 'flex' }]],
+  ['Offensive Flex', [{ type: 'flex' }]],
+  ['Defensive Option', [{ type: 'flex' }]],
+  ['Buffer', [{ type: 'role', role: 'support' }]],
+  ['PHEC', ['Pyro', 'Hydro', 'Electro', 'Cryo'].map(element => ({ type: 'element', element }))],
+  ['Hyperbloom Trigger', [{ type: 'element', element: 'Electro' }]],
+  ['Burgeon Trigger', [{ type: 'element', element: 'Pyro' }]],
+  ['Hyperbloom: Dori', [{ type: 'character', id: 'dori' }]],
+  ['C6 Aggravate: C6 Dori', [{ type: 'character', id: 'dori', cons: 'C6' }]],
+  ['Bennett C6', [{ type: 'character', id: 'bennett', cons: 'C6' }]],
+  ['Kazuha (“RaiFish”)', [{ type: 'character', id: 'kaedehara-kazuha' }]],
+  ['Ayato (On-Field)', [{ type: 'character', id: 'kamisato-ayato' }]],
 ])('slot %s', (text, options) => expect(parseSlot(text, characters)!.options).toEqual(options))
 
 test('slot dengan nama asing menjadi null', () => {
@@ -66,6 +77,29 @@ test('jumlah slot yang salah dilaporkan', () => {
   const { guide, issues } = parseGuide(withCaption('Xiangling — Bennett — Sucrose'), url, characters)
   expect(guide!.teams).toHaveLength(28)
   expect(issues[0]!.kind).toBe('bad-slot-count')
+})
+
+const page = (body: string) =>
+  `<html><head><meta property="article:modified_time" content="2026-01-01T00:00:00"></head><body><h1>Teams</h1>${body}</body></html>`
+
+test('baris tim di paragraf dan judul ikut terbaca, kalimat biasa tidak', () => {
+  const { guide, issues } = parseGuide(page(`
+    <h3>Example Teams</h3>
+    <p><strong>Jean — Bennett — Raiden — Xingqiu</strong></p>
+    <h5>Jean — Xiao — Albedo — Zhongli</h5>
+    <p>Skill — Burst — Skill — Normal Attack</p>`), urlOf('jean'), characters)
+  expect(teamIds(guide!)).toEqual([['jean', 'bennett', 'raiden-shogun', 'xingqiu'], ['jean', 'xiao', 'albedo', 'zhongli']])
+  expect(guide!.teams[1]!.name).toBeNull()
+  expect(issues).toEqual([])
+})
+
+test('kelompok rekan setingkat judulnya tetap terbaca, bagian berikutnya tidak', () => {
+  const cell = (name: string) => `<table><tr><td><strong>${name}</strong></td></tr></table>`
+  const { guide } = parseGuide(page(`
+    <h2>Notable Synergies</h2><h2>Electro</h2>${cell('★ Fischl')}<h3>Teamwide Healers</h3>${cell('Kokomi')}
+    <h2>Driver</h2>${cell('Barbara')}
+    <figcaption>Beidou — Fischl — Sucrose — Flex</figcaption>`), urlOf('beidou'), characters)
+  expect(guide!.teammates).toEqual(['fischl', 'sangonomiya-kokomi'])
 })
 
 test('catatan setelah baris tim diabaikan', () => {

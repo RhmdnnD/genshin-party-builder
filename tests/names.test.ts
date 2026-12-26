@@ -8,6 +8,8 @@ test.each([
   ['Childe', 'tartaglia'], ['Raiden', 'raiden-shogun'], ['Kazuha', 'kaedehara-kazuha'],
   ['Yae', 'yae-miko'], ['Itto', 'arataki-itto'], ['Mizuki', 'yumemizuki-mizuki'],
   ['yunjin', 'yun-jin'], ['Ambor', 'amber'], ['Kuki Shinobu', 'kuki-shinobu'],
+  ['DMC', 'traveler-dendro'], ['Xingqui', 'xingqiu'], ['Xinqiu', 'xingqiu'], ['Wriothesely', 'wriothesley'],
+  ['Vent', 'venti'], ['lneffa', 'ineffa'], ['Chevereuse', 'chevreuse'], ['Charlottel', 'charlotte'],
   ['Pyro Traveler', 'traveler-pyro'], ['dendro-traveler', 'traveler-dendro'],
 ])('%s -> %s', (name, id) => expect(resolveName(name, characters)).toBe(id))
 
