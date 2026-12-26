@@ -22,6 +22,8 @@ export const CharacterSchema = z.object({
   version: VersionSchema,
   /** Bisa didapat dari gacha. */
   gacha: z.boolean(),
+  /** Alamat gambar di server HoYoverse. Tanpa ini, web menampilkan inisial. */
+  icon: z.url({ protocol: /^https$/ }).optional(),
 })
 export type Character = z.infer<typeof CharacterSchema>
 

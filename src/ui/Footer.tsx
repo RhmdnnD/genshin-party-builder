@@ -10,6 +10,7 @@ export function Footer({ data }: { data: GameData }) {
       <p>
         Pemakaian Spiral Abyss: <a href="https://api.yshelper.com/ys/getAbyssRank.php" target="_blank" rel="noopener noreferrer">YShelper</a>, {formatDate(data.abyss.updatedAt)}.
       </p>
+      <p>Gambar karakter: © HoYoverse.</p>
       <p>Tidak berafiliasi dengan HoYoverse atau KQM.</p>
     </footer>
   )

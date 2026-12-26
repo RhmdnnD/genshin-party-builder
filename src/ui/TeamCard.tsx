@@ -4,8 +4,8 @@ import type { PureTeam, Source } from '../engine/expand'
 import { isStale, type RankedTeam } from '../engine/rank'
 import type { Substitution } from '../engine/substitute'
 import { patchIndex } from '../shared/versions'
-import { initials } from './CharacterTile'
 import { formatDate, nameOf } from './labels'
+import { Portrait } from './Portrait'
 
 const ORIGINS = { kqm: 'Dari KQM', substitute: 'Pengganti', auto: 'Susunan otomatis' }
 const TIERS = { 2: 'cocok', 1: 'cukup', 0: 'kurang' }
@@ -18,7 +18,7 @@ export function TeamMembers({ members, missing, starred, data }: MembersProps) {
         const character = data.characters.get(id)!
         return (
           <li key={id} data-element={character.element} data-missing={id === missing || undefined}>
-            <span className="initials" aria-hidden="true">{initials(character.name)}</span>
+            <Portrait character={character} />
             <span className="member-name">{character.name}</span>
             <span className="element">{character.element}</span>
             {starred.has(id) && <span className="member-star" role="img" aria-label="berbintang">★</span>}

@@ -67,7 +67,9 @@ Workflow **Terbitkan** tidak berjalan sampai semua ini selesai:
 
 ## Sumber data
 
-Susunan tim berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
+Susunan tim berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Tanpa internet, web menampilkan inisial.
+
+Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
 
 ## Berkontribusi
 

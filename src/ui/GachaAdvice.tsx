@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react'
 import type { GameData } from '../data'
 import type { GachaAdvice as Advice, StarAdvice } from '../engine/gacha'
 import { nameOf, namesOf } from './labels'
+import { Portrait } from './Portrait'
 
 type Props = {
   advice: Advice
@@ -35,11 +36,12 @@ function Item({ id, count, data, children }: { id: string; count?: number; data:
   const character = data.characters.get(id)!
   return (
     <li className="advice" data-element={character.element}>
-      <p className="advice-head">
+      <div className="advice-head">
+        <Portrait character={character} />
         <strong>{character.name}</strong>
         <span className="advice-meta">{character.rarity}★ {character.element}</span>
         {count !== undefined && <span className="advice-count">+{count} tim</span>}
-      </p>
+      </div>
       {children}
     </li>
   )

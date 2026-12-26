@@ -5,7 +5,8 @@
   "element": "Hydro",
   "rarity": 4,
   "version": "6.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/09/09/4e58c851d6c947865026faa168db83bd_3944254802105067377.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "albedo",
@@ -13,7 +14,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "1.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Albedo.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "alhaitham",
@@ -21,7 +23,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "3.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/01/15/35428890/25249dd20b86c775fb35bdbbd805d9ec_8879881358376735994.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "aloy",
@@ -29,7 +32,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "2.1",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/11/19/80830045/1fb2086af3c7933af37eda1ff9084317_163049704110308134.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "alyosha",
@@ -37,7 +41,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "7.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/07/b866d5fd9adbd2f66874e54208db1107_7133689933484329253.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "amber",
@@ -45,7 +50,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ambor.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "anastasya",
@@ -53,7 +59,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "7.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/06/59ecadfb0b385845f10b4be2546b98a2_2874657880257844904.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "arataki-itto",
@@ -61,7 +68,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "2.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Itto.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "arlecchino",
@@ -69,7 +77,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "4.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/04/22/35428890/672e65470bfd14b664596c2a7f7eaaf8_7046130387894981792.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "baizhu",
@@ -77,7 +86,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "3.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/05/02/35428890/05599650d7f42e1c4adde373de6b297d_8001303176243726128.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "barbara",
@@ -85,7 +95,8 @@
   "element": "Hydro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Barbara.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "beidou",
@@ -93,7 +104,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Beidou.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "bennett",
@@ -101,7 +113,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Bennett.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "candace",
@@ -109,7 +122,8 @@
   "element": "Hydro",
   "rarity": 4,
   "version": "3.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/09/28/77454259/2f43da4ece9eabfbde6ec2fcc81b3bff_6412967003441390014.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "charlotte",
@@ -117,7 +131,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "4.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/11/06/35428890/7bbbff3f35661a93b5091b1f17fae6c0_6927814687713967999.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "chasca",
@@ -125,7 +140,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "5.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/11/18/abe1192cc7aad45f6b273478dd5fa88a_4799372826012752249.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "chevreuse",
@@ -133,7 +149,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "4.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/01/09/35428890/a846729f31f16a987a8696466ebabcc0_6857330048220230431.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "chiori",
@@ -141,7 +158,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "4.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/03/11/35428890/5470f90694af13476e49be7b8346e2b1_5366587928381003654.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "chongyun",
@@ -149,7 +167,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Chongyun.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "citlali",
@@ -157,7 +176,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "5.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/27/c4ab2530bb8bbe3c0e811684f97ec124_6688582217610741079.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "clorinde",
@@ -165,7 +185,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "4.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/06/04/35428890/770a66030815971c697ab81bc5436329_1296341861352728851.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "collei",
@@ -173,7 +194,8 @@
   "element": "Dendro",
   "rarity": 4,
   "version": "3.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/08/24/194600931/37a18b6b6865c59063003a9380f08225_7758071773430345954.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "columbina",
@@ -181,7 +203,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "6.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/13/80fa97679c8d1828fdd96c6aa9638632_4327573591148809640.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "cyno",
@@ -189,7 +212,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "3.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/09/28/77454259/e09e2bda5e022611fad0dea1bb6518bb_6757667565719577204.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "dahlia",
@@ -197,7 +221,8 @@
   "element": "Hydro",
   "rarity": 4,
   "version": "5.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/16/255dedc5048565aec2c5af510c6f74a5_7726536808309970424.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "danica",
@@ -205,7 +230,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "7.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/09/ce78a684ef724590c3f773297182f123_7618918717149949644.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "dehya",
@@ -213,7 +239,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "3.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/02/24/35428890/65b22311e1e38ffa45a4928d4005ecee_7076295870986871517.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "diluc",
@@ -221,7 +248,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Diluc.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "diona",
@@ -229,7 +257,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "1.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Diona.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "dori",
@@ -237,7 +266,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "3.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/09/08/35428890/6539bea71efd0f839db897cfc4094362_3469125131800075941.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "durin",
@@ -245,7 +275,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "6.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/11/28/e3e2b8fcbff2f2f3cdcec6bbf04efa84_3327367670955368711.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "emilie",
@@ -253,7 +284,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "4.8",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/07/31/87ad30965e0c1b45364fdccc51b3429d_6108610286145583716.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "escoffier",
@@ -261,7 +293,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "5.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/04/30/ddbc128157d69479f61747f0918f9e72_2470321636402108639.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "eula",
@@ -269,7 +302,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "1.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Eula.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "faruzan",
@@ -277,7 +311,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "3.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/12/05/35428890/38c12ab46678a4008f83a0e46c900ef5_528211919348170763.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "fischl",
@@ -285,7 +320,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Fischl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "flins",
@@ -293,7 +329,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "6.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/09/29/35428890/f6feccecc61d2bf772461f057dfb41cd_5944664216414192017.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "freminet",
@@ -301,7 +338,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "4.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/09/03/35428890/8e44111a378f4e5379b8e7444e8c2daa_4713775899437074849.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "furina",
@@ -309,7 +347,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "4.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/11/06/35428890/263e5ea0784d182b393f67a7e24146a5_2961704185113948066.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "gaming",
@@ -317,7 +356,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "4.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/01/29/35428890/b041ad23a9d6245efac952a9379c5114_8939761424130236195.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "ganyu",
@@ -325,7 +365,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "1.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/03/12/35428890/797ded201635d241d358c307e9e7417f_464481961971717418.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "gorou",
@@ -333,7 +374,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "2.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Gorou.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "hu-tao",
@@ -341,7 +383,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "1.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Hutao.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "iansan",
@@ -349,7 +392,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "5.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/03/25/dd9a200a86b792fb1b73ef1ee7de0911_2097378734184941134.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "ifa",
@@ -357,7 +401,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "5.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/04/30/ce693d1e36aef5936b2d2db006605fc4_9036718103340803450.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "illuga",
@@ -365,7 +410,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "6.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/29/d585407867aa47b4d925613cea9f00c2_5864597966579326880.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "ineffa",
@@ -373,7 +419,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "5.8",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/07/28/7c221918444852e9a3c2ad609ccacea2_8687518447126752117.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "jahoda",
@@ -381,7 +428,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "6.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/12/01/19708bac6eba4779a70908bf0bee70b1_1653339605275422455.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "jean",
@@ -389,7 +437,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Qin.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kachina",
@@ -397,7 +446,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "5.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/08/23/26925adb1092d29c8afdf46d92fad8bd_343637410022641529.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kaedehara-kazuha",
@@ -405,7 +455,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "1.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kazuha.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kaeya",
@@ -413,7 +464,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kaeya.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kamisato-ayaka",
@@ -421,7 +473,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "2.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ayaka.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kamisato-ayato",
@@ -429,7 +482,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "2.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ayato.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kaveh",
@@ -437,7 +491,8 @@
   "element": "Dendro",
   "rarity": 4,
   "version": "3.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/05/02/35428890/2270aba02b92034d7d76b4426be8f53b_7062168821433378650.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "keqing",
@@ -445,7 +500,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Keqing.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kinich",
@@ -453,7 +509,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "5.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/12/0099e74b4d0c919f6feab4bade3ab748_5795733017114624391.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kirara",
@@ -461,7 +518,8 @@
   "element": "Dendro",
   "rarity": 4,
   "version": "3.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/05/23/35428890/d1699810632f8c3bc8c1e8c8beb8250f_3141235252861584883.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "klee",
@@ -469,7 +527,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Klee.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kujou-sara",
@@ -477,7 +536,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "2.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sara.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "kuki-shinobu",
@@ -485,7 +545,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "2.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shinobu.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lan-yan",
@@ -493,7 +554,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "5.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/01/17/02a299cec38b4ef4f21952c37a624258_5744396397316809821.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lauma",
@@ -501,7 +563,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "6.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/09/08/b06e9ff48d57de4856f1a05b1199aae1_8565150401481594895.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "layla",
@@ -509,7 +572,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "3.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/11/15/35428890/48a495acadaf37f12d0a7f653d85bd83_7085430198590697354.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "linnea",
@@ -517,7 +581,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "6.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/04/03/b73622caa3750012312c72437295ace3_6973976776946504804.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lisa",
@@ -525,7 +590,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Lisa.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lohen",
@@ -533,7 +599,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "6.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/05/7fced903c930ab16fd333755c1aef7e9_9169127423158726160.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lynette",
@@ -541,7 +608,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "4.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/08/14/35428890/436e6f2b9b9006bfe511a98093259daf_7192025380861185061.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "lyney",
@@ -549,7 +617,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "4.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/08/11/35428890/e343d4442cc3b8e243f0d528bb715f75_1232011243947476013.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "mavuika",
@@ -557,7 +626,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "5.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/30/2f098b1f15854fd9dafc54998795a59e_864981592196815761.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "mika",
@@ -565,7 +635,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "3.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/03/21/35428890/da13e3b1a2c6c0e5892b201cec735f9b_6392765476968311284.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "mitya",
@@ -573,7 +644,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "7.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/02/2a47d99d2fa2eb30907e823a96c7d8c5_8356923139176660487.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "mona",
@@ -581,7 +653,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Mona.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "mualani",
@@ -589,7 +662,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "5.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/08/26/f4c75caad42923eb91ee760aa2eb473a_7439123622315070718.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "nahida",
@@ -597,7 +671,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "3.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/10/29/35428890/f29490bddc56b4a6773b6c5003bbb853_9091170755650648414.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "navia",
@@ -605,7 +680,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "4.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2023/12/18/35428890/3fc7580c01a9e622692402889706c4db_8301615651200775487.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "nefer",
@@ -613,7 +689,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "6.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/10/21/7557acebcb72b4d9912bcb0e6c92306a_3655566527985254987.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "neuvillette",
@@ -621,7 +698,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "4.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/09/26/35428890/0513aa7f482dbb4778545d02f94956fe_7540616405773975535.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "nicole",
@@ -629,7 +707,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "6.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/18/5e875ee63bca70ebeda64e6fa409d31b_5921156294699298125.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "nilou",
@@ -637,7 +716,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "3.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/10/10/35428890/586d726f9ebda3506c78beaaa41f13b6_5916447718992361520.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "ningguang",
@@ -645,7 +725,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Ningguang.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "noelle",
@@ -653,7 +734,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Noel.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "odette",
@@ -661,7 +743,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "7.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/07/963982ad49601f7de6a5ab1a364989f7_3689152522029267720.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "ororon",
@@ -669,7 +752,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "5.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/11/18/e4830690f8b6a1ebb02cfbc8ce955671_8091252479018770784.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "prune",
@@ -677,7 +761,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "6.6",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/19/51e83d3537b37acc3f422910fe5bef82_3083259311239382441.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "qiqi",
@@ -685,7 +770,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Qiqi.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "raiden-shogun",
@@ -693,7 +779,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "2.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shougun.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "razor",
@@ -701,7 +788,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Razor.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "rosaria",
@@ -709,7 +797,8 @@
   "element": "Cryo",
   "rarity": 4,
   "version": "1.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Rosaria.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sandrone",
@@ -717,7 +806,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "6.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/29/4ee285b198b7bb8dba2a0a63aa9ffc9f_7866102664638374858.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sangonomiya-kokomi",
@@ -725,7 +815,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "2.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kokomi.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sayu",
@@ -733,7 +824,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "2.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sayu.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sethos",
@@ -741,7 +833,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "4.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/06/04/35428890/cdb7abfcb86138e5b618946a5466d442_6414132746291261116.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "shenhe",
@@ -749,7 +842,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "2.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Shenhe.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "shikanoin-heizou",
@@ -757,7 +851,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "2.8",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Heizo.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sigewinne",
@@ -765,7 +860,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "4.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/06/26/35428890/2d607aa4d729030ea04f79919257e311_1172370997840232141.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "skirk",
@@ -773,7 +869,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "5.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/16/48dba0c10560a3ef573f17d97408b5a0_2527001828446746987.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "sucrose",
@@ -781,7 +878,8 @@
   "element": "Anemo",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Sucrose.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "tartaglia",
@@ -789,7 +887,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "1.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Tartaglia.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "thoma",
@@ -797,7 +896,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "2.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Tohma.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "tighnari",
@@ -805,7 +905,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "3.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/08/22/35428890/497dd6fac3d3c652a367c67428550747_306268558608889633.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-anemo",
@@ -813,7 +914,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-cryo",
@@ -821,7 +923,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-dendro",
@@ -829,7 +932,8 @@
   "element": "Dendro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-electro",
@@ -837,7 +941,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-geo",
@@ -845,7 +950,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-hydro",
@@ -853,7 +959,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "traveler-pyro",
@@ -861,7 +968,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "1.0",
-  "gacha": false
+  "gacha": false,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_PlayerGirl.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "valeriy",
@@ -869,7 +977,8 @@
   "element": "Electro",
   "rarity": 4,
   "version": "7.2",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/04/08b8d6675d4ddf956f7d46aba8d51fd1_3498151149710385733.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "varesa",
@@ -877,7 +986,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "5.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/03/25/a54efe1bb7e82a589b9af44683a696ca_8635138146175164187.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "varka",
@@ -885,7 +995,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "6.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/02/21/553feb81c3bbc5e3bc69a765e157c33f_8250978205515428490.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "venti",
@@ -893,7 +1004,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Venti.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "vesna",
@@ -901,7 +1013,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "7.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/20/5aa0d3ab5845c5926d388e3dd9077ab4_881544340488400495.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "vodyanitsa",
@@ -909,7 +1022,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "7.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/09/21/e106be431d7c8ebbb9607b032fc66e3d_995961298610120887.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "wanderer",
@@ -917,7 +1031,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "3.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/12/05/35428890/24d97a22be742fb732ea96f625d1faac_2495743636540582085.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "wriothesley",
@@ -925,7 +1040,8 @@
   "element": "Cryo",
   "rarity": 5,
   "version": "4.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/10/15/35428890/31a0eb2dec5d69ca8dd7616572136b8b_8886987124386670150.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xiangling",
@@ -933,7 +1049,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xiangling.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xianyun",
@@ -941,7 +1058,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "4.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/01/29/35428890/2c2be27f8876e9435ab8c8b933b8408c_7973851751945394462.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xiao",
@@ -949,7 +1067,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "1.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xiao.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xilonen",
@@ -957,7 +1076,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "5.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/09/25/b07074c2b9040516fd240b6b8d65c011_2487211347344319683.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xingqiu",
@@ -965,7 +1085,8 @@
   "element": "Hydro",
   "rarity": 4,
   "version": "1.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xingqiu.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "xinyan",
@@ -973,7 +1094,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "1.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Xinyan.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yae-miko",
@@ -981,7 +1103,8 @@
   "element": "Electro",
   "rarity": 5,
   "version": "2.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yae.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yanfei",
@@ -989,7 +1112,8 @@
   "element": "Pyro",
   "rarity": 4,
   "version": "1.5",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Feiyan.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yaoyao",
@@ -997,7 +1121,8 @@
   "element": "Dendro",
   "rarity": 4,
   "version": "3.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/01/15/35428890/5bc9df1fb67391e4c8080da3d855de53_8974356791001371659.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yelan",
@@ -1005,7 +1130,8 @@
   "element": "Hydro",
   "rarity": 5,
   "version": "2.7",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yelan.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yoimiya",
@@ -1013,7 +1139,8 @@
   "element": "Pyro",
   "rarity": 5,
   "version": "2.0",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yoimiya.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yumemizuki-mizuki",
@@ -1021,7 +1148,8 @@
   "element": "Anemo",
   "rarity": 5,
   "version": "5.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/02/08/11662c12fb353d88bd2b20a2726c9f1c_8013472600677983943.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "yun-jin",
@@ -1029,7 +1157,8 @@
   "element": "Geo",
   "rarity": 4,
   "version": "2.4",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Yunjin.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "zhongli",
@@ -1037,7 +1166,8 @@
   "element": "Geo",
   "rarity": 5,
   "version": "1.1",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Zhongli.png?x-oss-process=image/resize,w_128/format,webp"
  },
  {
   "id": "zibai",
@@ -1045,6 +1175,7 @@
   "element": "Geo",
   "rarity": 5,
   "version": "6.3",
-  "gacha": true
+  "gacha": true,
+  "icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/01/29/72161f01ff431c9f099710f92c811454_1654176825175164246.png?x-oss-process=image/resize,w_128/format,webp"
  }
 ]
