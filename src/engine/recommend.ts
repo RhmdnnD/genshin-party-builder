@@ -1,9 +1,9 @@
 import { seasonState, type GameData } from '../data'
 import type { Mode } from '../shared/schema'
 import { createTeamBook, isTraveler, personOf, type Members, type TeamBook } from './expand'
-import { createFit, eligibleForIt, explorationScore, type FitContext } from './fit'
-import { findAlmostTeams, type AlmostTeam } from './missing'
-import { chooseSet, compareTeams, createTraits, rankPool, rankTeam, type RankedTeam } from './rank'
+import { createFit, eligibleForIt, explorationScore, type Fit, type FitContext } from './fit'
+import { coreOf, findAlmostTeams, type AlmostTeam } from './missing'
+import { chooseSet, compareTeams, createTraits, createRanker, rankPool, type RankedTeam } from './rank'
 import { buildTeams, type Team } from './substitute'
 
 export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string }
@@ -19,7 +19,13 @@ export type Engine = {
   book: TeamBook
   /** Karakter yang boleh dipakai di mode ini, tanpa ID yang tidak dikenal. */
   usable(req: Request): Set<string>
-  fit(req: Request): FitContext
+  /** Semua tim yang bisa dibuat sekarang. */
+  teams(req: Request): Team[]
+  /**
+   * Peringkat sebuah tim di mode ini. Untuk SO dipakai bos yang paling cocok.
+   * null berarti tim tidak boleh dipakai atau nilainya di bawah `floor`.
+   */
+  ranker(req: Request): (team: Team, floor?: number) => RankedTeam | null
   recommend(req: Request): Result
 }
 
@@ -76,14 +82,42 @@ export function createEngine(data: GameData): Engine {
     return new Set(req.owned.filter(id => data.characters.has(id) && (!itActive(req) || eligibleForIt(id, data))))
   }
 
+  const usableStars = (req: Request, owned: Set<string>) => new Set(req.starred.filter(id => owned.has(id)))
+
+  // Rekomendasi dan saran gacha memakai daftar tim yang sama untuk satu klik.
+  let last: { key: string; teams: Team[] } | null = null
+  function teams(req: Request): Team[] {
+    const owned = usable(req)
+    const starred = usableStars(req, owned)
+    const key = [req.mode === 'exploration', [...owned].sort(), [...starred].sort()].join(';')
+    if (last?.key !== key) {
+      const built = buildTeams(book, owned, starred, data)
+      if (req.mode === 'exploration') built.push(...autoTeams(owned, starred, data))
+      last = { key, teams: built }
+    }
+    return last.teams
+  }
+
+  function ranker(req: Request) {
+    const context = fit(req)
+    const rank = createRanker(usableStars(req, usable(req)), data, req.today)
+    const bosses = req.mode === 'so' ? data.season.so.bosses.map((_, i) => i) : [0]
+    return (team: Team, floor?: number): RankedTeam | null => {
+      let best: Fit | null = null
+      for (const boss of bosses) {
+        const value = context.fit(team, boss)
+        if (value && (!best || value.tier > best.tier || (value.tier === best.tier && value.fine > best.fine))) best = value
+      }
+      return best && rank(team, best, floor)
+    }
+  }
+
   function recommend(req: Request): Result {
     const owned = usable(req)
-    const starred = new Set(req.starred.filter(id => owned.has(id)))
+    const starred = usableStars(req, owned)
     const context = fit(req)
-    const teams = buildTeams(book, owned, starred, data)
-    if (req.mode === 'exploration') teams.push(...autoTeams(owned, starred, data))
 
-    const traits = teams.map(createTraits(starred, data, req.today))
+    const traits = teams(req).map(createTraits(starred, data, req.today))
     const rank = (boss: number) => rankPool(traits, team => context.fit(team, boss))
 
     const labels = slotLabels(req.mode, data)
@@ -109,19 +143,21 @@ export function createEngine(data: GameData): Engine {
   }
 
   function nearlyComplete(owned: Set<string>, starred: Set<string>, req: Request): AlmostTeam[] {
-    const context = fit(req)
+    const rank = ranker(req)
+    const cores = new Set<string>()
     return findAlmostTeams(book, owned, starred, data)
       .flatMap(almost => {
-        const value = context.fit(almost.team)
-        if (!value) return []
-        const team: Team = { ...almost.team, origin: 'kqm', substitutions: [] }
-        return [{ almost, ranked: rankTeam(team, value, starred, data, req.today) }]
+        const ranked = rank({ ...almost.team, origin: 'kqm', substitutions: [] })
+        return ranked ? [{ almost, ranked }] : []
       })
       .sort((a, b) => compareTeams(a.ranked, b.ranked))
-      .filter(({ ranked }, i, list) => i === 0 || compareTeams(list[i - 1]!.ranked, ranked) !== 0)
+      .filter(({ almost }) => {
+        const core = coreOf(almost)
+        return !cores.has(core) && cores.add(core)
+      })
       .slice(0, MAX_NEARLY_COMPLETE)
       .map(({ almost }) => almost)
   }
 
-  return { data, book, usable, fit, recommend }
+  return { data, book, usable, teams, ranker, recommend }
 }

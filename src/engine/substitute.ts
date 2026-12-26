@@ -64,7 +64,7 @@ function substitute(template: Template, slots: Filling[][], find: Finder): Team[
 export function buildTeams(book: TeamBook, owned: Set<string>, starred: Set<string>, data: GameData): Team[] {
   const find = createFinder(book, owned, data)
   const teams = book.templates.flatMap((template): Team[] => {
-    const slots = template.slots.map(s => topFillings(s.filter(f => owned.has(f.id)), starred, data))
+    const slots = template.slots.map(s => topFillings(s, owned, starred))
     if (slots.some(s => s.length === 0)) return substitute(template, slots, find)
     return combine(template, slots).map(team => ({ ...team, origin: 'kqm', substitutions: [] }))
   })

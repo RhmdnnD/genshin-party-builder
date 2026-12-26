@@ -100,20 +100,38 @@ function compileTemplates(data: GameData): Template[] {
         id: `${guide.slug}#${index}`,
         name: team.name,
         labels: team.slots.map(s => s.label),
-        slots,
+        slots: slots.map(s => byPreference(s, data)),
         mainSlot: mainSlotOf(slots, guide.ownerId, data),
         source: { slug: guide.slug, url: guide.url, version: guide.version, modified: guide.modified },
       }]
     }))
 }
 
-/** Pengisi terbaik untuk satu slot: semua karakter bernama, ditambah beberapa pengisi umum. */
-export function topFillings(fillings: Filling[], starred: Set<string>, data: GameData): Filling[] {
+/** Karakter bernama dulu, lalu pengisi umum dari yang paling sering dipakai di SA. */
+function byPreference(fillings: Filling[], data: GameData): Filling[] {
   const usage = (id: string) => data.abyss.usage[id] ?? 0
-  const generic = fillings
-    .filter(f => f.generic)
-    .sort((a, b) => Number(starred.has(b.id)) - Number(starred.has(a.id)) || usage(b.id) - usage(a.id))
-  return [...fillings.filter(f => !f.generic), ...generic.slice(0, MAX_FILLERS)]
+  return [...fillings].sort((a, b) =>
+    Number(a.generic) - Number(b.generic) || (a.generic ? usage(b.id) - usage(a.id) : 0))
+}
+
+/**
+ * Pengisi terbaik yang dimiliki untuk satu slot: semua karakter bernama, ditambah beberapa pengisi umum
+ * dengan bintang lebih dulu. `fillings` harus berasal dari Template supaya urutannya sudah benar.
+ */
+export function topFillings(fillings: Filling[], owned: { has(id: string): boolean }, starred: Set<string>): Filling[] {
+  const top: Filling[] = []
+  const others: Filling[] = []
+  let stars = 0
+  for (const f of fillings) {
+    if (!owned.has(f.id)) continue
+    if (!f.generic) top.push(f)
+    else if (!starred.has(f.id)) others.push(f)
+    else if (stars < MAX_FILLERS) {
+      top.push(f)
+      stars++
+    }
+  }
+  return top.concat(others.slice(0, MAX_FILLERS - stars))
 }
 
 /** Semua kombinasi pengisi slot tanpa orang yang sama. */
@@ -169,7 +187,7 @@ export function createTeamBook(data: GameData): TeamBook {
   const templates = compileTemplates(data)
   const none = new Set<string>()
   const all = mergeTeams(
-    templates.flatMap(t => combine(t, t.slots.map(s => topFillings(s, none, data)))),
+    templates.flatMap(t => combine(t, t.slots.map(s => topFillings(s, data.characters, none)))),
     countGeneric,
   )
   const sameSlot = new Map<string, string[]>()

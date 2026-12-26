@@ -82,9 +82,16 @@ export function rankPool(traits: Traits[], fit: (team: Team) => Fit | null): Ran
     .sort(compareTeams)
 }
 
-export function rankTeam(team: Team, fit: Fit, starred: Set<string>, data: GameData, today: string): RankedTeam {
-  const traits = createTraits(starred, data, today)(team)
-  return { ...team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score: scoreTraits(traits, fit) }
+/** Mengembalikan null jika nilainya di bawah `floor`, tanpa membuat objek hasil. */
+export type Ranker = (team: Team, fit: Fit, floor?: number) => RankedTeam | null
+
+export function createRanker(starred: Set<string>, data: GameData, today: string): Ranker {
+  const traitsOf = createTraits(starred, data, today)
+  return (team, fit, floor = -Infinity) => {
+    const traits = traitsOf(team)
+    const score = scoreTraits(traits, fit)
+    return score < floor ? null : { ...team, fit, hasStar: traits.hasStar, staleGuide: traits.staleGuide, score }
+  }
 }
 
 /** Negatif berarti `a` lebih dulu. */

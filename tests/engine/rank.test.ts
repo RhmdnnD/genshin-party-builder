@@ -1,5 +1,5 @@
 import type { Fit } from '../../src/engine/fit'
-import { chooseSet, compareTeams, isStale, rankTeam, type RankedTeam } from '../../src/engine/rank'
+import { chooseSet, compareTeams, createRanker, isStale, type RankedTeam } from '../../src/engine/rank'
 import type { Members } from '../../src/engine/expand'
 import { makeData } from './fixture'
 
@@ -14,7 +14,7 @@ function ranked(members: Members, { star = false, tier = 1, subs = 0, version = 
     origin: 'kqm' as const,
     substitutions: Array.from({ length: subs }, () => ({ missing: 'x', replacement: members[1], generic: false })),
   }
-  return rankTeam(team, { tier, fine }, new Set(star ? [members[0]] : []), data, today)
+  return createRanker(new Set(star ? [members[0]] : []), data, today)(team, { tier, fine })!
 }
 const before = (a: Spec, b: Spec) =>
   expect(compareTeams(ranked(['a', 'b', 'c', 'd'], a), ranked(['e', 'f', 'g', 'h'], b))).toBeLessThan(0)
