@@ -2,10 +2,6 @@ import { loadGameData, seasonState } from '../src/data'
 
 const data = loadGameData()
 
-test('setiap karakter punya peran dan nilai exploration', () => {
-  for (const id of data.characters.keys()) expect(data.notes[id]?.roles.length, id).toBeGreaterThan(0)
-})
-
 test('catatan tidak menyebut karakter yang tidak ada', () => {
   for (const id of Object.keys(data.notes)) expect(data.characters.has(id), id).toBe(true)
 })

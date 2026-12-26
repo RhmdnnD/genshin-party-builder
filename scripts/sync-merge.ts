@@ -33,5 +33,7 @@ export function mergeKqm(
     if (!guide) issues.push(kept ? `${slug}: gagal dibaca, memakai data lama` : `${slug}: gagal dibaca, belum ada data lama`)
   }
   guides.sort((a, b) => (a.slug < b.slug ? -1 : 1))
-  return { data: { updatedAt: now, guides }, accepted: true, issues }
+  // Tanggal hanya berubah bersama isinya, supaya pembaruan harian tidak membuat commit kosong.
+  const unchanged = prev !== null && JSON.stringify(prev.guides) === JSON.stringify(guides)
+  return { data: unchanged ? prev : { updatedAt: now, guides }, accepted: true, issues }
 }

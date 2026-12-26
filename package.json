@@ -4,12 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "start": "tsx scripts/start.ts",
     "dev": "vite",
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "characters": "tsx scripts/build-characters.ts",
-    "sync": "tsx scripts/sync.ts"
+    "sync": "tsx scripts/sync.ts",
+    "reminders": "tsx scripts/season-reminder.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

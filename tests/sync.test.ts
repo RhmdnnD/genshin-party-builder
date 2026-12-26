@@ -54,3 +54,8 @@ test('masalah pembacaan ikut dilaporkan walau panduannya terbaca', () => {
   expect(r.accepted).toBe(true)
   expect(r.issues.join()).toContain('Siapa')
 })
+
+test('isi yang sama tidak mengubah tanggal, supaya tidak ada commit harian kosong', () => {
+  const same = prev(10).guides.map(g => ({ slug: g.slug, guide: g, issues: [] }))
+  expect(mergeKqm(prev(10), same, now).data).toEqual(prev(10))
+})
