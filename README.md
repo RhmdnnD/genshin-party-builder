@@ -54,14 +54,20 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 | `Isi peran di roles.json: ...` | Ada karakter baru tanpa peran. |
 | `Tes gagal` | Data baru tidak disimpan. |
 
-## Sebelum dirilis untuk umum
+## Sebelum web diterbitkan
+
+Repo ini publik, tetapi webnya belum diterbitkan.
 
 Workflow **Terbitkan** tidak berjalan sampai semua ini selesai:
 
-1. KQM mengizinkan daftar timnya ditampilkan, dan nanti juga rotasi dan build.
+1. KQM mengizinkan daftar timnya ditampilkan. Rotasi dan build dari KQM juga baru dimasukkan ke repo setelah ada izin.
 2. YShelper mengizinkan datanya dipakai.
-3. Setelah izin 1 dan 2 ada, repo dibuat publik dan GitHub Pages diatur memakai GitHub Actions.
+3. GitHub Pages diatur memakai GitHub Actions.
 4. Variabel repo `PUBLIC_RELEASE` diisi `true`.
+
+## Sumber data
+
+Susunan tim berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
 
 ## Berkontribusi
 
