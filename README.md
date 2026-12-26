@@ -60,8 +60,16 @@ Workflow **Terbitkan** tidak berjalan sampai semua ini selesai:
 
 1. KQM mengizinkan daftar timnya ditampilkan, dan nanti juga rotasi dan build.
 2. YShelper mengizinkan datanya dipakai.
-3. Repo dibuat publik, dan GitHub Pages diatur memakai GitHub Actions.
+3. Setelah izin 1 dan 2 ada, repo dibuat publik dan GitHub Pages diatur memakai GitHub Actions.
 4. Variabel repo `PUBLIC_RELEASE` diisi `true`.
+
+## Berkontribusi
+
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Lisensi
+
+Kode di repo ini memakai [lisensi MIT](LICENSE). Lisensi itu tidak mencakup data dari KQM dan YShelper, atau nama dan materi Genshin Impact milik HoYoverse.
 
 ## Pengembangan
 
