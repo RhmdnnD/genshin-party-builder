@@ -12,6 +12,7 @@ export function resolveName(name: string, characters: Character[]): string | nul
   if (ALIASES[key]) return ALIASES[key]
   const exact = characters.find(c => squash(c.name) === key || squash(c.id) === key)
   if (exact) return exact.id
-  const byWord = characters.filter(c => c.name.split(' ').some(word => squash(word) === key))
+  // Kata seperti "Anemo" bukan nama panggilan Traveler.
+  const byWord = characters.filter(c => !c.id.startsWith('traveler-') && c.name.split(' ').some(word => squash(word) === key))
   return byWord.length === 1 ? byWord[0]!.id : null
 }

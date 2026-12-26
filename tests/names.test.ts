@@ -14,4 +14,5 @@ test.each([
 test('nama tidak dikenal atau ambigu menjadi null', () => {
   expect(resolveName('Bukan Karakter', characters)).toBeNull()
   expect(resolveName('Traveler', characters)).toBeNull()
+  expect(resolveName('Anemo', characters)).toBeNull()
 })
