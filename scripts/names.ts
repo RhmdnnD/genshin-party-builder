@@ -1,0 +1,17 @@
+import type { Character } from '../src/shared/schema'
+
+/** Nama panggilan yang tidak bisa ditebak dari nama resminya. */
+const ALIASES: Record<string, string> = { childe: 'tartaglia', ambor: 'amber' }
+
+const squash = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
+
+/** Mengubah nama atau slug menjadi ID karakter; null jika tidak dikenal atau ambigu. */
+export function resolveName(name: string, characters: Character[]): string | null {
+  const key = squash(name)
+  if (!key) return null
+  if (ALIASES[key]) return ALIASES[key]
+  const exact = characters.find(c => squash(c.name) === key || squash(c.id) === key)
+  if (exact) return exact.id
+  const byWord = characters.filter(c => c.name.split(' ').some(word => squash(word) === key))
+  return byWord.length === 1 ? byWord[0]!.id : null
+}

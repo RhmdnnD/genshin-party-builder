@@ -1,0 +1,1050 @@
+[
+ {
+  "id": "aino",
+  "name": "Aino",
+  "element": "Hydro",
+  "rarity": 4,
+  "version": "6.0",
+  "gacha": true
+ },
+ {
+  "id": "albedo",
+  "name": "Albedo",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "1.2",
+  "gacha": true
+ },
+ {
+  "id": "alhaitham",
+  "name": "Alhaitham",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "3.4",
+  "gacha": true
+ },
+ {
+  "id": "aloy",
+  "name": "Aloy",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "2.1",
+  "gacha": false
+ },
+ {
+  "id": "alyosha",
+  "name": "Alyosha",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "7.0",
+  "gacha": true
+ },
+ {
+  "id": "amber",
+  "name": "Amber",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "anastasya",
+  "name": "Anastasya",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "7.3",
+  "gacha": true
+ },
+ {
+  "id": "arataki-itto",
+  "name": "Arataki Itto",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "2.3",
+  "gacha": true
+ },
+ {
+  "id": "arlecchino",
+  "name": "Arlecchino",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "4.6",
+  "gacha": true
+ },
+ {
+  "id": "baizhu",
+  "name": "Baizhu",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "3.6",
+  "gacha": true
+ },
+ {
+  "id": "barbara",
+  "name": "Barbara",
+  "element": "Hydro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "beidou",
+  "name": "Beidou",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "bennett",
+  "name": "Bennett",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "candace",
+  "name": "Candace",
+  "element": "Hydro",
+  "rarity": 4,
+  "version": "3.1",
+  "gacha": true
+ },
+ {
+  "id": "charlotte",
+  "name": "Charlotte",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "4.2",
+  "gacha": true
+ },
+ {
+  "id": "chasca",
+  "name": "Chasca",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "5.2",
+  "gacha": true
+ },
+ {
+  "id": "chevreuse",
+  "name": "Chevreuse",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "4.3",
+  "gacha": true
+ },
+ {
+  "id": "chiori",
+  "name": "Chiori",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "4.5",
+  "gacha": true
+ },
+ {
+  "id": "chongyun",
+  "name": "Chongyun",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "citlali",
+  "name": "Citlali",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "5.3",
+  "gacha": true
+ },
+ {
+  "id": "clorinde",
+  "name": "Clorinde",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "4.7",
+  "gacha": true
+ },
+ {
+  "id": "collei",
+  "name": "Collei",
+  "element": "Dendro",
+  "rarity": 4,
+  "version": "3.0",
+  "gacha": true
+ },
+ {
+  "id": "columbina",
+  "name": "Columbina",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "6.3",
+  "gacha": true
+ },
+ {
+  "id": "cyno",
+  "name": "Cyno",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "3.1",
+  "gacha": true
+ },
+ {
+  "id": "dahlia",
+  "name": "Dahlia",
+  "element": "Hydro",
+  "rarity": 4,
+  "version": "5.7",
+  "gacha": true
+ },
+ {
+  "id": "danica",
+  "name": "Danica",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "7.3",
+  "gacha": true
+ },
+ {
+  "id": "dehya",
+  "name": "Dehya",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "3.5",
+  "gacha": true
+ },
+ {
+  "id": "diluc",
+  "name": "Diluc",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "diona",
+  "name": "Diona",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "1.1",
+  "gacha": true
+ },
+ {
+  "id": "dori",
+  "name": "Dori",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "3.0",
+  "gacha": true
+ },
+ {
+  "id": "durin",
+  "name": "Durin",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "6.2",
+  "gacha": true
+ },
+ {
+  "id": "emilie",
+  "name": "Emilie",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "4.8",
+  "gacha": true
+ },
+ {
+  "id": "escoffier",
+  "name": "Escoffier",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "5.6",
+  "gacha": true
+ },
+ {
+  "id": "eula",
+  "name": "Eula",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "1.5",
+  "gacha": true
+ },
+ {
+  "id": "faruzan",
+  "name": "Faruzan",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "3.3",
+  "gacha": true
+ },
+ {
+  "id": "fischl",
+  "name": "Fischl",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "flins",
+  "name": "Flins",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "6.0",
+  "gacha": true
+ },
+ {
+  "id": "freminet",
+  "name": "Freminet",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "4.0",
+  "gacha": true
+ },
+ {
+  "id": "furina",
+  "name": "Furina",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "4.2",
+  "gacha": true
+ },
+ {
+  "id": "gaming",
+  "name": "Gaming",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "4.4",
+  "gacha": true
+ },
+ {
+  "id": "ganyu",
+  "name": "Ganyu",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "1.2",
+  "gacha": true
+ },
+ {
+  "id": "gorou",
+  "name": "Gorou",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "2.3",
+  "gacha": true
+ },
+ {
+  "id": "hu-tao",
+  "name": "Hu Tao",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "1.3",
+  "gacha": true
+ },
+ {
+  "id": "iansan",
+  "name": "Iansan",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "5.5",
+  "gacha": true
+ },
+ {
+  "id": "ifa",
+  "name": "Ifa",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "5.6",
+  "gacha": true
+ },
+ {
+  "id": "illuga",
+  "name": "Illuga",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "6.3",
+  "gacha": true
+ },
+ {
+  "id": "ineffa",
+  "name": "Ineffa",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "5.8",
+  "gacha": true
+ },
+ {
+  "id": "jahoda",
+  "name": "Jahoda",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "6.2",
+  "gacha": true
+ },
+ {
+  "id": "jean",
+  "name": "Jean",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "kachina",
+  "name": "Kachina",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "5.0",
+  "gacha": true
+ },
+ {
+  "id": "kaedehara-kazuha",
+  "name": "Kaedehara Kazuha",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "1.6",
+  "gacha": true
+ },
+ {
+  "id": "kaeya",
+  "name": "Kaeya",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "kamisato-ayaka",
+  "name": "Kamisato Ayaka",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "2.0",
+  "gacha": true
+ },
+ {
+  "id": "kamisato-ayato",
+  "name": "Kamisato Ayato",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "2.6",
+  "gacha": true
+ },
+ {
+  "id": "kaveh",
+  "name": "Kaveh",
+  "element": "Dendro",
+  "rarity": 4,
+  "version": "3.6",
+  "gacha": true
+ },
+ {
+  "id": "keqing",
+  "name": "Keqing",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "kinich",
+  "name": "Kinich",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "5.0",
+  "gacha": true
+ },
+ {
+  "id": "kirara",
+  "name": "Kirara",
+  "element": "Dendro",
+  "rarity": 4,
+  "version": "3.7",
+  "gacha": true
+ },
+ {
+  "id": "klee",
+  "name": "Klee",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "kujou-sara",
+  "name": "Kujou Sara",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "2.1",
+  "gacha": true
+ },
+ {
+  "id": "kuki-shinobu",
+  "name": "Kuki Shinobu",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "2.7",
+  "gacha": true
+ },
+ {
+  "id": "lan-yan",
+  "name": "Lan Yan",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "5.3",
+  "gacha": true
+ },
+ {
+  "id": "lauma",
+  "name": "Lauma",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "6.0",
+  "gacha": true
+ },
+ {
+  "id": "layla",
+  "name": "Layla",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "3.2",
+  "gacha": true
+ },
+ {
+  "id": "linnea",
+  "name": "Linnea",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "6.5",
+  "gacha": true
+ },
+ {
+  "id": "lisa",
+  "name": "Lisa",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "lohen",
+  "name": "Lohen",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "6.6",
+  "gacha": true
+ },
+ {
+  "id": "lynette",
+  "name": "Lynette",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "4.0",
+  "gacha": true
+ },
+ {
+  "id": "lyney",
+  "name": "Lyney",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "4.0",
+  "gacha": true
+ },
+ {
+  "id": "mavuika",
+  "name": "Mavuika",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "5.3",
+  "gacha": true
+ },
+ {
+  "id": "mika",
+  "name": "Mika",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "3.5",
+  "gacha": true
+ },
+ {
+  "id": "mitya",
+  "name": "Mitya",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "7.2",
+  "gacha": true
+ },
+ {
+  "id": "mona",
+  "name": "Mona",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "mualani",
+  "name": "Mualani",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "5.0",
+  "gacha": true
+ },
+ {
+  "id": "nahida",
+  "name": "Nahida",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "3.2",
+  "gacha": true
+ },
+ {
+  "id": "navia",
+  "name": "Navia",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "4.3",
+  "gacha": true
+ },
+ {
+  "id": "nefer",
+  "name": "Nefer",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "6.1",
+  "gacha": true
+ },
+ {
+  "id": "neuvillette",
+  "name": "Neuvillette",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "4.1",
+  "gacha": true
+ },
+ {
+  "id": "nicole",
+  "name": "Nicole",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "6.6",
+  "gacha": true
+ },
+ {
+  "id": "nilou",
+  "name": "Nilou",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "3.1",
+  "gacha": true
+ },
+ {
+  "id": "ningguang",
+  "name": "Ningguang",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "noelle",
+  "name": "Noelle",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "odette",
+  "name": "Odette",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "7.0",
+  "gacha": true
+ },
+ {
+  "id": "ororon",
+  "name": "Ororon",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "5.2",
+  "gacha": true
+ },
+ {
+  "id": "prune",
+  "name": "Prune",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "6.6",
+  "gacha": true
+ },
+ {
+  "id": "qiqi",
+  "name": "Qiqi",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "raiden-shogun",
+  "name": "Raiden Shogun",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "2.1",
+  "gacha": true
+ },
+ {
+  "id": "razor",
+  "name": "Razor",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "rosaria",
+  "name": "Rosaria",
+  "element": "Cryo",
+  "rarity": 4,
+  "version": "1.4",
+  "gacha": true
+ },
+ {
+  "id": "sandrone",
+  "name": "Sandrone",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "6.7",
+  "gacha": true
+ },
+ {
+  "id": "sangonomiya-kokomi",
+  "name": "Sangonomiya Kokomi",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "2.1",
+  "gacha": true
+ },
+ {
+  "id": "sayu",
+  "name": "Sayu",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "2.0",
+  "gacha": true
+ },
+ {
+  "id": "sethos",
+  "name": "Sethos",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "4.7",
+  "gacha": true
+ },
+ {
+  "id": "shenhe",
+  "name": "Shenhe",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "2.4",
+  "gacha": true
+ },
+ {
+  "id": "shikanoin-heizou",
+  "name": "Shikanoin Heizou",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "2.8",
+  "gacha": true
+ },
+ {
+  "id": "sigewinne",
+  "name": "Sigewinne",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "4.7",
+  "gacha": true
+ },
+ {
+  "id": "skirk",
+  "name": "Skirk",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "5.7",
+  "gacha": true
+ },
+ {
+  "id": "sucrose",
+  "name": "Sucrose",
+  "element": "Anemo",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "tartaglia",
+  "name": "Tartaglia",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "1.1",
+  "gacha": true
+ },
+ {
+  "id": "thoma",
+  "name": "Thoma",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "2.2",
+  "gacha": true
+ },
+ {
+  "id": "tighnari",
+  "name": "Tighnari",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "3.0",
+  "gacha": true
+ },
+ {
+  "id": "traveler-anemo",
+  "name": "Anemo Traveler",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-cryo",
+  "name": "Cryo Traveler",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-dendro",
+  "name": "Dendro Traveler",
+  "element": "Dendro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-electro",
+  "name": "Electro Traveler",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-geo",
+  "name": "Geo Traveler",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-hydro",
+  "name": "Hydro Traveler",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "traveler-pyro",
+  "name": "Pyro Traveler",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": false
+ },
+ {
+  "id": "valeriy",
+  "name": "Valeriy",
+  "element": "Electro",
+  "rarity": 4,
+  "version": "7.2",
+  "gacha": true
+ },
+ {
+  "id": "varesa",
+  "name": "Varesa",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "5.5",
+  "gacha": true
+ },
+ {
+  "id": "varka",
+  "name": "Varka",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "6.4",
+  "gacha": true
+ },
+ {
+  "id": "venti",
+  "name": "Venti",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "vesna",
+  "name": "Vesna",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "7.1",
+  "gacha": true
+ },
+ {
+  "id": "vodyanitsa",
+  "name": "Vodyanitsa",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "7.1",
+  "gacha": true
+ },
+ {
+  "id": "wanderer",
+  "name": "Wanderer",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "3.3",
+  "gacha": true
+ },
+ {
+  "id": "wriothesley",
+  "name": "Wriothesley",
+  "element": "Cryo",
+  "rarity": 5,
+  "version": "4.1",
+  "gacha": true
+ },
+ {
+  "id": "xiangling",
+  "name": "Xiangling",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "xianyun",
+  "name": "Xianyun",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "4.4",
+  "gacha": true
+ },
+ {
+  "id": "xiao",
+  "name": "Xiao",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "1.3",
+  "gacha": true
+ },
+ {
+  "id": "xilonen",
+  "name": "Xilonen",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "5.1",
+  "gacha": true
+ },
+ {
+  "id": "xingqiu",
+  "name": "Xingqiu",
+  "element": "Hydro",
+  "rarity": 4,
+  "version": "1.0",
+  "gacha": true
+ },
+ {
+  "id": "xinyan",
+  "name": "Xinyan",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "1.1",
+  "gacha": true
+ },
+ {
+  "id": "yae-miko",
+  "name": "Yae Miko",
+  "element": "Electro",
+  "rarity": 5,
+  "version": "2.5",
+  "gacha": true
+ },
+ {
+  "id": "yanfei",
+  "name": "Yanfei",
+  "element": "Pyro",
+  "rarity": 4,
+  "version": "1.5",
+  "gacha": true
+ },
+ {
+  "id": "yaoyao",
+  "name": "Yaoyao",
+  "element": "Dendro",
+  "rarity": 4,
+  "version": "3.4",
+  "gacha": true
+ },
+ {
+  "id": "yelan",
+  "name": "Yelan",
+  "element": "Hydro",
+  "rarity": 5,
+  "version": "2.7",
+  "gacha": true
+ },
+ {
+  "id": "yoimiya",
+  "name": "Yoimiya",
+  "element": "Pyro",
+  "rarity": 5,
+  "version": "2.0",
+  "gacha": true
+ },
+ {
+  "id": "yumemizuki-mizuki",
+  "name": "Yumemizuki Mizuki",
+  "element": "Anemo",
+  "rarity": 5,
+  "version": "5.4",
+  "gacha": true
+ },
+ {
+  "id": "yun-jin",
+  "name": "Yun Jin",
+  "element": "Geo",
+  "rarity": 4,
+  "version": "2.4",
+  "gacha": true
+ },
+ {
+  "id": "zhongli",
+  "name": "Zhongli",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "1.1",
+  "gacha": true
+ },
+ {
+  "id": "zibai",
+  "name": "Zibai",
+  "element": "Geo",
+  "rarity": 5,
+  "version": "6.3",
+  "gacha": true
+ }
+]
