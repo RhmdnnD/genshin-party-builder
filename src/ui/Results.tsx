@@ -62,9 +62,9 @@ export function Results({ engine, req }: { engine: Engine; req: Request }) {
       )}
       {hasTeam && (
         <div className="teams">
-          {result.slots.map(({ label, team }, i) => (
+          {result.slots.map(({ boss, team }, i) => (
             <TeamCard
-              key={label} label={label} team={team} {...shared}
+              key={i} label={boss !== null ? data.season.so.bosses[boss]!.name : req.mode === 'exploration' ? 'Tim utama' : `Tim ${i + 1}`} team={team} {...shared}
               hint={req.mode === 'so' && !result.seasonStale ? bossHint(data.season.so.bosses[i]!) : null}
             />
           ))}
