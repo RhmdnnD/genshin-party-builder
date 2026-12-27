@@ -1237,6 +1237,7 @@
        "odette",
        "alyosha",
        "sandrone",
+       "traveler-cryo",
        "cyno"
       ]
      },
@@ -1254,6 +1255,7 @@
       "actors": [
        "alyosha",
        "qiqi",
+       "traveler-cryo",
        "sandrone"
       ]
      },
@@ -1272,6 +1274,7 @@
       "actors": [
        "alyosha",
        "qiqi",
+       "traveler-cryo",
        "cyno"
       ]
      },
@@ -1307,7 +1310,8 @@
       "actors": [
        "beidou",
        "diona",
-       "alyosha"
+       "alyosha",
+       "traveler-cryo"
       ]
      },
      {
@@ -1324,7 +1328,8 @@
       "actors": [
        "alyosha",
        "kaeya",
-       "sucrose"
+       "sucrose",
+       "traveler-cryo"
       ]
      },
      {
@@ -4085,7 +4090,8 @@
       "actors": [
        "baizhu",
        "nilou",
-       "xingqiu"
+       "xingqiu",
+       "traveler-dendro"
       ]
      },
      {
@@ -4192,6 +4198,7 @@
        "Baizhu E N3D"
       ],
       "actors": [
+       "traveler-dendro",
        "kuki-shinobu",
        "xingqiu",
        "baizhu"
@@ -4370,6 +4377,7 @@
       "actors": [
        "lisa",
        "baizhu",
+       "traveler-dendro",
        "fischl"
       ]
      },
@@ -7927,6 +7935,7 @@
       "actors": [
        "zhongli",
        "columbina",
+       "traveler-geo",
        "chiori"
       ]
      },
@@ -7947,7 +7956,8 @@
       "actors": [
        "chiori",
        "mona",
-       "fischl"
+       "fischl",
+       "traveler-geo"
       ]
      },
      {
@@ -8165,6 +8175,7 @@
       "actors": [
        "chiori",
        "bennett",
+       "traveler-geo",
        "fischl"
       ]
      },
@@ -8188,7 +8199,8 @@
       "actors": [
        "chiori",
        "bennett",
-       "xiangling"
+       "xiangling",
+       "traveler-geo"
       ]
      }
     ]
@@ -10668,6 +10680,7 @@
       "actors": [
        "columbina",
        "illuga",
+       "traveler-geo",
        "linnea"
       ]
      },
@@ -12460,6 +12473,7 @@
       ],
       "actors": [
        "yae-miko",
+       "traveler-cryo",
        "diona",
        "cyno"
       ]
@@ -12570,6 +12584,7 @@
       "actors": [
        "diona",
        "sucrose",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -12712,7 +12727,8 @@
       "actors": [
        "xingqiu",
        "diona",
-       "kaeya"
+       "kaeya",
+       "traveler-anemo"
       ]
      },
      {
@@ -14856,7 +14872,8 @@
       "actors": [
        "yae-miko",
        "odette",
-       "escoffier"
+       "escoffier",
+       "traveler-cryo"
       ]
      },
      {
@@ -14873,7 +14890,8 @@
       "actors": [
        "alyosha",
        "escoffier",
-       "sucrose"
+       "sucrose",
+       "traveler-cryo"
       ]
      }
     ]
@@ -20238,6 +20256,7 @@
       "actors": [
        "xingqiu",
        "illuga",
+       "traveler-geo",
        "zibai"
       ]
      },
@@ -20314,6 +20333,7 @@
       "actors": [
        "columbina",
        "illuga",
+       "traveler-geo",
        "linnea"
       ]
      },
@@ -20508,6 +20528,7 @@
       "actors": [
        "xingqiu",
        "illuga",
+       "traveler-geo",
        "noelle"
       ]
      },
@@ -27791,6 +27812,7 @@
       "actors": [
        "linnea",
        "aino",
+       "traveler-geo",
        "noelle"
       ]
      },
@@ -28375,6 +28397,7 @@
       "actors": [
        "emilie",
        "nicole",
+       "traveler-pyro",
        "lohen"
       ]
      },
@@ -30247,6 +30270,7 @@
       "actors": [
        "odette",
        "faruzan",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30264,6 +30288,7 @@
       "actors": [
        "odette",
        "sucrose",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30281,6 +30306,7 @@
       "actors": [
        "odette",
        "diona",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30298,6 +30324,7 @@
       "actors": [
        "qiqi",
        "odette",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30315,6 +30342,7 @@
       "actors": [
        "odette",
        "lan-yan",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30332,6 +30360,7 @@
       "actors": [
        "odette",
        "zhongli",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30367,6 +30396,7 @@
       "actors": [
        "diona",
        "sucrose",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -30384,6 +30414,7 @@
       "actors": [
        "qiqi",
        "sucrose",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -33218,6 +33249,7 @@
       ],
       "actors": [
        "neuvillette",
+       "traveler-dendro",
        "kuki-shinobu",
        "collei"
       ]
@@ -38700,6 +38732,7 @@
       "actors": [
        "odette",
        "sucrose",
+       "traveler-cryo",
        "sandrone"
       ]
      }
@@ -40646,7 +40679,8 @@
       "actors": [
        "nilou",
        "nahida",
-       "sigewinne"
+       "sigewinne",
+       "traveler-dendro"
       ]
      },
      {
@@ -40667,7 +40701,8 @@
       "actors": [
        "nilou",
        "collei",
-       "sigewinne"
+       "sigewinne",
+       "traveler-dendro"
       ]
      },
      {
@@ -41807,6 +41842,7 @@
       ],
       "actors": [
        "xingqiu",
+       "traveler-dendro",
        "beidou",
        "sucrose"
       ]
@@ -44669,6 +44705,7 @@
       "actors": [
        "vodyanitsa",
        "odette",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -44723,6 +44760,7 @@
       "actors": [
        "diona",
        "vodyanitsa",
+       "traveler-cryo",
        "yumemizuki-mizuki"
       ]
      },
@@ -45135,6 +45173,7 @@
       ],
       "actors": [
        "xingqiu",
+       "traveler-dendro",
        "fischl",
        "wanderer"
       ]

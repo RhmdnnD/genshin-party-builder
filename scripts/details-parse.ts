@@ -53,10 +53,14 @@ export function readRotations({ $, guide, teamAt }: ReturnType<typeof readGuide>
   const rotations: Rotation[] = []
   if (!guide) return rotations
   let team: string | null = null
+  let traveler: string | null = null
   $('body *').each((_, el) => {
     if (teamAt.has(el)) {
       const index = teamAt.get(el)!
-      team = index === null ? null : teamLine(guide.teams[index]!.slots.map(s => s.label))
+      const slots = index === null ? [] : guide.teams[index]!.slots
+      team = index === null ? null : teamLine(slots.map(s => s.label))
+      const travelers = slots.flatMap(s => s.options.flatMap(o => (o.type === 'character' && o.id.startsWith('traveler-') ? [o.id] : [])))
+      traveler = travelers.length === 1 ? travelers[0]! : null
     }
     if (el.tagName !== 'p' || !$(el).hasClass('rot') || team === null) return
     let heading: ReturnType<typeof readTitle> = { title: null, phase: null }
@@ -68,7 +72,7 @@ export function readRotations({ $, guide, teamAt }: ReturnType<typeof readGuide>
         continue
       }
       const phase = prefix ? clean(prefix[1]!) : heading.phase
-      const actors = new Set(steps.flatMap(s => s.split('/').flatMap(part => actorOf(part, characters) ?? [])))
+      const actors = new Set(steps.flatMap(s => s.split('/').flatMap(part => actorOf(part, characters) ?? (/^\W*(Traveler|MC)\b/.test(part) && traveler ? traveler : []))))
       rotations.push({ team, title: heading.title, phase, kind: EXTRA.test(phase ?? '') ? 'extra' : 'main', steps, actors: [...actors] })
     }
   })

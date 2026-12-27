@@ -46,6 +46,11 @@ describe('rotasi', () => {
     ])
   })
 
+  test('Traveler tanpa elemen adalah Traveler di baris timnya', () => {
+    const html = page('<figcaption>Alyosha — Qiqi — Cryo Traveler — Sandrone</figcaption><p class="rot">Alyosha EQ &gt; Traveler¹ E N1C Q &gt; Sandrone combo</p>')
+    expect(rotationsOf('alyosha', html)[0]!.actors).toEqual(['alyosha', 'traveler-cryo', 'sandrone'])
+  })
+
   test('rotasi setelah baris tim yang tidak terbaca tidak menempel ke tim sebelumnya', () => {
     const html = page(`<figcaption>Clorinde — Sara — Chevreuse — Mavuika</figcaption>
       <figcaption>Clorinde — Siapa — Chevreuse — Mavuika</figcaption><p class="rot">Siapa E &gt; Clorinde E</p>`)
