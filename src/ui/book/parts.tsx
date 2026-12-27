@@ -41,6 +41,7 @@ type ItemProps = {
   button?: { role?: 'checkbox'; on: boolean; onClick(): void }
 }
 export function Item({ character, starred, missing, button }: ItemProps) {
+  const { t } = useLang()
   const { name, element, rarity, icon } = character
   const body = (
     <>
@@ -50,10 +51,10 @@ export function Item({ character, starred, missing, button }: ItemProps) {
       {starred && <span className="str" aria-hidden="true">★</span>}
     </>
   )
-  if (!button) return <span className="item" data-rarity={rarity} data-missing={missing || undefined} title={name}>{body}<span className="sr">{name}, {element}</span></span>
+  if (!button) return <span className="item" data-rarity={rarity} data-missing={missing || undefined} title={name}>{body}<span className="sr">{name}, {element}</span>{starred && <span className="sr">{t.common.star}</span>}</span>
   const state = button.role === 'checkbox' ? { role: 'checkbox', 'aria-checked': button.on } : { 'aria-pressed': button.on }
   return (
-    <button type="button" className="item" data-rarity={rarity} aria-label={name} aria-description={element} title={name} onClick={button.onClick} {...state}>
+    <button type="button" className="item" data-rarity={rarity} aria-label={name} aria-description={starred ? `${element}, ${t.common.star}` : element} title={name} onClick={button.onClick} {...state}>
       {body}
     </button>
   )

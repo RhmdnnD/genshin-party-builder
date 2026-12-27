@@ -126,3 +126,10 @@ test('mencari tim dari kuncinya', () => {
   expect(findTeam(result, 'a,b,c,d')).toBeNull()
   expect(findTeam(result, null)).toBeNull()
 })
+
+test('andalan disebutkan untuk pembaca layar', () => {
+  show(huTaoTeam, { starred: ['hu-tao'] })
+  const item = (name: string) => within(rows()[0]!).getByText(name).closest('.item')!
+  expect(item('Hu Tao, Pyro')).toHaveTextContent('andalan')
+  expect(item('Zhongli, Geo')).not.toHaveTextContent('andalan')
+})

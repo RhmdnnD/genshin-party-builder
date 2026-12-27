@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { GameData } from '../../data'
 import { useLang } from '../../i18n/lang'
 import { ELEMENTS, type Element } from '../../shared/schema'
@@ -18,6 +18,12 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
   const [query, setQuery] = useState('')
   const [element, setElement] = useState<Element | null>(null)
   const [clearing, setClearing] = useState(false)
+  // Pencarian milik satu akun, dan konfirmasi hanya berlaku selama halaman ini terbuka.
+  useEffect(() => {
+    setQuery('')
+    setElement(null)
+  }, [current.id])
+  useEffect(() => setClearing(false), [current.id, nav.tab, nav.accounts])
   useReturnFocus(clearing ? 'kosongkan' : null)
 
   // Yang dimiliki di depan, tetapi hanya dihitung saat halaman ini dibuka, supaya karakter tidak melompat ketika dicentang.

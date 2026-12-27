@@ -72,7 +72,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
       <div className="empty">
         <p>{people < MIN_ROSTER ? t.teams.tooFew(MIN_ROSTER) : t.teams.none}</p>
         <button type="button" className="pillbtn" onClick={() => nav.goTab('roster')}>{t.teams.openRoster}</button>
-        {nearly.length > 0 && <button type="button" className="pillbtn" data-plain onClick={() => nav.goPage(1)}>{t.teams.nearly}</button>}
+        {nearly.length > 0 && <button type="button" className="pillbtn" data-plain onClick={() => nav.showPage(1)}>{t.teams.nearly}</button>}
       </div>,
     ]
   const nearlyPages = nearly.length === 0 ? [] : chunk(nearly.map(({ team, missing }) => (
@@ -98,7 +98,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
         {active && mode === 'it' && (
           <>
             <p>{t.season.eligible(result.itEligible ?? 0, VISIONARY_CAST)}</p>
-            <button type="button" className="pillbtn" onClick={() => nav.goPage(seasonPage)}>{t.season.info}</button>
+            <button type="button" className="pillbtn" onClick={() => nav.showPage(seasonPage)}>{t.season.info}</button>
           </>
         )}
       </div>

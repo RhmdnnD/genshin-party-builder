@@ -89,7 +89,7 @@ Senjata dan artefak tampil dengan gambarnya. Sekitar seperempat gambar yang dice
 ### Tanpa scroll bar
 - Di layar lebar, buku selalu pas satu layar dan isinya dibagi ke halaman.
 - Jika satu halaman tetap terlalu panjang, misalnya tabel ER besar, bagian itu masih bisa digulir dengan roda mouse, sentuhan, atau keyboard. Scroll bar tidak terlihat, dan tepi yang memudar menandakan masih ada lanjutannya. Isi tidak pernah dipotong.
-- Di HP (lebar di bawah 900 px) buku menjadi satu kolom: gambar patch di atas, lalu tab, panel kiri, dan panel kanan. Halaman digulir seperti biasa tanpa scroll bar. Susunan ini juga dipakai di jendela yang terlalu pendek dan saat browser diperbesar.
+- Di HP dan tablet (lebar di bawah 1200 px) buku menjadi satu kolom: gambar patch di atas, lalu tab, panel kiri, dan panel kanan. Halaman digulir seperti biasa tanpa scroll bar. Susunan ini juga dipakai di jendela yang terlalu pendek dan saat browser diperbesar.
 
 ### Keadaan khusus
 - Roster kurang dari empat karakter: ajakan mencentang dan tombol ke tab Karakter.

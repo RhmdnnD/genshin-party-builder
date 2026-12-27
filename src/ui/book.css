@@ -119,7 +119,7 @@ h2:focus-visible { outline: 0 !important; box-shadow: none !important; }
 .right { left: 32.3rem; width: 74.4rem; padding: 1rem 1.2rem; background: #e9e2d6; box-shadow: inset 0 0 0 .12rem #ddd2c1; }
 
 /* Panel kiri */
-.name { font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: #6f4d28; }
+.name { max-width: 100%; overflow-wrap: anywhere; font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: #6f4d28; }
 .medal { position: relative; width: 18rem; height: 13rem; margin-top: .4rem; display: grid; place-items: center; }
 .medal svg { position: absolute; width: 14.5rem; }
 .medal > span { position: relative; display: grid; place-items: center; width: 9.4rem; height: 9.4rem; padding: .4rem; border-radius: 50%; background: #f8f4ea; border: .35rem solid #dfd6c8; box-shadow: 0 0 0 .15rem #c9bca8, inset 0 0 1rem #d8ccb6; font-size: 2.4rem; color: #4d4b4a; }
@@ -202,8 +202,9 @@ button.row:hover .end { color: #3f6412; }
 .cgrid .item { width: 7.9rem; height: 8.9rem; }
 .cgrid .band { height: 1.8rem; font-size: 1.3rem; line-height: 2rem; }
 .cgrid .item[aria-checked=true] { outline-width: .24rem; }
-.cgrid .item[aria-checked=false] { filter: grayscale(.85); opacity: .6; }
-.cgrid .item[aria-checked=false]:hover { opacity: .9; }
+.cgrid .item[aria-checked=false] { background: #a59c8d; }
+.cgrid .item[aria-checked=false] :is(.ph, .el) { filter: grayscale(.85); opacity: .55; }
+.cgrid .item[aria-checked=false]:hover .ph { opacity: .9; }
 .star { position: absolute; right: 0; top: 0; width: 3.4rem; height: 3.4rem; font-size: 2rem; line-height: 1; color: #fffc; text-shadow: 0 0 .4rem #000, 0 0 .2rem #000; }
 .star[aria-pressed=true] { color: #ffdc68; }
 
@@ -258,7 +259,7 @@ dd { font-size: 1.7rem; }
 }
 
 /* Satu kolom: HP, jendela pendek, dan browser yang diperbesar. */
-@media (max-width: 899px), (max-height: 519px) {
+@media (max-width: 1199px), (max-height: 555px) {
   html { font-size: 8px; }
   body { height: auto; min-height: 100vh; overflow: visible; }
   #root { height: auto; display: block; max-width: 720px; margin: auto; }
@@ -287,6 +288,11 @@ dd { font-size: 1.7rem; }
   .ribbon[aria-disabled=true] ~ .paper .turn { margin-right: 0; }
   .turn h2 { flex: 1; min-width: 0; font-size: 2.3rem; line-height: 1.1; white-space: normal; }
   .turn button { width: 5.5rem; height: 5.5rem; }
+  .turn .count { order: 1; flex: 0 0 100%; margin-top: -.6rem; text-align: center; font-size: 1.75rem; }
+  .turn:has(.count) { flex-wrap: wrap; }
+  .turn[data-end] { flex-wrap: nowrap; justify-content: center; gap: 2.4rem; margin: 1.6rem 0 0 !important; }
+  .turn[data-end] .count { order: 0; flex: none; margin: 0; }
+  .right { scroll-margin-top: 1rem; }
   .left, .right { position: static; width: auto; height: auto; overflow: visible; }
   .left { padding: .5rem .5rem 1rem; margin-bottom: 1.2rem; }
   .right { padding: .8rem; }

@@ -225,3 +225,15 @@ test('dari daftar ke detail, lalu kembali ke halaman daftar yang sama', async ()
   await user.click(button('Kembali ke daftar tim'))
   await vi.waitFor(() => expect(title()).toBe('Daftar tim'))
 })
+
+test('di HP, tombol anggota menggulir ke build-nya', async () => {
+  const scrolled = vi.fn()
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  Element.prototype.scrollIntoView = function (this: Element) { scrolled(this.className) }
+  show(international)
+  await loaded()
+  await user.click(button('Tartaglia'))
+  expect(title()).toBe('Build Tartaglia')
+  expect(scrolled.mock.calls).toEqual([['right']])
+  vi.unstubAllGlobals()
+})

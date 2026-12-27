@@ -158,8 +158,9 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav }
 
   const at = Math.min(nav.page, pages.length - 1)
   const current = pages[at]
-  const { goPage } = nav
-  const goTo = (wanted: string) => goPage(pages.findIndex(p => p.key === wanted))
+  const { goPage, showPage } = nav
+  const indexOf = (wanted: string) => pages.findIndex(p => p.key === wanted)
+  const goTo = (wanted: string) => showPage(indexOf(wanted))
 
   // Jumlah halaman bertambah setelah detail dimuat; halaman yang sedang dibaca tetap terbuka.
   const shown = useRef<{ team: string | null; ready: boolean; page?: string }>({ team: null, ready: false })
@@ -168,7 +169,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav }
     shown.current = { team: key, ready: found !== null, page: current?.key }
     if (before.team !== key || before.ready === (found !== null) || !before.page || before.page === current?.key) return
     shown.current.page = before.page
-    goTo(before.page)
+    goPage(indexOf(before.page))
   })
 
   if (!team) return []
@@ -182,7 +183,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav }
           <Item key={c.id} character={c} starred={starred.has(c.id)} button={{ on: current?.member === c.id, onClick: () => goTo(`build-${c.id}`) }} />
         ))}
       </div>
-      <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('rotation')} onClick={() => goPage(0)}>{t.details.rotation}</button>
+      <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('rotation')} onClick={() => showPage(0)}>{t.details.rotation}</button>
       <button type="button" className="pillbtn" aria-pressed={current?.key === 'about'} onClick={() => goTo('about')}>{t.details.about}</button>
     </>
   )
