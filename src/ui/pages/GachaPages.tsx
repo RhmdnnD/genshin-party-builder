@@ -58,7 +58,7 @@ export function useGachaPages({ advice, stars, mode, onMode, data, starred, acco
     {
       key: 'unlock', title: t.gacha.unlock, left,
       right: list(advice.unlock.map(({ id, count, examples }) =>
-        row(id, examples[0]!, [...new Set(examples.map(team => titleOf(team, data, t)))], t.gacha.newTeams(count))), t.gacha.noUnlock),
+        row(id, examples[0]!, [[...new Set(examples.map(team => titleOf(team, data, t)))].join(' · ')], t.gacha.newTeams(count))), t.gacha.noUnlock),
     },
   ]
 }

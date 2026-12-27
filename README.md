@@ -1,6 +1,10 @@
 # Genshin Party Builder
 
+[English](README.en.md)
+
 Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Setiap tim bisa dibuka untuk melihat rotasi, artefak, senjata, dan stat yang disarankan. Web ini juga menyarankan karakter yang layak digacha.
+
+Tampilannya meniru buku Adventurer Handbook dan tersedia dalam bahasa Indonesia dan Inggris. Satu browser bisa menyimpan beberapa akun, masing-masing dengan karakter dan ★ sendiri.
 
 **Buka webnya: https://rhmdnnd.github.io/genshin-party-builder/**
 
@@ -15,7 +19,7 @@ npm install
 npm start
 ```
 
-`npm start` mengambil data terbaru dari Git bila bisa, lalu membuka web di http://localhost:4173/. Roster tersimpan di browser untuk alamat itu saja, jadi browser atau alamat lain punya roster sendiri.
+`npm start` mengambil data terbaru dari Git bila bisa, lalu membuka web di http://localhost:4173/. Semua akun tersimpan di browser untuk alamat itu saja, jadi browser atau alamat lain punya simpanan sendiri.
 
 ## Memperbarui data
 
@@ -26,6 +30,7 @@ npm start
 | Musim Stygian Onslaught dan Imaginarium Theater | `src/data/manual/season.json` | Diisi manual setiap musim |
 | Nama senjata dan artefak | `src/data/generated/gear.json` | `npm run gear` setelah memperbarui paket `genshin-db` |
 | Koreksi build | `src/data/manual/corrections.json` | Diisi manual bila stat utama salah terbaca |
+| Gambar latar patch | `src/assets/latar.webp` | Diganti manual setiap patch, lihat [CONTRIBUTING.md](CONTRIBUTING.md#mengganti-gambar-latar) |
 | Peran dan nilai exploration karakter | `src/data/manual/roles.json` | Diisi manual saat ada karakter baru |
 
 File di `src/data/generated/` jangan diubah dengan tangan, karena akan ditimpa.
@@ -83,7 +88,7 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 
 | Isi | Artinya |
 |---|---|
-| `unknown-name` | KQM memakai nama atau istilah yang belum dikenal. Tim itu dilewati. Nama lain bisa ditambahkan di `scripts/names.ts`. |
+| `unknown-name` | KQM memakai nama atau istilah yang belum dikenal. Tim itu dilewati. Nama lain bisa ditambahkan di `src/shared/names.ts`. |
 | `build-unknown` | Nama senjata atau artefak tidak dikenali, jadi dilewati. Senjata baru mungkin perlu `npm run gear`. |
 | `... tidak terbaca lagi, memakai ... versi ...` | Satu bagian dari satu panduan tidak terbaca, jadi data lamanya dipakai. |
 | `jumlah rotasi turun ... periksa panduannya` | Banyak rotasi hilang dari satu panduan. Bandingkan dengan halaman KQM. |
@@ -106,7 +111,7 @@ Workflow **Terbitkan** memasang web di GitHub Pages setiap `main` berubah. Agar 
 
 ## Sumber data
 
-Susunan tim, rotasi, dan build berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Tanpa internet, web menampilkan inisial.
+Susunan tim, rotasi, dan build berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter, senjata, dan artefak milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Jika gambarnya tidak ada, web menampilkan inisial atau ✦; ini terjadi pada kebanyakan senjata dan artefak yang rilis sejak versi 4.0. Gambar latar (`src/assets/latar.webp`) dan ikon elemen (`src/assets/elements/`) juga milik HoYoverse, tetapi disimpan di repo ini.
 
 Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
 
@@ -116,7 +121,7 @@ Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lisensi
 
-Kode di repo ini memakai [lisensi MIT](LICENSE). Lisensi itu tidak mencakup data dari KQM dan YShelper, atau nama dan materi Genshin Impact milik HoYoverse.
+Kode di repo ini memakai [lisensi MIT](LICENSE). Lisensi itu tidak mencakup data dari KQM dan YShelper, atau nama dan materi Genshin Impact milik HoYoverse, termasuk `src/assets/latar.webp` dan `src/assets/elements/`. Font Proza Libre memakai SIL Open Font License.
 
 ## Pengembangan
 
@@ -127,4 +132,4 @@ npm run typecheck
 npm run build
 ```
 
-`src/engine/` memilih tim dan tidak menyentuh jaringan atau halaman. `scripts/` mengambil dan memeriksa data. `src/ui/` adalah tampilannya.
+`src/engine/` memilih tim dan tidak menyentuh jaringan atau halaman. `scripts/` mengambil dan memeriksa data. `src/ui/` adalah tampilannya: `book/` untuk bukunya, `pages/` untuk isi setiap halaman. Kalimatnya ada di `src/i18n/messages.ts`.
