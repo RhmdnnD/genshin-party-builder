@@ -4,10 +4,12 @@ import { createEngine, type Request } from '../engine/recommend'
 import { LangProvider, useLang } from '../i18n/lang'
 import type { Lang } from '../i18n/messages'
 import { MODES, type Mode } from '../shared/schema'
-import { Book, type Page } from './book/Book'
+import { Book } from './book/Book'
 import { useNavigation, type Tab } from './book/useNavigation'
+import { Footer } from './Footer'
 import { localToday } from './labels'
 import { useAccountPages } from './pages/AccountPages'
+import { useGachaPages } from './pages/GachaPages'
 import { useRosterPages } from './pages/RosterPages'
 import { useTeamListPages } from './pages/TeamListPages'
 import { useTeamPages } from './pages/TeamPages'
@@ -34,7 +36,8 @@ function Pages({ data, today }: { data: GameData; today: string }) {
   const { owned, starred } = useDeferredValue(current)
   const req = useMemo((): Request => ({ owned, starred, mode, today }), [owned, starred, mode, today])
   const engine = useMemo(() => createEngine(data), [data])
-  const { result } = useResults(engine, req)
+  const { result, advice } = useResults(engine, req)
+  const stars = useMemo(() => new Set(starred), [starred])
 
   const accountPages = useAccountPages({ data, accounts, nav })
   const rosterPages = useRosterPages({ data, accounts, nav })
@@ -42,11 +45,15 @@ function Pages({ data, today }: { data: GameData; today: string }) {
   const found = nav.team === null ? null : findTeam(result, nav.team)
   const teamPages = useTeamPages({
     team: found?.team ?? null, label: found ? labelOf(found, mode, data, t) : '', showFit: !result.seasonStale,
-    data, today, starred: useMemo(() => new Set(starred), [starred]), nav,
+    data, today, starred: stars, nav,
   })
-  const soon: Page[] = [{ key: 'x', title: '', left: null, right: null }]
-  const pages = nav.accounts ? accountPages : nav.tab === 'roster' ? rosterPages : found ? teamPages : isMode(nav.tab) ? listPages : soon
-  return <Book nav={nav} pages={pages} footer={null} />
+  const usable = engine.usable(req)
+  const gachaPages = useGachaPages({
+    advice, stars: starred.length === 0 ? 'none' : starred.some(id => usable.has(id)) ? 'usable' : 'ineligible',
+    mode, onMode: setMode, data, starred: stars, accounts, nav,
+  })
+  const pages = nav.accounts ? accountPages : nav.tab === 'roster' ? rosterPages : found ? teamPages : isMode(nav.tab) ? listPages : gachaPages
+  return <Book nav={nav} pages={pages} footer={<Footer data={data} />} />
 }
 
 type Props = { data?: GameData; today?: string; lang?: Lang }

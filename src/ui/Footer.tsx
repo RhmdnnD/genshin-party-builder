@@ -1,17 +1,15 @@
 import type { GameData } from '../data'
-import { formatDate } from './labels'
+import { useLang } from '../i18n/lang'
 
 export function Footer({ data }: { data: GameData }) {
+  const { t, formatDate } = useLang()
+  const link = (url: string, name: string) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
   return (
-    <footer className="footer">
-      <p>
-        Tim: <a href="https://keqingmains.com/" target="_blank" rel="noopener noreferrer">KQM (KeqingMains)</a>, {formatDate(data.kqm.updatedAt)}.
-      </p>
-      <p>
-        Pemakaian Spiral Abyss: <a href="https://api.yshelper.com/ys/getAbyssRank.php" target="_blank" rel="noopener noreferrer">YShelper</a>, {formatDate(data.abyss.updatedAt)}.
-      </p>
-      <p>Gambar karakter: © HoYoverse.</p>
-      <p>Tidak berafiliasi dengan HoYoverse atau KQM.</p>
-    </footer>
+    <>
+      <span>{t.footer.teams}: {link('https://keqingmains.com/', 'KQM (KeqingMains)')}, {formatDate(data.kqm.updatedAt)}</span>
+      <span>{t.footer.usage}: {link('https://api.yshelper.com/ys/getAbyssRank.php', 'YShelper')}, {formatDate(data.abyss.updatedAt)}</span>
+      <span>{t.footer.images}</span>
+      <span>{t.footer.unaffiliated}</span>
+    </>
   )
 }
