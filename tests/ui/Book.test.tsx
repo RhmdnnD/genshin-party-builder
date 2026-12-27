@@ -5,7 +5,7 @@ import { loadGameData } from '../../src/data'
 import { LangProvider } from '../../src/i18n/lang'
 import { Book, chunk, type Page } from '../../src/ui/book/Book'
 import { Panel } from '../../src/ui/book/Panel'
-import { GearItem, Item, shortName } from '../../src/ui/book/parts'
+import { GearItem, Item, NameCard, shortName } from '../../src/ui/book/parts'
 import { useNavigation, type Nav, type Tab } from '../../src/ui/book/useNavigation'
 
 const user = userEvent.setup()
@@ -227,4 +227,13 @@ test('gambar item yang tidak ada di HoYoverse diambil dari Enka, lalu simbol', (
   fireEvent.error(img()!)
   expect(img()).toBeNull()
   expect(screen.getByText('✦')).toBeInTheDocument()
+})
+
+test('ujung baris: kartu nama karakter, atau lambang elemen untuk Traveler', () => {
+  const of = (id: string) => render(<NameCard character={loadGameData().characters.get(id)!} />).container
+  const odette = of('odette')
+  expect(odette.querySelector('img')).toHaveAttribute('src', 'https://enka.network/ui/UI_NameCardPic_Odette_Alpha.png')
+  fireEvent.error(odette.querySelector('img')!)
+  expect(odette.querySelector('img')).toBeNull()
+  expect(of('traveler-cryo').querySelector('img')).toHaveClass('el')
 })

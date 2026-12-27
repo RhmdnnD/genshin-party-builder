@@ -1,13 +1,14 @@
 import { writeFileSync } from 'node:fs'
 import genshindb from 'genshin-db'
 import { CharacterSchema, ELEMENTS, type Character } from '../src/shared/schema'
-import { iconUrl, TRAVELER_ICON } from './icon'
+import { friendshipCard, iconUrl, TRAVELER_ICON } from './icon'
 import { toId } from '../src/shared/names'
 
 const EXCLUDED = new Set(['Aether', 'Lumine', 'Manekin', 'Manekina'])
 const NOT_IN_GACHA = new Set(['Aloy'])
 
 const names = genshindb.characters('names', { matchCategories: true }) as unknown as string[]
+const cards = (genshindb.namecards('names', { matchCategories: true }) as unknown as string[]).map(name => genshindb.namecards(name)!)
 const characters: Character[] = names
   .filter(name => !EXCLUDED.has(name))
   .map(name => {
@@ -15,7 +16,7 @@ const characters: Character[] = names
     return {
       id: toId(c.name), name: c.name, element: c.elementText as Character['element'],
       rarity: c.rarity as 4 | 5, version: c.version, gacha: !NOT_IN_GACHA.has(c.name),
-      icon: iconUrl(c.images),
+      icon: iconUrl(c.images), card: friendshipCard(c.name, cards),
     }
   })
 

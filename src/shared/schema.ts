@@ -24,6 +24,8 @@ export const CharacterSchema = z.object({
   gacha: z.boolean(),
   /** Alamat gambar di server HoYoverse. Tanpa ini, web menampilkan inisial. */
   icon: z.url({ protocol: /^https$/ }).optional(),
+  /** Nama file kartu nama dari persahabatan level 10. Traveler tidak punya. */
+  card: z.string().regex(/^\w+$/).optional(),
 })
 export type Character = z.infer<typeof CharacterSchema>
 

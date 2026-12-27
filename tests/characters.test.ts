@@ -11,3 +11,9 @@ test('data karakter lengkap', () => {
   expect(characters.filter(c => c.id.startsWith('traveler-'))).toHaveLength(7)
   expect(characters.find(c => c.id === 'aloy')!.gacha).toBe(false)
 })
+
+test('setiap karakter punya kartu nama sendiri, kecuali Traveler', () => {
+  const cards = characters.flatMap(c => c.card ?? [])
+  expect(characters.filter(c => !c.card).every(c => c.id.startsWith('traveler-'))).toBe(true)
+  expect(new Set(cards).size).toBe(characters.length - 7)
+})

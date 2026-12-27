@@ -86,6 +86,8 @@ Ikon ketujuh elemen memakai gambar asli dari HoYoverse, bukan gambar buatan send
 
 Senjata dan artefak tampil dengan gambarnya. Gambar yang tidak ada di server HoYoverse (122 dari 322, umumnya item sejak versi 4.0) dimuat dari Enka.Network; jika itu pun gagal, item memakai simbol ✦ dan namanya tetap tertulis.
 
+Ujung kanan setiap baris rotasi memuat kartu nama karakter dari persahabatan level 10, seperti kartu pemain di Mode Co-Op tetapi bersudut kotak. **[Pemilik]** Traveler tidak punya kartu itu dan memakai lambang elemennya.
+
 ### Tanpa scroll bar
 - Di layar lebar, buku selalu pas satu layar dan isinya dibagi ke halaman.
 - Jika satu halaman tetap terlalu panjang, misalnya tabel ER besar, bagian itu masih bisa digulir dengan roda mouse, sentuhan, atau keyboard. Scroll bar tidak terlihat, dan tepi yang memudar menandakan masih ada lanjutannya. Isi tidak pernah dipotong.

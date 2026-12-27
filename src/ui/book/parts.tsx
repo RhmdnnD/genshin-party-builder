@@ -25,10 +25,12 @@ export function shortName({ name }: Character): string {
   return /^(Raiden|Yae) /.test(name) ? words[0]! : words.at(-1)!
 }
 
+const enka = (file: string) => `https://enka.network/ui/${file}.png`
+
 /** Gambar yang sama di Enka.Network, karena server HoYoverse tidak punya kebanyakan item sejak versi 4.0. */
 function enkaIcon(icon?: string): string | undefined {
   const file = /\/equip\/(\w+)\.png/.exec(icon ?? '')?.[1]
-  return file && `https://enka.network/ui/${file}.png`
+  return file && enka(file)
 }
 
 /** Gambar dari server HoYoverse, lalu dari `backup`; `fallback` tampil jika keduanya tidak ada. */
@@ -39,6 +41,13 @@ export function Picture({ src, backup, fallback }: { src?: string; backup?: stri
     ? <img key={url} src={url} alt="" width={128} height={128} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(f => [...f, url])} />
     : <b aria-hidden="true">{fallback}</b>
 }
+
+/** Hiasan ujung kanan baris, seperti kartu pemain di Mode Co-Op. */
+export const NameCard = ({ character: { card, element } }: { character: Character }) => (
+  <span className="card" aria-hidden="true">
+    {card ? <Picture src={enka(card)} fallback="" /> : <ElementIcon element={element} />}
+  </span>
+)
 
 type ItemProps = {
   character: Character

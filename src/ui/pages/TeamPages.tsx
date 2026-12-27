@@ -7,7 +7,7 @@ import { isStale, type RankedTeam } from '../../engine/rank'
 import { useLang } from '../../i18n/lang'
 import type { Rotation } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
-import { Divider, Item, Medal, Notice } from '../book/parts'
+import { Divider, Item, Medal, NameCard, Notice } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
 import { nameOf, namesOf } from '../labels'
 import { Block, BuildView, ErView, Missing } from './BuildPage'
@@ -37,6 +37,7 @@ const Steps = ({ rotation, steps, from, data }: StepsProps) => (
       const character = id ? data.characters.get(id) : undefined
       return (
         <li key={i} data-element={character?.element}>
+          {character && <NameCard character={character} />}
           <span className="no">{from + i + 1}</span>
           {character && <Item character={character} />}
           <span className="act">{actions.map((action, j) => action === '/' ? <span key={j}>/</span> : <kbd key={j}>{action}</kbd>)}</span>
