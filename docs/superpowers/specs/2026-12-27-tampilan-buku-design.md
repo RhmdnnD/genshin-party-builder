@@ -80,6 +80,8 @@ Panel kiri memuat empat anggota dan tombol "Rotasi". Panel kanan:
 
 Baris tim di daftar sudah menandai "Dengan pengganti", supaya tim pengganti tidak terlihat seperti rekomendasi asli KQM.
 
+Ikon ketujuh elemen memakai gambar asli dari HoYoverse, bukan gambar buatan sendiri. **[Pemilik]** Gambarnya disimpan di web sendiri, dan nama elemennya tetap terbaca oleh pembaca layar.
+
 Senjata dan artefak tampil dengan gambarnya. Sekitar seperempat gambar yang dicek belum tersedia, umumnya untuk item baru; item itu memakai simbol ✦ dan namanya tetap tertulis.
 
 ### Tanpa scroll bar
@@ -115,7 +117,7 @@ Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor ata
 - Gambar resmi versi 7.3 "The World She Loves", tajam di atas dan makin buram ke bawah. **[Pemilik]**
 - Gambar diganti sendiri setiap patch, satu file. Selama belum diganti, gambar patch sebelumnya tetap dipakai. **[Pemilik]**
 - Cara menggantinya ditulis di CONTRIBUTING.
-- Gambar itu milik HoYoverse dan tidak termasuk lisensi MIT repo; hal ini ditulis di README dan di kaki halaman.
+- Gambar latar dan ikon elemen milik HoYoverse dan tidak termasuk lisensi MIT repo. Hal ini ditulis di README dan di kaki halaman.
 - Jika gambar gagal dimuat, latarnya biru tua polos.
 
 ## 6. Huruf, ukuran, dan aksesibilitas [Usulan]
@@ -137,14 +139,22 @@ Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor ata
 
 ## 8. Rencana berikutnya: impor karakter
 
-Pemilik ingin karakter bisa diimpor hanya dengan UID. **[Pemilik]** Dikerjakan terpisah setelah buku ini selesai, dengan dokumennya sendiri.
+Pemilik ingin karakter bisa diimpor, dengan UID saja atau dari HoYoLAB. **[Pemilik]** Dikerjakan terpisah setelah buku ini selesai, dengan dokumennya sendiri.
 
 Yang diketahui pada 27 Desember 2026:
 - Layanan Enka.Network memberi data dari UID tanpa login, tetapi menurut dokumentasinya hanya karakter di **Character Showcase**. Itu jauh dari seluruh karakter pemain.
 - Jawaban percobaan dengan UID tidak valid tidak memuat izin akses dari web lain. Kemungkinan besar browser tidak bisa memanggilnya langsung dan perlu server perantara kecil. Belum diuji dengan UID yang valid.
-- Battle Chronicle HoYoLAB menampilkan semua karakter, tetapi memerlukan login. Web ini tidak akan meminta cookie atau kata sandi HoYoLAB.
+- Battle Chronicle HoYoLAB mengambil daftar semua karakter lewat `/genshin/api/character/list`. Permintaan itu memakai sesi login pemain di situs HoYoLAB, jadi web kita tidak bisa memanggilnya dengan UID saja.
+- Web ini tidak akan meminta cookie atau kata sandi HoYoLAB.
 
-Kemungkinan yang perlu dibandingkan nanti: UID untuk mengisi sebagian, dan impor file dari aplikasi pemindai akun untuk mengisi semuanya. Impor harus **menambah** centang, tidak menghapus yang sudah ada.
+| Cara | Karakter yang terisi | Catatan |
+|---|---|---|
+| **Tombol bookmark di HoYoLAB (calon utama)** | Semua | Pemain menekan bookmark di halaman Battle Chronicle miliknya sendiri. Bookmark menyalin daftar karakter, lalu pemain menempelkannya di web kita. Cookie tidak dibaca dan tidak dikirim ke kita. Belum diuji; agak merepotkan di HP dan bisa rusak jika HoYoLAB berubah |
+| File dari aplikasi pemindai (format GOOD) | Semua | Perlu memasang aplikasi di PC |
+| UID lewat Enka.Network | Hanya Character Showcase | Kemungkinan perlu server perantara |
+| Login HoYoLAB di web kita | Semua | Ditolak: web kita akan memegang akses ke akun pemain |
+
+Impor harus **menambah** centang, tidak menghapus yang sudah ada. Langkah pertama nanti adalah menguji bookmark dengan akun pemilik, dan memeriksa aturan HoYoLAB tentang hal ini.
 
 Yang disiapkan sekarang hanya tempatnya: panel kiri tab Karakter punya ruang untuk satu tombol impor. Tombol itu tidak ditampilkan sebelum fiturnya ada.
 
