@@ -8,17 +8,19 @@ import { readGuide, slugOf, type ParseIssue } from './kqm-parse'
 import { resolveName } from './names'
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim()
+const NOTE_MARK = '\u0001'
 const FOOTNOTE = /[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g
 /** Rotasi yang dimainkan setelah rotasi pertama. */
 const EXTRA = /follow|subsequent|ongoing|downtime|second|later|repeat/i
+const TITLE = /^(sample|example) rotations?\s*(\([^)]*\))?\s*:?$/i
 const PHASE = /^((?:opener|opening|ongoing|first|second|following|subsequent)(?: rot(?:ation)?s?)?|downtime)\s*:\s*/i
 
-/** Teks per baris, tanpa angka catatan kaki. */
+/** Teks per baris, tanpa angka catatan kaki. Baris yang diawali angka itu adalah isi catatannya, jadi dibuang. */
 function linesOf($: CheerioAPI, el: Parameters<CheerioAPI>[0]): string[] {
   const node = $(el as never).clone()
-  node.find('sup').remove()
+  node.find('sup').replaceWith(NOTE_MARK)
   node.find('br').replaceWith('\n')
-  return node.text().split('\n').map(line => clean(line)).filter(Boolean)
+  return node.text().split('\n').map(clean).filter(line => !line.startsWith(NOTE_MARK)).map(line => clean(line.replaceAll(NOTE_MARK, ''))).filter(Boolean)
 }
 
 /** "Pyro Traveler hE Q" -> traveler-pyro. Nama terpanjang yang dikenal menang. */
@@ -66,14 +68,14 @@ export function readRotations({ $, guide, teamAt }: ReturnType<typeof readGuide>
     let heading: ReturnType<typeof readTitle> = { title: null, phase: null }
     for (const line of linesOf($, el)) {
       const prefix = PHASE.exec(line)
-      const steps = /^[¹²³⁴⁵⁶*]/.test(line) ? null : readSteps(prefix ? line.slice(prefix[0].length) : line)
+      const steps = /^[¹²³⁴⁵⁶*]/.test(line) || TITLE.test(line) ? null : readSteps(prefix ? line.slice(prefix[0].length) : line)
       if (!steps) {
-        if (/rotatio|downtime/i.test(line) && !line.includes('>') && line.length <= 90) heading = readTitle(line)
+        if (TITLE.test(line) || (/rotatio|downtime/i.test(line) && !line.includes('>') && line.length <= 90)) heading = readTitle(line)
         continue
       }
       const phase = prefix ? clean(prefix[1]!) : heading.phase
-      const actors = new Set(steps.flatMap(s => s.split('/').flatMap(part => actorOf(part, characters) ?? (/^\W*(Traveler|MC)\b/.test(part) && traveler ? traveler : []))))
-      rotations.push({ team, title: heading.title, phase, kind: EXTRA.test(phase ?? '') ? 'extra' : 'main', steps, actors: [...actors] })
+      const actors = steps.map(s => [...new Set(s.split('/').flatMap(part => actorOf(part.trim(), characters) ?? (/^\W*(Traveler|MC)\b/.test(part) && traveler ? traveler : [])))])
+      rotations.push({ team, title: heading.title, phase, kind: EXTRA.test(phase ?? '') ? 'extra' : 'main', steps, actors: [...new Map(actors.filter(a => a.length > 0).map(a => [a.join(), a])).values()] })
     }
   })
   return rotations
@@ -218,7 +220,9 @@ export function parseDetails(
       // Isi substat kadang ditulis di paragraf biasa, tetapi selalu diawali judulnya.
       const headed = headings.some(h => h.substats) && lines.length === 1 && /[>≥]/.test(lines[0]!) && !/^(stat|substat)/i.test(lines[0]!)
       if (headed || /^(stat priority|substats?$|substats?( priorit\w+)?\b.*:)/i.test(lines[0] ?? '')) {
-        const found = readSubstats(lines, headed)
+        // "Off-Field" di antara judul "Stat Priority" dan isinya membedakan urutan-urutan itu.
+        const above = headings.slice(headings.findIndex(h => h.substats) + 1).findLast(h => h.label)?.label ?? null
+        const found = readSubstats(lines, headed).map(s => ({ ...s, label: s.label ?? (headings.some(h => h.substats) ? above : null) }))
         const table = stats.at(-1)?.table
         for (const s of stats) if (s.table === table) s.build.substats.push(...found)
       }

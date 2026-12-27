@@ -8,7 +8,7 @@ export type TeamRotation = {
   rotation: Rotation
   extras: Rotation[]
   source: Source
-  /** Pelaku rotasi yang tidak ada di tim ini. */
+  /** Anggota tim asli yang tidak ada di tim ini. */
   originalFor: string[]
   /** Anggota tim yang tidak disebut rotasi. */
   unmentioned: string[]
@@ -56,9 +56,10 @@ function rotationFor(team: Team, details: KqmDetails, data: GameData): TeamRotat
     const lines = new Set(teams.filter(t => fits(t.slots, original, data)).map(t => teamLine(t.slots.map(s => s.label))))
     for (const rotation of guide.rotations.data) {
       if (rotation.kind !== 'main' || !lines.has(rotation.team)) continue
-      const originalFor = rotation.actors.filter(id => !team.members.includes(id))
-      const unmentioned = team.members.filter(id => !rotation.actors.includes(id))
-      if (originalFor.length > MAX_ABSENT) continue
+      const absent = rotation.actors.filter(group => !group.some(id => team.members.includes(id)))
+      if (absent.length > MAX_ABSENT) continue
+      const originalFor = [...new Set([...absent.map(group => group.find(id => original.includes(id)) ?? group[0]!), ...missing.values()])]
+      const unmentioned = team.members.filter(id => !rotation.actors.flat().includes(id))
       if (!isOwn && originalFor.length + unmentioned.length > 0) continue
       found.push({
         rotation, originalFor, unmentioned,
@@ -72,8 +73,11 @@ function rotationFor(team: Team, details: KqmDetails, data: GameData): TeamRotat
   return found[0] ?? null
 }
 
-const REACTION = /\b(hyperbloom|bloom|burgeon|aggravate|spread|quicken|quickbloom|melt|vaporize|freeze|mono \w+|overloaded?|electro-charged|swirl|sunfire|physical|stellar-conduct|lunar-\w+|dendro)\b/gi
-const reactionsIn = (text: string) => new Set([...text.replace(/\bnon[- ]\S+/gi, '').matchAll(REACTION)].map(m => m[0].toLowerCase()))
+const REACTION = /\b(hyperbloom|bloom|burgeon|aggravate|spread|quicken|quickbloom|melt|vaporize|freeze|mono \w+|overload(?:ed)?|electro-charged|swirl|sunfire|physical|stellar-conduct|lunar-\w+|dendro)\b/gi
+const reactionsIn = (text: string) =>
+  new Set([...text.replace(/\bnon[- ]\S+/gi, '').matchAll(REACTION)].map(m => m[0].toLowerCase().replace('overloaded', 'overload')))
+/** Tim-tim ini memakai build yang sama, dan KQM menamainya dengan salah satu istilah ini. */
+const QUICKEN = ['dendro', 'aggravate', 'spread', 'quicken', 'quickbloom']
 const OFF_FIELD = /off-?field|^(?!.*on-?field).*(support|heal|shield|buffer|trigger)/i
 const ON_FIELD = /on-?field|driver|(?<!off-?field.*)\bdps\b/i
 
@@ -82,6 +86,7 @@ function selectBuild(id: string, builds: Build[], team: Team, data: GameData): {
   const roles = data.notes[id]?.roles ?? []
   const wanted = roles.includes('dps') && (id === team.mainId || roles.length === 1) ? ON_FIELD : OFF_FIELD
   const reactions = reactionsIn(team.name ?? '')
+  if (QUICKEN.some(r => reactions.has(r))) QUICKEN.forEach(r => reactions.add(r))
   const options = builds.map((b, index) => {
     const own = reactionsIn(b.label ?? '')
     return { index, special: own.size > 0, // Build tanpa label adalah build utama panduan itu.
@@ -97,20 +102,30 @@ function selectBuild(id: string, builds: Build[], team: Team, data: GameData): {
   return { selected: best[0]!.index, certain: best.length === 1 && (best[0]!.role || best[0]!.sameReaction) }
 }
 
-/** Baris tabel ER yang menyebut rekan setim, jika tepat satu dan semua yang disebut memang ada di tim. */
+const COUNTS: Record<string, number> = { solo: 1, double: 2, triple: 3, mono: 4 }
+const COUNTED = /\b(solo|double|triple|mono)(?: or (solo|double|triple))? (pyro|hydro|anemo|electro|dendro|cryo|geo)\b/gi
+/** Kata yang tidak menambah syarat. Kata lain, misalnya "On-Field" atau "C6", tidak bisa kita periksa. */
+const FILLER = /^(with|w|and|or|teams?|teammates?|bloom|overloaded)$/i
+
+/** Baris tabel ER yang menyebut rekan setim, jika tepat satu dan semua syaratnya terpenuhi tim ini. */
 function teamRowOf(tables: ErTable[], owner: string, members: readonly string[], data: GameData): MemberBuild['er']['teamRow'] {
   const people = [...data.characters.values()].filter(c => c.id !== owner && !c.name.endsWith(' Traveler'))
     .map(c => ({ id: c.id, names: c.name.split(' ').filter(word => word.length > 2) }))
-  const mentioned = (text: string) => {
-    const words = new Set(text.split(/[^\p{L}]+/u))
-    return people.filter(p => p.names.some(name => words.has(name)))
-  }
+  const wordsOf = (text: string) => text.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  const amount = (element: string) => members.filter(id => data.characters.get(id)?.element.toLowerCase() === element.toLowerCase()).length
   const rows = tables.flatMap((t, table) => t.rows.flatMap((cells, row) => {
     const head = cells[0] ?? ''
-    const names = /\b(no|without|not)\b/i.test(head) ? [] : mentioned(head)
-    return names.length > 0 && names.every(c => members.includes(c.id)) ? [{ table, row }] : []
+    if (/\b(no|without|not)\b/i.test(head)) return []
+    const words = wordsOf(head)
+    const named = people.filter(p => p.names.some(name => words.includes(name)))
+    if (named.length === 0 || !named.every(p => members.includes(p.id))) return []
+    const counted = [...head.matchAll(COUNTED)]
+    if (!counted.every(([, a, b, element]) => [a, b].some(n => n && COUNTS[n.toLowerCase()] === amount(element!)))) return []
+    const rest = wordsOf(head.replace(COUNTED, ' ')).filter(w => !FILLER.test(w) && !named.some(p => p.names.includes(w)))
+    return [{ table, row, sure: rest.length === 0 }]
   }))
-  return rows.length === 1 ? rows[0]! : null
+  const [only] = rows
+  return rows.length === 1 && only!.sure ? { table: only!.table, row: only!.row } : null
 }
 
 /** Rotasi dan build untuk satu tim. Bagian yang tidak ditulis KQM dibiarkan kosong. */

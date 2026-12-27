@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
-import { AbyssDataSchema, CharacterSchema, GearSchema, KqmDataSchema, KqmDetailsSchema } from '../src/shared/schema'
+import { AbyssDataSchema, CharacterSchema, GearSchema, KqmDataSchema, KqmDetailsSchema, teamLine } from '../src/shared/schema'
 import { abyssProblem, parseAbyss } from './abyss-parse'
 import { CorrectionSchema, mergeDetails, type DetailsResult } from './details-merge'
 import { parseDetails } from './details-parse'
@@ -93,9 +93,10 @@ async function syncKqm(): Promise<string[]> {
   console.log(`KQM: ${merged.accepted ? 'diterima' : 'DITOLAK'}, ${merged.data.guides.length} panduan`)
 
   // Diperiksa terpisah: build yang gagal dibaca tidak boleh menahan data tim.
-  const mergedDetails = mergeDetails(prevDetails, details, corrections, now)
-  if (mergedDetails.accepted) writeData('kqm-details.json', KqmDetailsSchema.parse(mergedDetails.data))
-  console.log(`Detail KQM: ${mergedDetails.accepted ? 'diterima' : 'DITOLAK'}, ${mergedDetails.data.guides.length} panduan`)
+  const lines = new Map(merged.data.guides.map(g => [g.slug, new Set(g.teams.map(t => teamLine(t.slots.map(s => s.label))))]))
+  const mergedDetails = mergeDetails(prevDetails, details, corrections, now, lines)
+  writeData('kqm-details.json', KqmDetailsSchema.parse(mergedDetails.data))
+  console.log(`Detail KQM: ${mergedDetails.data.guides.length} panduan`)
   return [...merged.issues, ...mergedDetails.issues]
 }
 

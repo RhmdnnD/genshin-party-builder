@@ -27,7 +27,7 @@ test('semua ID dikenal, dan rotasi menunjuk tim yang ada', () => {
     const lines = kqm.guides.find(k => k.slug === g.slug)?.teams.map(t => teamLine(t.slots.map(s => s.label))) ?? []
     for (const r of g.rotations.data) {
       expect(lines).toContain(r.team)
-      for (const id of r.actors) expect(people).toContain(id)
+      for (const id of r.actors.flat()) expect(people).toContain(id)
     }
   }
 })

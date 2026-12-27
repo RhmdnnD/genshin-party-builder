@@ -85,9 +85,11 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 |---|---|
 | `unknown-name` | KQM memakai nama atau istilah yang belum dikenal. Tim itu dilewati. Nama lain bisa ditambahkan di `scripts/names.ts`. |
 | `build-unknown` | Nama senjata atau artefak tidak dikenali, jadi dilewati. Senjata baru mungkin perlu `npm run gear`. |
-| `... tidak terbaca lagi, memakai versi ...` | Rotasi, build, atau target ER satu panduan tidak terbaca, jadi data lamanya dipakai. |
+| `... tidak terbaca lagi, memakai ... versi ...` | Satu bagian dari satu panduan tidak terbaca, jadi data lamanya dipakai. |
+| `jumlah rotasi turun ... periksa panduannya` | Banyak rotasi hilang dari satu panduan. Bandingkan dengan halaman KQM. |
+| `... rotasi dibuang karena baris timnya sudah tidak ada` | KQM mengubah susunan timnya, jadi rotasi lama itu tidak dipakai lagi. |
 | `koreksi ... tidak dipakai` | Bacaan dari KQM sudah berubah. Periksa lagi koreksi itu di `corrections.json`. |
-| `Detail KQM: jumlah ... turun dari ...` | Hasilnya terlihat rusak, jadi seluruh rotasi dan build lama dipertahankan. |
+| `Detail KQM: jumlah ... turun dari ...` | Bagian itu terlihat rusak di banyak panduan, jadi data lamanya dipertahankan. Bagian lain tetap diperbarui. |
 | `bad-slot-count` | Baris tim tidak berisi empat slot, jadi dilewati. |
 | `no-teams`, `not-a-guide`, `fetch-failed` | Satu panduan tidak terbaca. Data lamanya dipakai, bila ada. |
 | `KQM: ... turun dari ... menjadi ...` | Hasilnya terlihat rusak, jadi seluruh data KQM lama dipertahankan. |

@@ -112,3 +112,9 @@ test('tabel ER tanpa baris judul tidak menjadikan datanya judul', async () => {
   expect(value).toBeVisible()
   expect(value!.previousElementSibling).toHaveTextContent('Double Electro with Fischl')
 })
+
+test('Keqing di tim Aggravate memakai build Dendro', async () => {
+  render(card(teamOf(['keqing', 'fischl', 'nahida', 'kaedehara-kazuha'], { name: 'Aggravate' })))
+  await user.click(toggle())
+  expect(await screen.findByRole('combobox', { name: 'Build Keqing' })).toHaveDisplayValue('Dendro')
+})

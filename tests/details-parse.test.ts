@@ -18,7 +18,7 @@ describe('rotasi', () => {
     const [first, downtime, following] = rotationsOf('xiangling')
     expect(first).toMatchObject({ kind: 'main', phase: 'First Rotation', title: null })
     expect(first!.steps[0]).toBe('Childe E')
-    expect(first!.actors).toEqual(expect.arrayContaining(['tartaglia', 'bennett', 'kaedehara-kazuha', 'xiangling']))
+    expect(first!.actors).toEqual([['tartaglia'], ['bennett'], ['kaedehara-kazuha'], ['xiangling']])
     expect(downtime).toMatchObject({ kind: 'extra', phase: 'Downtime', team: first!.team })
     expect(following).toMatchObject({ kind: 'extra', phase: 'Following Rotation', team: first!.team })
   })
@@ -32,7 +32,7 @@ describe('rotasi', () => {
 
   test('beberapa rotasi dalam satu blok', () => {
     const [nicole, escoffier] = rotationsOf('qiqi')
-    expect(nicole).toMatchObject({ title: 'Nicole', actors: ['yae-miko', 'qiqi', 'nicole', 'sandrone'] })
+    expect(nicole).toMatchObject({ title: 'Nicole', actors: [['yae-miko'], ['qiqi'], ['nicole'], ['sandrone']] })
     expect(escoffier).toMatchObject({ title: 'Escoffier', team: nicole!.team })
     expect(nicole!.steps[1]).toBe('Qiqi E (Q)')
   })
@@ -48,7 +48,21 @@ describe('rotasi', () => {
 
   test('Traveler tanpa elemen adalah Traveler di baris timnya', () => {
     const html = page('<figcaption>Alyosha — Qiqi — Cryo Traveler — Sandrone</figcaption><p class="rot">Alyosha EQ &gt; Traveler¹ E N1C Q &gt; Sandrone combo</p>')
-    expect(rotationsOf('alyosha', html)[0]!.actors).toEqual(['alyosha', 'traveler-cryo', 'sandrone'])
+    expect(rotationsOf('alyosha', html)[0]!.actors).toEqual([['alyosha'], ['traveler-cryo'], ['sandrone']])
+  })
+
+  test('catatan kaki dan judul yang memuat ">" bukan rotasi', () => {
+    const html = page(`<figcaption>Skirk — Furina — Escoffier — Vodyanitsa</figcaption>
+      <p class="rot"><strong>Sample Rotation (&lt;250ms ping)</strong><br>(Escoffier E &gt; Furina Q)<sup>1</sup> &gt; Skirk tE<br><br>
+      <strong>Sample Rotation (&gt;250ms ping)</strong><br>Furina Q &gt; Skirk tE<br><br><sup>1</sup>In the first rotation, do (Furina Q &gt; Escoffier E) instead.</p>`)
+    expect(rotationsOf('skirk', html).map(r => [r.title, r.steps])).toEqual([
+      ['<250ms ping', ['(Escoffier E', 'Furina Q)', 'Skirk tE']], ['>250ms ping', ['Furina Q', 'Skirk tE']],
+    ])
+  })
+
+  test('pelaku yang bisa saling menggantikan disimpan bersama', () => {
+    const html = page('<figcaption>Sigewinne — Nilou — Nahida — Yelan / Xingqiu</figcaption><p class="rot">Nilou E &gt; Yelan/Xingqiu EQ &gt; Nahida E Q/N2</p>')
+    expect(rotationsOf('sigewinne', html)[0]!.actors).toEqual([['nilou'], ['yelan', 'xingqiu'], ['nahida']])
   })
 
   test('rotasi setelah baris tim yang tidak terbaca tidak menempel ke tim sebelumnya', () => {
@@ -222,4 +236,12 @@ describe('build', () => {
     expect(issues.filter(i => i.kind === 'build-unknown')).toEqual([{ slug: 'hu-tao-quickguide', kind: 'build-unknown', detail: '5★ Tombak Baru, 4★ Pedang Baru' }])
     expect(details!.er.data).toEqual([])
   })
+})
+
+test('urutan substat memakai judul kecil di atasnya sebagai label', () => {
+  const html = page(`<h1>Artifacts</h1><h2>Artifact Stats</h2><table><tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>EM</td><td>EM</td><td>EM</td></tr></table>
+    <h3>Stat Priority</h3><h4>Off-Field</h4><p class="substats">ER &gt; EM</p><h4>On-Field</h4><p class="substats">ER &gt; CRIT</p>`)
+  expect(parseDetails(html, urlOf('nahida'), characters, gear).details!.builds.data[0]!.substats).toEqual([
+    { label: 'Off-Field', text: 'ER > EM' }, { label: 'On-Field', text: 'ER > CRIT' },
+  ])
 })

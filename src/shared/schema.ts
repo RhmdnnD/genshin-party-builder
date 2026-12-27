@@ -119,8 +119,8 @@ export const RotationSchema = z.object({
   phase: LabelSchema.nullable(),
   kind: z.enum(['main', 'extra']),
   steps: z.array(LabelSchema).min(2),
-  /** Karakter yang disebut di awal langkah. */
-  actors: z.array(z.string()),
+  /** Karakter yang disebut di awal langkah. Yang ditulis dengan "/" ("Yelan/Xingqiu EQ") disimpan bersama, karena cukup salah satunya. */
+  actors: z.array(z.array(z.string()).min(1)),
 })
 /** Teks satu baris tim, untuk menghubungkan rotasi dengan timnya walaupun urutan panduan berubah. */
 export const teamLine = (labels: readonly string[]) => labels.join(' — ')

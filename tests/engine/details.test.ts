@@ -11,7 +11,7 @@ const build = (label: string | null, sands = 'ATK%'): Build => ({
   label, sands, goblet: 'ATK%', circlet: 'CRIT', substats: [], sets: [], weapons: [], weaponsOrdered: true,
 })
 const rotation = (team: string, title: string | null, steps: [string, string][], kind: 'main' | 'extra' = 'main'): Rotation => ({
-  team, title, kind, phase: kind === 'extra' ? 'Downtime' : null, steps: steps.map(([name, act]) => `${name} ${act}`), actors: [...new Set(steps.map(([name]) => name))],
+  team, title, kind, phase: kind === 'extra' ? 'Downtime' : null, steps: steps.map(([name, act]) => `${name} ${act}`), actors: [...new Set(steps.map(([name]) => name))].map(name => name.split('/')),
 })
 const guide = (ownerId: string, data: { rotations?: Rotation[]; builds?: Build[]; er?: ErTable[] }): GuideDetails => {
   const section = <T,>(list: T[] = []) => ({ version: '7.0', modified: '2026-10-01', data: list })
@@ -44,6 +44,18 @@ describe('rotasi', () => {
     expect(r!.rotation).toBe(xl.rotations.data[0])
     expect(r!.originalFor).toEqual(['kaedehara-kazuha'])
     expect(r!.unmentioned).toEqual(['sucrose'])
+  })
+
+  test('anggota asli disebut walaupun rotasinya tidak menyebutnya', () => {
+    const silent = guide('xiangling', { rotations: [rotation(XL, null, [['tartaglia', 'E'], ['bennett', 'Q'], ['xiangling', 'Q']])] })
+    const { rotation: r } = teamDetails(teamOf(['xiangling', 'bennett', 'tartaglia', 'sucrose']), details(silent), data)
+    expect(r!.originalFor).toEqual(['kaedehara-kazuha'])
+  })
+
+  test('pelaku pilihan cukup diwakili salah satunya', () => {
+    const either = guide('xiangling', { rotations: [rotation(XL, null, [['tartaglia', 'E'], ['bennett', 'Q'], ['sucrose/kaedehara-kazuha', 'E'], ['xiangling', 'Q']])] })
+    const { rotation: r } = teamDetails(teamOf(['xiangling', 'bennett', 'tartaglia', 'kaedehara-kazuha']), details(either), data)
+    expect(r).toMatchObject({ originalFor: [], unmentioned: [] })
   })
 
   test('varian yang sesuai anggota didahulukan', () => {
@@ -102,6 +114,13 @@ describe('build', () => {
     expect(pick(xlTeam, 'bennett', builds, 'Hyperbloom')).toMatchObject({ selected: 1 })
   })
 
+  test('ejaan Overload dan keluarga Dendro dikenali', () => {
+    const builds = [build('Overload'), build('Dendro'), build('Lunar-Charged')]
+    for (const name of ['Aggravate', 'Quickbloom', 'Spread']) expect(pick(xlTeam, 'bennett', builds, name)).toMatchObject({ selected: 1, certain: true })
+    expect(pick(xlTeam, 'bennett', builds, 'Overloaded')).toMatchObject({ selected: 0, certain: true })
+    expect(pick(xlTeam, 'bennett', [build('Quicken'), build('Hyperbloom')], 'Aggravate')).toMatchObject({ selected: 0, certain: true })
+  })
+
   test('build yang tidak disarankan KQM tidak dipilih, tanpa label berarti build utama', () => {
     expect(pick(xlTeam, 'bennett', [build('Pure Healer (Not Recommended)'), build('C0–C5')])).toMatchObject({ selected: 1 })
     expect(pick(xlTeam, 'xiangling', [build(null), build('Driver Build')])).toMatchObject({ selected: 0 })
@@ -128,6 +147,18 @@ describe('target ER', () => {
   test('baris yang menyebut rekan setim', () => {
     expect(rowOf(['Solo Pyro', 'With Bennett', 'With Fischl'])).toEqual({ table: 0, row: 2 })
     expect(rowOf(['With Kazuha'])).toEqual({ table: 0, row: 1 })
+  })
+
+  test('jumlah elemen harus sesuai timnya', () => {
+    expect(rowOf(['Solo Pyro with Bennett'])).toBeNull()
+    expect(rowOf(['Double Pyro with Bennett'])).toEqual({ table: 0, row: 1 })
+    expect(rowOf(['Solo Pyro with Bennett', 'Double Pyro (Bennett)'])).toEqual({ table: 0, row: 2 })
+    expect(rowOf(['Triple or Double Pyro w/ Bennett'])).toEqual({ table: 0, row: 1 })
+  })
+
+  test('syarat yang tidak bisa diperiksa dianggap umum', () => {
+    expect(rowOf(['On-Field Bennett'])).toBeNull()
+    expect(rowOf(['With C6 Bennett'])).toBeNull()
   })
 
   test('selain itu umum', () => {
