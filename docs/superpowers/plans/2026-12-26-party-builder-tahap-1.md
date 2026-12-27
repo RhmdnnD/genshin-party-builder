@@ -22,7 +22,7 @@
 - Hasil diperbarui kurang dari 200 ms di HP kelas menengah dengan roster penuh.
 - Setiap tim menautkan panduan KQM asalnya. Halaman menyatakan tidak berafiliasi dengan HoYoverse atau KQM.
 - Semua kontrol bisa dipakai dengan keyboard. Status dimiliki, bintang, dan elemen tidak hanya dibedakan lewat warna.
-- Deploy tetap nonaktif sampai pemilik mendapat izin KQM dan YShelper. (Repo dibuat publik atas keputusan pemilik pada 27 Desember 2026.)
+- Repo publik dan web boleh diterbitkan atas keputusan pemilik pada 27 Desember 2026.
 - Pasang versi stabil terbaru setiap paket lalu commit `package-lock.json`.
 
 ## Review Focus

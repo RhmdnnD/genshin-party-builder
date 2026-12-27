@@ -27,8 +27,9 @@ jobs:
         run: |
           npm update genshin-db
           npm run characters
-      - name: Ambil data KQM dan YShelper
-        run: npm run sync
+      - name: Ambil data YShelper
+        # KQM menolak server GitHub (HTTP 403), jadi datanya dikirim dari komputer pemilik. Lihat README.
+        run: npm run sync -- --source yshelper
       - name: Tes
         id: test
         continue-on-error: true
@@ -64,6 +65,7 @@ jobs:
           {
             npm run --silent reminders
             [ -f sync-report.md ] && cat sync-report.md
+            [ -f src/data/generated/kqm-report.md ] && cat src/data/generated/kqm-report.md
             [ "$TESTS" = failure ] && echo '- Tes gagal, jadi data baru tidak disimpan:' && grep -aE '×|FAIL|Error:|error TS' test.log | head -40
           } > lines.txt || true
           if [ ! -s lines.txt ]; then echo 'Tidak ada yang perlu dicek.'; exit 0; fi

@@ -1,0 +1,23 @@
+- mavuika-quickguide: unknown-name: Natlan Support
+- mavuika-quickguide: unknown-name: Natlan Support
+- jahoda-quickguide: unknown-name: Moonsign Character
+- klee-quickguide: unknown-name: Hexerei
+- klee-quickguide: unknown-name: Hexerei
+- albedo-quickguide: unknown-name: Hexerei
+- venti-quickguide: unknown-name: Hexerei
+- venti-quickguide: bad-slot-count: Venti — Durin / Albedo / Fischl (pick 2) — Bennett
+- venti-quickguide: unknown-name: Hexerei
+- lisa-quickguide: no-teams: Tidak ada baris tim yang terbaca
+- wriothesley-quickguide: unknown-name: Stellar-Conduct Enabler
+- alyosha-quickguide: unknown-name: Stellar-Conduct DPS
+- durin-quickguide: unknown-name: Hexerei
+- durin-quickguide: unknown-name: Hexerei
+- columbina-quickguide: unknown-name: Bloom Unit*
+- diona-quickguide: unknown-name: Stellar-Conduct DPS
+- diona-quickguide: unknown-name: Stellar Swirl DPS
+- nilou-quickguide: unknown-name: Lunar-Bloom DPS
+- mona-quickguide: unknown-name: Hexerei
+- mona-quickguide: unknown-name: Hexerei
+- escoffier-quickguide: unknown-name: Cryo Stellar-Conduct DPS
+- kazuha-quickguide: unknown-name: Vape
+- lisa-quickguide: gagal dibaca, belum ada data lama

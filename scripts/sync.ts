@@ -1,6 +1,6 @@
 /**
  * Mengambil data KQM dan YShelper, memeriksanya, lalu menulis file data.
- * Pakai: npm run sync [-- --only <slug>] [-- --cache <folder>]
+ * Pakai: npm run sync [-- --source kqm|yshelper] [-- --only <slug>] [-- --cache <folder>]
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -18,8 +18,10 @@ const NOT_GUIDES = new Set(['sample-guide', 'keqmeow-quickguide'])
 const DELAY_MS = 2000
 const DATA_DIR = 'src/data/generated'
 const REPORT = 'sync-report.md'
+/** Ikut disimpan di Git, supaya workflow GitHub bisa melaporkan hasil yang diambil dari komputer pemilik. */
+const KQM_REPORT = join(DATA_DIR, 'kqm-report.md')
 
-const { values: args } = parseArgs({ options: { only: { type: 'string' }, cache: { type: 'string' } } })
+const { values: args } = parseArgs({ options: { source: { type: 'string' }, only: { type: 'string' }, cache: { type: 'string' } } })
 const now = new Date().toISOString().slice(0, 10)
 const characters = CharacterSchema.array().parse(JSON.parse(readFileSync(join(DATA_DIR, 'characters.json'), 'utf8')))
 
@@ -87,15 +89,26 @@ async function syncAbyss(): Promise<string[]> {
   return issues
 }
 
-const issues: string[] = []
-for (const [name, run] of [['KQM', syncKqm], ['YShelper', syncAbyss]] as const) {
-  try {
-    issues.push(...(await run()))
-  } catch (error) {
-    issues.push(`${name}: pembaruan gagal, data lama dipertahankan (${String(error)})`)
-  }
+function writeReport(path: string, issues: string[]) {
+  rmSync(path, { force: true })
+  if (issues.length > 0) writeFileSync(path, issues.map(i => `- ${i}`).join('\n') + '\n')
 }
 
-rmSync(REPORT, { force: true })
-if (issues.length > 0) writeFileSync(REPORT, issues.map(i => `- ${i}`).join('\n') + '\n')
+const SOURCES = { kqm: ['KQM', syncKqm], yshelper: ['YShelper', syncAbyss] } as const
+if (args.source && !(args.source in SOURCES)) throw new Error(`--source harus salah satu dari: ${Object.keys(SOURCES).join(', ')}`)
+
+const issues: string[] = []
+for (const [key, [name, run]] of Object.entries(SOURCES)) {
+  if (args.source && args.source !== key) continue
+  let found: string[]
+  try {
+    found = await run()
+  } catch (error) {
+    found = [`${name}: pembaruan gagal, data lama dipertahankan (${String(error)})`]
+  }
+  if (key === 'kqm' && !args.only) writeReport(KQM_REPORT, found)
+  issues.push(...found)
+}
+
+writeReport(REPORT, issues)
 console.log(`${issues.length} masalah`)

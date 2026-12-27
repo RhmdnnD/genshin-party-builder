@@ -19,7 +19,8 @@ npm start
 
 | Data | File | Cara |
 |---|---|---|
-| Tim KQM, pemakaian Abyss, daftar karakter | `src/data/generated/` | Otomatis setiap hari di GitHub, atau `npm run sync` (sekitar 5 menit) |
+| Tim KQM | `src/data/generated/` | Otomatis setiap hari dari komputer pemilik, atau `npm run sync` (sekitar 5 menit) |
+| Pemakaian Abyss, daftar karakter | `src/data/generated/` | Otomatis setiap hari di GitHub, atau `npm run sync` |
 | Musim Stygian Onslaught dan Imaginarium Theater | `src/data/manual/season.json` | Diisi manual setiap musim |
 | Peran dan nilai exploration karakter | `src/data/manual/roles.json` | Diisi manual saat ada karakter baru |
 
@@ -40,6 +41,20 @@ Jika musimnya sudah lewat dan belum diisi, web tetap menyusun tim tetapi menanda
 
 Setelah mengubah data manual, jalankan `npm test`. Untuk melihat apa yang masih perlu diisi, jalankan `npm run reminders`.
 
+### Pembaruan KQM
+
+KQM menolak permintaan dari server GitHub, jadi datanya diambil dari komputer pemilik. `scripts/update-kqm.ps1` mengambil versi terbaru repo, membaca KQM, menjalankan tes, lalu mengirim data yang berubah.
+
+Skrip itu membuang perubahan lokal, jadi hanya berjalan di salinan repo khusus:
+
+```
+git clone https://github.com/RhmdnnD/genshin-party-builder.git genshin-party-builder-sync
+cd genshin-party-builder-sync
+git config genshin.sync true
+git config user.name "<nama>"
+git config user.email "<alamat noreply GitHub>"
+```
+
 ## Issue otomatis
 
 Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang perlu dilihat, ia membuat issue **Data perlu dicek**, atau menambah komentar bila isinya berubah.
@@ -54,16 +69,12 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 | `Isi peran di roles.json: ...` | Ada karakter baru tanpa peran. |
 | `Tes gagal` | Data baru tidak disimpan. |
 
-## Sebelum web diterbitkan
+## Menerbitkan web
 
-Repo ini publik, tetapi webnya belum diterbitkan.
+Workflow **Terbitkan** memasang web di GitHub Pages setiap `main` berubah. Agar berjalan, repo perlu dua pengaturan:
 
-Workflow **Terbitkan** tidak berjalan sampai semua ini selesai:
-
-1. KQM mengizinkan daftar timnya ditampilkan. Rotasi dan build dari KQM juga baru dimasukkan ke repo setelah ada izin.
-2. YShelper mengizinkan datanya dipakai.
-3. GitHub Pages diatur memakai GitHub Actions.
-4. Variabel repo `PUBLIC_RELEASE` diisi `true`.
+1. **Settings → Pages → Source** diisi **GitHub Actions**.
+2. Variabel repo `PUBLIC_RELEASE` diisi `true`. Hapus variabel ini untuk menghentikan penerbitan berikutnya.
 
 ## Sumber data
 

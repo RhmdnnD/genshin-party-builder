@@ -1,5 +1,5 @@
 name: Terbitkan
-# Tidak berjalan sebelum variabel repo PUBLIC_RELEASE diisi "true". Syaratnya ada di README.
+# Hanya berjalan jika variabel repo PUBLIC_RELEASE diisi "true". Lihat README.
 on:
   push:
     branches: [main]

@@ -235,9 +235,10 @@ File musim memiliki tanggal mulai dan akhir. Setelah berakhir, mode itu tetap me
 
 ## 6. Batasan
 
-- **Izin:** belum ditemukan aturan yang mengizinkan pengambilan data massal dari KQM atau YShelper. Salah satu panduan KQM meminta tautan bila dijadikan referensi. Web tidak dibuka untuk umum sebelum pemilik proyek meminta izin kepada keduanya. Permintaan ke KQM harus menyebut rotasi dan build, bukan hanya susunan tim. Jika KQM hanya mengizinkan susunan tim, detail tim diganti tautan ke panduan. Jika YShelper menolak, SA memakai urutan umum. Jika KQM menolak, sumber data utama harus dirancang ulang.
-- **Tahap pribadi:** pada 27 Desember 2026 pemilik memutuskan repo dibuat publik dengan lisensi MIT, termasuk data tim KQM dan data YShelper, supaya pemain lain bisa berkontribusi. KQM dan YShelper diberi tahu. Web belum diterbitkan, dan rotasi serta build KQM baru dimasukkan setelah KQM mengizinkan. GitHub Pages gratis memerlukan repo publik, jadi hosting baru diaktifkan saat rilis. Perintah untuk menjalankan web di komputer sendiri mengambil data terbaru dari repo lebih dulu, sehingga tidak perlu diperbarui manual; jika offline, data terakhir dipakai. **[Usulan]**
-- **Cakupan versi pertama:** semua fitur di dokumen ini, termasuk pengaturan hosting yang sudah siap tetapi belum aktif. Membuka web untuk umum adalah langkah terpisah setelah izin didapat. **[Usulan]**
+- **Izin:** belum ditemukan aturan yang mengizinkan atau melarang pengambilan data dari KQM atau YShelper. Pada 27 Desember 2026 pemilik memutuskan tidak meminta izin lebih dulu. Yang disimpan hanya fakta singkat: susunan tim, nama artefak dan senjata, prioritas stats, dan urutan rotasi, selalu dengan tautan sumber dan tanpa menyalin penjelasan panduan. Jika KQM atau YShelper meminta datanya diubah atau dihapus, permintaan itu diikuti.
+- **Repo dan web:** repo publik dengan lisensi MIT sejak 27 Desember 2026, supaya pemain lain bisa berkontribusi. Web diterbitkan di GitHub Pages. `npm start` tetap bisa menjalankannya di komputer sendiri dengan data terbaru dari repo; jika offline, data terakhir dipakai.
+- **Akses KQM:** KQM menolak server GitHub (HTTP 403), jadi data KQM diambil sekali sehari dari komputer pemilik dan dikirim ke repo. Blokir itu tidak diakali dengan proxy atau identitas palsu.
+- **Cakupan versi pertama:** semua fitur di dokumen ini. **[Usulan]**
 - **Urutan pengerjaan:** dua tahap, keduanya bagian dari versi pertama. **[Usulan]**
   1. Party builder: data tim, roster, mode, hasil tim, dan saran gacha.
   2. Detail tim: data build dan rotasi, file koreksi, dan tampilannya.
