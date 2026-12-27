@@ -8,16 +8,21 @@ import { useLang } from '../../i18n/lang'
 import type { Rotation } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
 import { Divider, Item, Items, Medal, NameCard, Notice, Row } from '../book/parts'
+import { useOnePage } from '../book/layout'
 import type { Nav } from '../book/useNavigation'
 import { nameOf, namesOf } from '../labels'
-import { Block, BuildView, ErView, Missing } from './BuildPage'
+import { Block, BuildView, ErView, gearRows, Missing, type BuildPart } from './BuildPage'
 import { splitStep } from './steps'
 import { sameTeam, type Outcome } from './choices'
 import { charactersOf, faceOf, GuideLink, keyOf, newestFirst, titleOf } from './teams'
 
 const STEPS = 10
+const STEPS_SINGLE_PAGE = 4
 const ONE_COLUMN = 5
 const CHOICES_PER_PAGE = 4
+const CHOICES_SINGLE_PAGE = 3
+/** Lebih banyak baris gambar dari ini tidak muat di satu halaman. */
+const GEAR_ROWS = 3
 const MAX_CHOICES = 12
 
 type Shared = { data: GameData; today: string }
@@ -89,6 +94,8 @@ type Props = Shared & {
 export function useTeamPages({ team, label, showFit, data, today, starred, nav, choice }: Props): Page[] {
   const { t } = useLang()
   const key = team && keyOf(team)
+  const onePage = useOnePage()
+  const stepsPerPage = onePage ? STEPS_SINGLE_PAGE : STEPS
   const { loaded, failed, load } = useDetails(key)
   const found = useMemo(() => team && loaded && teamDetails(team, loaded.details, data), [team, loaded, data])
   const [chosen, setChosen] = useState<Record<string, number>>({})
@@ -108,18 +115,20 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
       const name = nameOf(id, data)
       const member = found?.members.find(m => m.id === id)
       const guide = member?.source && <GuideLine source={member.source} data={data} today={today} />
-      pages.push({
-        key: `build-${id}`, title: t.details.build(name), member: id,
-        right: !member || !loaded ? waiting : !member.source ? <div className="empty"><Missing /></div> : (
-          <>
-            <BuildView
-              member={member} name={name} gear={loaded.gear} selected={chosen[`${key} ${id}`] ?? member.selected}
-              onSelect={index => setChosen(all => ({ ...all, [`${key} ${id}`]: index }))}
-            />
-            {guide}
-          </>
-        ),
-      })
+      const selected = member && (chosen[`${key} ${id}`] ?? member.selected)
+      const build = member?.builds[selected!]
+      const split = onePage && build && gearRows(build) > GEAR_ROWS
+      const view = (part?: BuildPart) => !member || !loaded ? waiting : !member.source ? <div className="empty"><Missing /></div> : (
+        <>
+          <BuildView
+            member={member} name={name} gear={loaded.gear} selected={selected!} part={part}
+            onSelect={index => { setChosen(all => ({ ...all, [`${key} ${id}`]: index })); goTo(`build-${id}`) }}
+          />
+          {guide}
+        </>
+      )
+      pages.push({ key: `build-${id}`, title: t.details.build(name), member: id, right: view(split ? 'weapons' : undefined) })
+      if (split) pages.push({ key: `build-${id}-2`, title: t.details.build(name), member: id, right: view('rest') })
       if (member && member.er.tables.length > 0) {
         pages.push({ key: `er-${id}`, title: t.details.er(name), member: id, right: <><ErView er={member.er} name={name} />{guide}</> })
       }
@@ -136,7 +145,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
     // Tim yang dibuka selalu di baris pertama, sebagai pembanding.
     const list = [opened, ...options.filter(o => !sameTeam(o.members, opened.members))]
       .filter(o => !wanted || o.members.includes(wanted)).slice(0, MAX_CHOICES)
-    return chunk(list, CHOICES_PER_PAGE).map((teams, i) => ({
+    return chunk(list, onePage ? CHOICES_SINGLE_PAGE : CHOICES_PER_PAGE).map((teams, i) => ({
       key: `choice-${i}`, title: t.choice.open,
       right: (
         <>
@@ -178,7 +187,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
     return [rotation.rotation, ...rotation.extras].flatMap((part, i) => {
       const extra = i > 0
       const heading = [!extra && part.title, part.phase].filter(Boolean).join(' · ')
-      return chunk(part.steps, STEPS).map((steps, j) => ({
+      return chunk(part.steps, stepsPerPage).map((steps, j) => ({
         key: `rotation-${i === 0 ? j : `${i}-${j}`}`,
         title: extra ? t.details.continued : t.details.rotation,
         right: (
@@ -186,7 +195,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
             {!extra && j === 0 && originalFor.length > 0 && <Notice>{t.details.originalFor(namesOf(originalFor, data))}</Notice>}
             {!extra && j === 0 && unmentioned.length > 0 && <Notice>{t.details.unmentioned(namesOf(unmentioned, data))}</Notice>}
             {heading && <p className="label">{heading}</p>}
-            <Steps rotation={part} steps={steps} from={j * STEPS} data={data} />
+            <Steps rotation={part} steps={steps} from={j * stepsPerPage} data={data} />
             <p className="source">{t.details.key}</p>
             <GuideLine source={source} data={data} today={today} />
           </>
@@ -222,18 +231,20 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
 
   const at = Math.min(nav.page, pages.length - 1)
   const current = pages[at]
-  const { goPage, showPage } = nav
+  const { goPage } = nav
   const indexOf = (wanted: string) => pages.findIndex(p => p.key === wanted)
-  const goTo = (wanted: string) => showPage(indexOf(wanted))
+  const goTo = (wanted: string) => goPage(indexOf(wanted))
 
-  // Jumlah halaman bertambah setelah detail dimuat; halaman yang sedang dibaca tetap terbuka.
-  const shown = useRef<{ team: string | null; ready: boolean; page?: string }>({ team: null, ready: false })
+  // Jumlah halaman berubah setelah detail dimuat atau HP diputar; halaman yang sedang dibaca tetap terbuka.
+  const shown = useRef<{ team: string | null; count: number; page?: string }>({ team: null, count: 0 })
   useLayoutEffect(() => {
     const before = shown.current
-    shown.current = { team: key, ready: found !== null, page: current?.key }
-    if (before.team !== key || before.ready === (found !== null) || !before.page || before.page === current?.key) return
+    shown.current = { team: key, count: pages.length, page: current?.key }
+    if (before.team !== key || before.count === pages.length || !before.page || before.page === current?.key) return
+    const same = indexOf(before.page)
+    if (same < 0) return
     shown.current.page = before.page
-    goPage(indexOf(before.page))
+    goPage(same)
   })
 
   if (!team) return []
@@ -247,7 +258,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav, 
           <Item key={c.id} character={c} starred={starred.has(c.id)} button={{ on: current?.member === c.id, onClick: () => goTo(`build-${c.id}`) }} />
         ))}
       </div>
-      <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('rotation')} onClick={() => showPage(0)}>{t.details.rotation}</button>
+      <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('rotation')} onClick={() => goPage(0)}>{t.details.rotation}</button>
       <button type="button" className="pillbtn" aria-pressed={current?.key === 'about'} onClick={() => goTo('about')}>{t.details.about}</button>
       {choice && <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('choice')} onClick={() => goTo('choice-0')}>{t.choice.open}</button>}
     </>

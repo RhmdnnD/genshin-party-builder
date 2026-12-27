@@ -4,13 +4,17 @@ import type { PureTeam } from '../../engine/expand'
 import type { GachaAdvice } from '../../engine/gacha'
 import { useLang } from '../../i18n/lang'
 import { MODES, type Mode } from '../../shared/schema'
-import type { Page } from '../book/Book'
+import { chunk, type Page } from '../book/Book'
+import { useOnePage } from '../book/layout'
 import { Divider, Items, Row } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
 import { nameOf } from '../labels'
 import type { Accounts } from '../useAccounts'
 import { AccountButton } from './AccountButton'
 import { charactersOf, titleOf } from './teams'
+
+/** Barisnya tinggi karena memuat alasan. */
+const PER_SINGLE_PAGE = 3
 
 type Props = {
   /** null jika halaman ini tidak tampil. */
@@ -26,6 +30,7 @@ type Props = {
 }
 export function useGachaPages({ advice, stars, mode, onMode, data, starred, accounts, nav }: Props): Page[] {
   const { t } = useLang()
+  const onePage = useOnePage()
   if (!advice) return []
   const left = (
     <>
@@ -50,17 +55,14 @@ export function useGachaPages({ advice, stars, mode, onMode, data, starred, acco
       />
     )
   }
-  const list = (rows: ReactNode[], empty: string) => rows.length > 0 ? <ul className="rows">{rows}</ul> : <p className="empty">{empty}</p>
+  const list = (key: string, title: string, rows: ReactNode[], empty: string): Page[] =>
+    chunk(rows, onePage ? PER_SINGLE_PAGE : Math.max(rows.length, 1)).map((part, i) => ({
+      key: `${key}-${i}`, title, left, right: part.length > 0 ? <ul className="rows">{part}</ul> : <p className="empty">{empty}</p>,
+    }))
   return [
-    {
-      key: 'strengthen', title: t.gacha.strengthen, left,
-      right: list(advice.strengthen.map(({ id, helps }) => row(id, helps[0]!.team, helps.map(({ starId, team, replaces }) =>
+    ...list('strengthen', t.gacha.strengthen, advice.strengthen.map(({ id, helps }) => row(id, helps[0]!.team, helps.map(({ starId, team, replaces }) =>
         t.gacha.completes(team.name, nameOf(starId, data), replaces && nameOf(replaces, data))))), t.gacha.empty[stars]),
-    },
-    {
-      key: 'unlock', title: t.gacha.unlock, left,
-      right: list(advice.unlock.map(({ id, count, examples }) =>
+    ...list('unlock', t.gacha.unlock, advice.unlock.map(({ id, count, examples }) =>
         row(id, examples[0]!, [[...new Set(examples.map(team => titleOf(team, data, t)))].join(' · ')], t.gacha.newTeams(count))), t.gacha.noUnlock),
-    },
   ]
 }

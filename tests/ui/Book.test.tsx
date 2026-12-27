@@ -171,44 +171,21 @@ test('panel yang ukurannya ikut berubah saat ditandai meluap tidak membuat halam
   }
 })
 
-describe('susunan satu kolom', () => {
-  const scrolled = vi.fn()
-  beforeEach(() => {
-    scrolled.mockReset()
-    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
-    Element.prototype.scrollIntoView = function (this: Element) { scrolled(this.className) }
-  })
-  afterEach(() => vi.unstubAllGlobals())
-
-  test('nomor halaman terlihat, dan halaman bisa diganti dari bawah', async () => {
-    show()
-    expect(screen.getAllByText('1 / 3')).toHaveLength(2)
-    const [, bottom] = screen.getAllByRole('button', { name: 'Halaman berikutnya' })
-    expect(bottom!.compareDocumentPosition(document.querySelector('.right')!)).toBe(Node.DOCUMENT_POSITION_PRECEDING)
-    await user.click(bottom!)
-    expect(screen.getByText('isi 2')).toBeVisible()
-    expect(screen.getAllByText('2 / 3')).toHaveLength(2)
-    expect(scrolled.mock.calls).toEqual([['right']])
-  })
-
-  test('tombol atas tidak menggulir, dan satu halaman tidak diberi nomor', async () => {
-    show()
-    await user.click(screen.getAllByRole('button', { name: 'Halaman berikutnya' })[0]!)
-    expect(scrolled).not.toHaveBeenCalled()
-    cleanup()
-    show({ count: 1 })
-    expect(screen.queryByText('1 / 1')).toBeNull()
-    expect(screen.getAllByRole('button', { name: 'Halaman berikutnya' })).toHaveLength(1)
-  })
-
-  test('tab yang aktif digulir sampai terlihat', () => {
-    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(438)
-    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(104)
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(375)
-    show({ initial: 'roster' })
-    expect(document.querySelector('.tabs')!.scrollLeft).toBe(438 - (375 - 104) / 2)
-    vi.restoreAllMocks()
-  })
+test('satu halaman: panah dan titik ada di bawah isi, dan hilang jika halamannya cuma satu', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  show()
+  const arrow = button('Halaman berikutnya')
+  expect(arrow.compareDocumentPosition(document.querySelector('.right')!)).toBe(Node.DOCUMENT_POSITION_PRECEDING)
+  await user.click(arrow)
+  expect(screen.getByText('isi 2')).toBeVisible()
+  expect([...document.querySelectorAll('.dots i')].map(i => i.hasAttribute('data-now'))).toEqual([false, true, false])
+  cleanup()
+  show({ count: 9 })
+  expect(screen.getByText('1 / 9')).toBeInTheDocument()
+  cleanup()
+  show({ count: 1 })
+  expect(screen.queryByRole('button', { name: 'Halaman berikutnya' })).toBeNull()
+  vi.unstubAllGlobals()
 })
 
 test('di layar lebar halaman hanya diganti dari atas', () => {

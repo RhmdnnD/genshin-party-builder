@@ -106,7 +106,11 @@ Dua tim yang tampil bersama tidak boleh memakai karakter yang sama, jadi satu ka
 ### Tanpa scroll bar
 - Di layar lebar, buku selalu pas satu layar dan isinya dibagi ke halaman.
 - Jika satu halaman tetap terlalu panjang, misalnya tabel ER besar, bagian itu masih bisa digulir dengan roda mouse, sentuhan, atau keyboard. Scroll bar tidak terlihat, dan tepi yang memudar menandakan masih ada lanjutannya. Isi tidak pernah dipotong.
-- Di HP dan tablet (lebar di bawah 1200 px) buku menjadi satu kolom: gambar patch di atas, lalu tab, panel kiri, dan panel kanan. Halaman digulir seperti biasa tanpa scroll bar. Susunan ini juga dipakai di jendela yang terlalu pendek dan saat browser diperbesar.
+- Tampilan mengikuti bentuk layar. **[Pemilik]** memilih A dan B sekaligus dari tiga contoh; C (merapikan satu kolom yang lama) tidak dipakai karena tetap tidak terasa seperti buku.
+  - **A, layar tegak (HP dan tablet): satu halaman buku setinggi layar.** Sampul, sudut logam, dan enam penanda tegak di kiri tetap ada; panel kiri menjadi ringkasan di atas isi. Halaman dibalik dengan menggeser jari atau panah di bawah. Isinya 4 tim atau 20 karakter per halaman. Di HP yang pendek, isi halaman bisa digulir sedikit.
+  - **B, HP dan tablet yang dimiringkan: buku terbuka penuh** seperti di komputer, dibesarkan sampai tepi layar.
+  - Tablet besar yang dimiringkan (lebar 1200 px ke atas) memakai tampilan komputer. Jendela komputer yang sempit, pendek, atau diperbesar memakai satu halaman (A).
+- Setiap kali web dibuka di smartphone yang tegak, muncul pemberitahuan bahwa tampilan landscape lebih bagus. **[Pemilik]** Pemberitahuan ini tidak muncul di tablet, HP lipat yang terbuka, atau komputer. Ia hilang jika ditutup, setelah 8 detik, atau saat HP diputar. **[Usulan]**
 
 ### Keadaan khusus
 - Roster kurang dari empat karakter: ajakan mencentang dan tombol ke tab Karakter.

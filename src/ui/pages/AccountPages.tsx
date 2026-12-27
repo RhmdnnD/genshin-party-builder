@@ -4,6 +4,7 @@ import { useLang } from '../../i18n/lang'
 import { checkName, type Account, type NameProblem } from '../accountStore'
 import { chunk, type Page } from '../book/Book'
 import { Divider, Items, Row } from '../book/parts'
+import { useOnePage } from '../book/layout'
 import type { Nav } from '../book/useNavigation'
 import { countPeople } from '../people'
 import type { Accounts } from '../useAccounts'
@@ -11,6 +12,7 @@ import { useReturnFocus } from '../useReturnFocus'
 import { OwnedSummary } from './AccountButton'
 
 const PER_PAGE = 5
+const PER_SINGLE_PAGE = 4
 const SAMPLE = 4
 
 type NameFormProps = { initial: string; others: readonly Account[]; onSave(name: string): void; onCancel(): void }
@@ -42,6 +44,7 @@ function NameForm({ initial, others, onSave, onCancel }: NameFormProps) {
 type Props = { data: GameData; accounts: Accounts; nav: Nav }
 export function useAccountPages({ data, accounts, nav }: Props): Page[] {
   const { t } = useLang()
+  const perPage = useOnePage() ? PER_SINGLE_PAGE : PER_PAGE
   const { accounts: list, current, select, add, rename, remove } = accounts
   const [task, setTask] = useState<'tambah' | 'nama' | 'hapus' | null>(null)
   useEffect(() => setTask(null), [nav.accounts])
@@ -89,7 +92,7 @@ export function useAccountPages({ data, accounts, nav }: Props): Page[] {
   const plus = (
     <li key="tambah"><button type="button" className="row plus" id="buka-tambah" onClick={() => setTask('tambah')}><span aria-hidden="true">+&nbsp;</span>{t.accounts.add}</button></li>
   )
-  return chunk([...list.map(row), plus], PER_PAGE).map((rows, i) => ({
+  return chunk([...list.map(row), plus], perPage).map((rows, i) => ({
     key: `accounts-${i}`, title: t.accounts.title, left, right: <ul className="rows">{rows}</ul>,
   }))
 }

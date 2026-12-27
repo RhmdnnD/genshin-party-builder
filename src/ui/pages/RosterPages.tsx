@@ -3,7 +3,9 @@ import type { GameData } from '../../data'
 import { useLang } from '../../i18n/lang'
 import { ELEMENTS, type Element } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
+import { Search } from '../book/ornaments'
 import { Divider, ElementIcon, Item, Notice } from '../book/parts'
+import { useOnePage } from '../book/layout'
 import type { Nav } from '../book/useNavigation'
 import { MAX_STARS } from '../accountStore'
 import type { Accounts } from '../useAccounts'
@@ -12,6 +14,7 @@ import { useReturnFocus } from '../useReturnFocus'
 import { AccountButton, OwnedSummary } from './AccountButton'
 
 const PER_PAGE = 40
+const PER_SINGLE_PAGE = 20
 
 type Props = { data: GameData; accounts: Accounts; nav: Nav }
 export function useRosterPages({ data, accounts, nav }: Props): Page[] {
@@ -20,6 +23,8 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
   const [query, setQuery] = useState('')
   const [element, setElement] = useState<Element | null>(null)
   const [clearing, setClearing] = useState(false)
+  const onePage = useOnePage()
+  const [tools, setTools] = useState(false)
   // Pencarian milik satu akun, dan konfirmasi hanya berlaku selama halaman ini terbuka.
   useEffect(() => {
     setQuery('')
@@ -57,17 +62,25 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
           </button>
         ))}
       </div>
-      <input
-        type="search" aria-label={t.roster.search} placeholder={t.roster.search}
+      {onePage && (
+        <button
+          type="button" className="tools" aria-label={t.roster.tools} aria-expanded={tools}
+          onClick={() => { setTools(!tools); setClearing(false); filter(() => setQuery('')) }}
+        >
+          <Search />
+        </button>
+      )}
+      {(!onePage || tools) && <input
+        autoFocus={onePage} type="search" aria-label={t.roster.search} placeholder={t.roster.search}
         value={query} onChange={e => filter(() => setQuery(e.target.value))}
-      />
+      />}
       {clearing ? (
         <div className="panel-form" role="group" aria-label={t.roster.clear}>
           <p className="problem">{t.roster.confirmClear(current.name)}</p>
           <button type="button" className="pillbtn" data-danger onClick={() => { empty(); setClearing(false) }}>{t.roster.yesClear}</button>
           <button type="button" className="pillbtn" data-plain autoFocus onClick={() => setClearing(false)}>{t.common.cancel}</button>
         </div>
-      ) : (
+      ) : (!onePage || tools) && (
         <button type="button" className="pillbtn" data-plain id="buka-kosongkan" onClick={() => setClearing(true)}>{t.roster.clear}</button>
       )}
       <p className="foot">{t.roster.stars(starred.size, MAX_STARS)}</p>
@@ -75,7 +88,7 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
     </>
   )
 
-  return chunk(visible, PER_PAGE).map((characters, i) => ({
+  return chunk(visible, onePage ? PER_SINGLE_PAGE : PER_PAGE).map((characters, i) => ({
     key: `roster-${i}`, title: t.roster.page(i + 1), left,
     right: characters.length === 0 ? <p className="empty">{t.roster.noMatch}</p> : (
       <ul className="cgrid">

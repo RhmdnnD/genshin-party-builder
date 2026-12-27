@@ -13,6 +13,8 @@ const id = {
     cancel: 'Batal',
     save: 'Simpan',
     star: 'andalan',
+    landscape: 'Putar HP-mu. Tampilan landscape lebih bagus.',
+    dismiss: 'Tutup pemberitahuan',
   },
   tabs: {
     sa: 'Spiral Abyss', so: 'Stygian Onslaught', it: 'Imaginarium Theater', exploration: 'Exploration',
@@ -114,6 +116,7 @@ const id = {
     page: (n: number) => `Karakter, halaman ${n}`,
     owned: (count: number) => `${count} dimiliki`,
     elements: 'Elemen',
+    tools: 'Cari dan atur',
     filter: 'Filter elemen',
     search: 'Cari karakter',
     hint: 'Tekan gambar karakter yang kamu miliki. Tekan ★ untuk menjadikannya andalan.',
@@ -165,6 +168,7 @@ const id = {
     flex: 'Slot bebas seperti Flex pada contoh tim diisi dari karaktermu.',
   },
   footer: {
+    short: 'Sumber data dan lisensi',
     teams: 'Tim',
     usage: 'Pemakaian Spiral Abyss',
     images: 'Gambar karakter, item, elemen, dan latar: © HoYoverse.',
@@ -190,6 +194,8 @@ const en: Messages = {
     cancel: 'Cancel',
     save: 'Save',
     star: 'favorite',
+    landscape: 'Rotate your phone. It looks better in landscape.',
+    dismiss: 'Close notice',
   },
   tabs: { ...id.tabs, roster: 'Characters', gacha: 'Wishes' },
   teams: {
@@ -285,6 +291,7 @@ const en: Messages = {
     ['N', 'Normal Attack; N2 means two hits'], ['C', 'Charged Attack'], ['P', 'Plunging Attack'], ['D', 'Dash'], ['J', 'Jump'],
   ],
   roster: {
+    tools: 'Search and manage',
     page: n => `Characters, page ${n}`,
     owned: n => `${n} owned`,
     elements: 'Elements',
@@ -338,6 +345,7 @@ const en: Messages = {
     flex: 'Open slots such as Flex in the example teams are filled from your characters.',
   },
   footer: {
+    short: 'Sources and credits',
     teams: 'Teams',
     usage: 'Spiral Abyss usage',
     images: 'Character, item, element, and background images: © HoYoverse.',

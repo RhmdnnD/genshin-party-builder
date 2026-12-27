@@ -1,11 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react'
 import bookArt from '../../assets/book.svg'
 import { useLang } from '../../i18n/lang'
 import { MODES } from '../../shared/schema'
+import { LandscapeHint } from './LandscapeHint'
+import { useOnePage, useOpenOnPhone } from './layout'
 import { Check, Compass, Cross, Diamond } from './ornaments'
 import { Panel } from './Panel'
 import type { Nav, Tab } from './useNavigation'
-import { useOneColumn } from './useOneColumn'
 
 export type Page = { key: string; title: string; left: ReactNode; right: ReactNode }
 
@@ -15,6 +16,9 @@ const tabId = (tab: Tab) => `tab-${tab}`
 /** Lebih dari ini, rantai diganti angka supaya tidak menabrak judul. */
 const MAX_LINKS = 14
 const ROOMY_LINKS = 7
+const MAX_DOTS = 8
+/** Geseran jari yang lebih pendek dari ini dianggap ketukan. */
+const SWIPE = 48
 
 /** Selalu menghasilkan minimal satu halaman. */
 export function chunk<T>(items: readonly T[], size: number): T[][] {
@@ -25,14 +29,7 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
 
 function Tabs({ nav }: { nav: Nav }) {
   const { t } = useLang()
-  const strip = useRef<HTMLDivElement>(null)
-  const oneColumn = useOneColumn()
-  // Di layar sempit deretan tab bisa digeser, jadi tab yang aktif dipastikan terlihat.
-  useLayoutEffect(() => {
-    if (!oneColumn) return
-    const active = document.getElementById(tabId(nav.tab))!
-    strip.current!.scrollLeft = active.offsetLeft - (strip.current!.clientWidth - active.offsetWidth) / 2
-  }, [nav.tab, oneColumn])
+  const onePage = useOnePage()
   const onKeyDown = (event: KeyboardEvent) => {
     const at = TABS.indexOf(nav.tab)
     const next = (at + 1) % TABS.length
@@ -44,14 +41,16 @@ function Tabs({ nav }: { nav: Nav }) {
     document.getElementById(tabId(TABS[target]!))?.focus()
   }
   return (
-    <div ref={strip} className="tabs" role="tablist" aria-label={t.common.sections} onKeyDown={onKeyDown}>
+    <div className="tabs" role="tablist" aria-label={t.common.sections} onKeyDown={onKeyDown}>
       {TABS.map(tab => (
         <button
           key={tab} type="button" role="tab" id={tabId(tab)} data-tab={tab} aria-selected={tab === nav.tab}
+          aria-label={t.tabs[tab]}
           aria-controls={PAGE_ID} tabIndex={tab === nav.tab ? 0 : -1} onClick={() => nav.goTab(tab)}
         >
           {tab === nav.tab ? <Compass /> : <Diamond />}
-          <span>{t.tabs[tab]}</span>
+          {/* Penanda di satu halaman sempit, jadi hanya kata terakhirnya: "Onslaught", "Theater". */}
+          <span>{onePage ? t.tabs[tab].split(' ').at(-1) : t.tabs[tab]}</span>
         </button>
       ))}
     </div>
@@ -95,18 +94,30 @@ export function Book({ nav, pages, footer }: { nav: Nav; pages: Page[]; footer: 
     if (window.scrollY > 0 && (before.detail !== detail || before.tab !== nav.tab)) window.scrollTo(0, 0)
   }, [detail, nav.tab])
 
-  const oneColumn = useOneColumn()
-  const seen = useRef(nav.shown)
-  useEffect(() => {
-    if (seen.current !== nav.shown && oneColumn) document.querySelector('.right')!.scrollIntoView({ block: 'start' })
-    seen.current = nav.shown
-  }, [nav.shown, oneColumn])
-
-  const count = oneColumn && pages.length > 1 && <b className="count" aria-hidden="true">{at + 1} / {pages.length}</b>
-  const turn = (label: string, to: number, sign: string, go = nav.goPage) => {
-    const off = to < 0 || to >= pages.length
+  const onePage = useOnePage()
+  const openOnPhone = useOpenOnPhone()
+  const exists = (to: number) => to >= 0 && to < pages.length
+  const turn = (label: string, to: number, sign: string) => (
     // aria-disabled, bukan disabled, supaya fokus tidak hilang di halaman terakhir.
-    return <button type="button" aria-label={label} aria-disabled={off} onClick={() => !off && go(to)}>{sign}</button>
+    <button type="button" aria-label={label} aria-disabled={!exists(to)} onClick={() => exists(to) && nav.goPage(to)}>{sign}</button>
+  )
+  const previous = turn(t.common.previous, at - 1, '‹')
+  const next = turn(t.common.next, at + 1, '›')
+
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = ({ touches, target }: TouchEvent) => {
+    const own = (target as Element).closest('input, select, .er-scroll')
+    const zoomed = (globalThis.visualViewport?.scale ?? 1) > 1.05
+    touch.current = touches.length === 1 && !own && !zoomed ? { x: touches[0]!.clientX, y: touches[0]!.clientY } : null
+  }
+  const onTouchEnd = ({ changedTouches }: TouchEvent) => {
+    const end = changedTouches[0]
+    const start = touch.current
+    touch.current = null
+    if (!start || !end) return
+    const [dx, dy] = [end.clientX - start.x, end.clientY - start.y]
+    const to = at - Math.sign(dx)
+    if (Math.abs(dx) > SWIPE && Math.abs(dx) > 2 * Math.abs(dy) && exists(to)) nav.goPage(to)
   }
 
   return (
@@ -117,33 +128,37 @@ export function Book({ nav, pages, footer }: { nav: Nav; pages: Page[]; footer: 
         <img className="back" src={bookArt} alt="" aria-hidden="true" />
         <Tabs nav={nav} />
         <Languages />
+        <LandscapeHint />
         <button
           type="button" className="ribbon" aria-label={t.common.back} title={detail === null ? undefined : t.common.back}
           aria-disabled={detail === null} onClick={() => detail !== null && nav.back()}
         >
           <Cross />
         </button>
-        <div className="paper" role="tabpanel" id={PAGE_ID} aria-labelledby={tabId(nav.tab)}>
+        <div className="paper" role="tabpanel" id={PAGE_ID} aria-labelledby={tabId(nav.tab)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <Chain at={at} total={pages.length} />
           <div className="turn">
-            {turn(t.common.previous, at - 1, '‹')}
+            {!onePage && previous}
             <h2 ref={heading} tabIndex={-1}>{page.title}</h2>
-            {turn(t.common.next, at + 1, '›')}
-            {count}
+            {!onePage && next}
             <p className="sr" role="status">{t.common.pageOf(at + 1, pages.length)}</p>
           </div>
           <Panel side="left" pageKey={page.key} label={t.common.leftPanel}>{page.left}</Panel>
           <Panel side="right" pageKey={page.key} label={page.title}>{page.right}</Panel>
-          {count && (
+          {onePage && pages.length > 1 && (
             <div className="turn" data-end>
-              {turn(t.common.previous, at - 1, '‹', nav.showPage)}
-              {count}
-              {turn(t.common.next, at + 1, '›', nav.showPage)}
+              {previous}
+              <span className="dots" aria-hidden="true">
+                {pages.length > MAX_DOTS ? `${at + 1} / ${pages.length}` : pages.map((p, i) => <i key={p.key} data-now={i === at || undefined} />)}
+              </span>
+              {next}
             </div>
           )}
         </div>
       </main>
-      <footer className="footer">{footer}</footer>
+      {onePage || openOnPhone
+        ? <footer><details className="credits"><summary>{t.footer.short}</summary><div>{footer}</div></details></footer>
+        : <footer className="footer">{footer}</footer>}
     </>
   )
 }

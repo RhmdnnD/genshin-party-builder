@@ -40,8 +40,22 @@ function WeaponItem({ choice, gear }: { choice: WeaponChoice; gear: Gear }) {
   return <GearItem name={name} icon={weapon?.icon} rarity={weapon?.rarity ?? 1} band={'★'.repeat(weapon?.rarity ?? 0)} />
 }
 
-type BuildProps = { member: MemberBuild; name: string; gear: Gear; selected: number; onSelect(index: number): void }
-export function BuildView({ member: { builds, certain, er }, name, gear, selected, onSelect }: BuildProps) {
+const PER_ROW = 5
+/** Jumlah baris gambar senjata dan artefak di satu build. */
+export const gearRows = ({ weapons, sets }: MemberBuild['builds'][number]) =>
+  [...weapons, ...sets].reduce((sum, group) => sum + Math.ceil(group.items.length / PER_ROW), 0)
+
+export type BuildPart = 'weapons' | 'rest'
+type BuildProps = {
+  /** Tanpa ini, seluruh build tampil di satu halaman. */
+  part?: BuildPart
+  member: MemberBuild
+  name: string
+  gear: Gear
+  selected: number
+  onSelect(index: number): void
+}
+export function BuildView({ member: { builds, certain, er }, name, gear, selected, onSelect, part }: BuildProps) {
   const { t } = useLang()
   const build = builds[selected]
   return (
@@ -58,24 +72,30 @@ export function BuildView({ member: { builds, certain, er }, name, gear, selecte
       )}
       {!build ? <div className="empty"><Missing /></div> : (
         <div className="blocks">
-          <Block title={t.details.weapons}>
-            {!build.weaponsOrdered && build.weapons.length > 0 && <p className="quiet">{t.details.unordered}</p>}
-            <Groups<WeaponChoice> groups={build.weapons} ordered={build.weaponsOrdered} render={choice => <WeaponItem choice={choice} gear={gear} />} />
-          </Block>
-          <Block title={t.details.artifacts}><Groups<SetChoice> groups={build.sets} render={set => <SetItem set={set} gear={gear} />} /></Block>
-          <Block title={t.details.mainStats}>
-            <dl>
-              {([['Sands', build.sands], ['Goblet', build.goblet], ['Circlet', build.circlet]] as const).map(([slot, stat]) => (
-                <div key={slot}><dt>{slot}</dt><dd>{stat ?? t.details.notWritten}</dd></div>
-              ))}
-            </dl>
-          </Block>
-          <Block title={t.details.substats}>
-            {build.substats.length === 0 ? <Missing /> : build.substats.map((s, i) => (
-              <div key={i}>{s.label && <p className="label">{s.label}</p>}<p>{s.text}</p></div>
-            ))}
-          </Block>
-          {er.tables.length === 0 && <Block title={t.details.erGeneral}><Missing /></Block>}
+          {part !== 'rest' && (
+            <Block title={t.details.weapons}>
+              {!build.weaponsOrdered && build.weapons.length > 0 && <p className="quiet">{t.details.unordered}</p>}
+              <Groups<WeaponChoice> groups={build.weapons} ordered={build.weaponsOrdered} render={choice => <WeaponItem choice={choice} gear={gear} />} />
+            </Block>
+          )}
+          {part !== 'weapons' && (
+            <>
+              <Block title={t.details.artifacts}><Groups<SetChoice> groups={build.sets} render={set => <SetItem set={set} gear={gear} />} /></Block>
+              <Block title={t.details.mainStats}>
+                <dl>
+                  {([['Sands', build.sands], ['Goblet', build.goblet], ['Circlet', build.circlet]] as const).map(([slot, stat]) => (
+                    <div key={slot}><dt>{slot}</dt><dd>{stat ?? t.details.notWritten}</dd></div>
+                  ))}
+                </dl>
+              </Block>
+              <Block title={t.details.substats}>
+                {build.substats.length === 0 ? <Missing /> : build.substats.map((s, i) => (
+                  <div key={i}>{s.label && <p className="label">{s.label}</p>}<p>{s.text}</p></div>
+                ))}
+              </Block>
+              {er.tables.length === 0 && <Block title={t.details.erGeneral}><Missing /></Block>}
+            </>
+          )}
         </div>
       )}
     </>

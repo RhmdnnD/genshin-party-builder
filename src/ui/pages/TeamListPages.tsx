@@ -7,6 +7,7 @@ import type { Messages } from '../../i18n/messages'
 import type { Boss } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
 import { Divider, ElementIcon, Items, Notice, Row } from '../book/parts'
+import { useOnePage } from '../book/layout'
 import type { Nav } from '../book/useNavigation'
 import { nameOf, namesOf } from '../labels'
 import { countPeople } from '../people'
@@ -16,6 +17,7 @@ import { withoutPin } from './choices'
 import { charactersOf, faceOf, GuideLink, keyOf, labelOf, newestFirst, titleOf, type FoundTeam } from './teams'
 
 const PER_PAGE = 5
+const PER_SINGLE_PAGE = 4
 const MIN_ROSTER = 4
 const VISIONARY_CAST = 22
 
@@ -30,6 +32,7 @@ export function bossHint({ favoredElements, favoredReactions, resistedElements }
 type Props = { engine: Engine; req: Request; result: Result | null; accounts: Accounts; nav: Nav }
 export function useTeamListPages({ engine: { data }, req, result, accounts, nav }: Props): Page[] {
   const { t, formatDate } = useLang()
+  const perPage = useOnePage() ? PER_SINGLE_PAGE : PER_PAGE
   if (!result) return []
   const { mode, today } = req
   const starred = new Set(req.starred)
@@ -68,12 +71,12 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
     ? chunk([
       ...result.slots.map(({ team, boss, pinned }, i) => row({ team, boss, pinned, label: { kind: 'main', n: i + 1 } })),
       ...result.alternatives.map((team, i) => row({ team, boss: null, label: { kind: 'alternative', n: i + 1 } })),
-    ], PER_PAGE).map(rows => <ul className="rows">{rows}</ul>)
+    ], perPage).map(rows => <ul className="rows">{rows}</ul>)
     : [
       <div className="empty">
         <p>{people < MIN_ROSTER ? t.teams.tooFew(MIN_ROSTER) : t.teams.none}</p>
         <button type="button" className="pillbtn" onClick={() => nav.goTab('roster')}>{t.teams.openRoster}</button>
-        {nearly.length > 0 && <button type="button" className="pillbtn" data-plain onClick={() => nav.showPage(1)}>{t.teams.nearly}</button>}
+        {nearly.length > 0 && <button type="button" className="pillbtn" data-plain onClick={() => nav.goPage(1)}>{t.teams.nearly}</button>}
       </div>,
     ]
   const nearlyPages = nearly.length === 0 ? [] : chunk(nearly.map(({ team, missing }) => (
@@ -82,7 +85,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
       items={<Items characters={charactersOf(team.members, data)} starred={starred} missing={missing} />}
       end={team.sources.length > 0 && <GuideLink source={[...team.sources].sort(newestFirst)[0]!} data={data} />}
     />
-  )), PER_PAGE).map(rows => <ul className="rows">{rows}</ul>)
+  )), perPage).map(rows => <ul className="rows">{rows}</ul>)
   const seasonPage = listPages.length + nearlyPages.length
 
   const favorites = charactersOf(req.starred, data)
@@ -113,7 +116,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
         {active && mode === 'it' && (
           <>
             <p>{t.season.eligible(result.itEligible ?? 0, VISIONARY_CAST)}</p>
-            <button type="button" className="pillbtn" onClick={() => nav.showPage(seasonPage)}>{t.season.info}</button>
+            <button type="button" className="pillbtn" onClick={() => nav.goPage(seasonPage)}>{t.season.info}</button>
           </>
         )}
       </div>
