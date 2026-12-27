@@ -110,3 +110,16 @@ export const SetChoiceSchema = z.object({ label: LabelSchema, ids: z.array(z.str
 export type SetChoice = z.infer<typeof SetChoiceSchema>
 export const WeaponChoiceSchema = z.object({ id: z.string(), refinement: z.string().regex(/^R\d$/).optional() })
 export type WeaponChoice = z.infer<typeof WeaponChoiceSchema>
+
+export const RotationSchema = z.object({
+  /** Posisi tim di `teams` pada panduan yang sama. */
+  team: z.number().int().min(0),
+  /** Varian yang ditulis KQM, misalnya "Xilonen" pada "Sample Rotation (Xilonen)". */
+  title: LabelSchema.nullable(),
+  phase: LabelSchema.nullable(),
+  kind: z.enum(['main', 'extra']),
+  steps: z.array(LabelSchema).min(2),
+  /** Karakter yang disebut di awal langkah. */
+  actors: z.array(z.string()),
+})
+export type Rotation = z.infer<typeof RotationSchema>

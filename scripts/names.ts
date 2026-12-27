@@ -2,9 +2,10 @@ import type { Character } from '../src/shared/schema'
 
 /** Nama panggilan yang tidak bisa ditebak dari nama resminya. */
 const ALIASES: Record<string, string> = {
-  childe: 'tartaglia', ambor: 'amber', dmc: 'traveler-dendro',
+  childe: 'tartaglia', ambor: 'amber', dmc: 'traveler-dendro', cmc: 'traveler-cryo', xilo: 'xilonen',
   // Salah ketik yang ada di panduan KQM.
   xingqui: 'xingqiu', xinqiu: 'xingqiu', wriothesely: 'wriothesley', vent: 'venti',
+  sigewine: 'sigewinne', neuvilette: 'neuvillette', alhatiham: 'alhaitham', vodynitsa: 'vodyanitsa', akaya: 'kamisato-ayaka',
   lneffa: 'ineffa', chevereuse: 'chevreuse', charlottel: 'charlotte',
 }
 

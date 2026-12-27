@@ -71,23 +71,35 @@ function parseTeamLine(text: string, characters: Character[]): TeamTemplate['slo
   return slots.includes(null) ? null : (slots as TeamTemplate['slots'])
 }
 
-export function parseGuide(
-  html: string, url: string, characters: Character[],
-): { guide: Guide | null; issues: ParseIssue[] } {
+export function parseGuide(html: string, url: string, characters: Character[]): { guide: Guide | null; issues: ParseIssue[] } {
+  const { guide, issues } = readGuide(html, url, characters)
+  return { guide, issues }
+}
+
+type Reading = {
+  $: cheerio.CheerioAPI
+  guide: Guide | null
+  issues: ParseIssue[]
+  /** Elemen baris tim -> posisinya di guide.teams, atau null jika barisnya tidak terbaca. */
+  teamAt: Map<unknown, number | null>
+}
+
+export function readGuide(html: string, url: string, characters: Character[]): Reading {
   const slug = slugOf(url)
   const issues: ParseIssue[] = []
   const report = (kind: ParseIssue['kind'], detail: string) => issues.push({ slug, kind, detail })
 
   const $ = cheerio.load(html)
+  const teamAt: Reading['teamAt'] = new Map()
   const modified = $('meta[property="article:modified_time"]').attr('content')?.slice(0, 10)
   const ownerId = resolveName(slug.replace(/-quickguide$/, ''), characters)
   if (!modified || $('h1').length === 0) {
     report('not-a-guide', 'Halaman tidak memuat judul atau tanggal perubahan')
-    return { guide: null, issues }
+    return { guide: null, issues, $, teamAt }
   }
   if (!ownerId) {
     report('unknown-name', slug)
-    return { guide: null, issues }
+    return { guide: null, issues, $, teamAt }
   }
 
   const teams: Guide['teams'] = []
@@ -102,6 +114,7 @@ export function parseGuide(
     if (el.tagName !== 'figcaption' && el.tagName !== 'table') {
       const slots = parseTeamLine(clean(node.text()), characters)
       if (slots) {
+        teamAt.set(el, teams.length)
         teams.push({ name: teamName, slots })
         return
       }
@@ -142,6 +155,7 @@ export function parseGuide(
     const caption = clean(node.text().trim().split('\n')[0]!)
     const parts = caption.split(DASH).filter(Boolean)
     if (parts.length < 3) return
+    teamAt.set(el, null)
     if (parts.length !== 4) {
       report('bad-slot-count', caption)
       return
@@ -155,18 +169,19 @@ export function parseGuide(
       }
       return
     }
+    teamAt.set(el, teams.length)
     teams.push({ name: teamName, slots })
   })
 
   if (teams.length === 0) {
     report('no-teams', 'Tidak ada baris tim yang terbaca')
-    return { guide: null, issues }
+    return { guide: null, issues, $, teamAt }
   }
   return {
     guide: {
       slug, url, ownerId, version: parseVersion($('body').text()), modified,
       teammates: [...teammates], teams,
     },
-    issues,
+    issues, $, teamAt,
   }
 }
