@@ -21,3 +21,10 @@
 - escoffier-quickguide: unknown-name: Cryo Stellar-Conduct DPS
 - kazuha-quickguide: unknown-name: Vape
 - lisa-quickguide: gagal dibaca, belum ada data lama
+- dendro-traveler-quickguide: build-unknown: Fleuve Cendre Ferrymen
+- xianyun-quickguide: build-unknown: Ballad of the Boundless Blue, Wine and Song
+- sigewinne-quickguide: build-unknown: Favonius Bow
+- klee-quickguide: build-unknown: 5★ Lost Prayer / Kagura / Tulaythullah, 3★ TTDS / 4★ Evenstar
+- ganyu-quickguide: build-unknown: Flower-Wreathed Feather
+- arlecchino-quickguide: build-unknown: 5★ Lumidouce Elegy Symphonist of Scent
+- columbina-quickguide: build-unknown: 5★ Surf’s Up, Tome of Eternal Flow

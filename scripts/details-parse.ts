@@ -1,6 +1,6 @@
 import type { CheerioAPI } from 'cheerio'
 import {
-  MAX_LABEL, type Build, type Character, type ErTable, type Gear, type Group, type GuideDetails, type Rotation, type WeaponChoice,
+  MAX_LABEL, teamLine, type Build, type Character, type ErTable, type Gear, type Group, type GuideDetails, type Rotation, type WeaponChoice,
 } from '../src/shared/schema'
 import { parseVersion } from '../src/shared/versions'
 import { resolveSet, resolveWeapon } from './gear-names'
@@ -52,9 +52,12 @@ export function parseRotations(html: string, url: string, characters: Character[
 export function readRotations({ $, guide, teamAt }: ReturnType<typeof readGuide>, characters: Character[]): Rotation[] {
   const rotations: Rotation[] = []
   if (!guide) return rotations
-  let team: number | null = null
+  let team: string | null = null
   $('body *').each((_, el) => {
-    if (teamAt.has(el)) team = teamAt.get(el)!
+    if (teamAt.has(el)) {
+      const index = teamAt.get(el)!
+      team = index === null ? null : teamLine(guide.teams[index]!.slots.map(s => s.label))
+    }
     if (el.tagName !== 'p' || !$(el).hasClass('rot') || team === null) return
     let heading: ReturnType<typeof readTitle> = { title: null, phase: null }
     for (const line of linesOf($, el)) {
@@ -101,10 +104,10 @@ function readHeading(level: number, text: string): Heading {
 }
 
 /** Isi <strong> terluar saja, karena sebagian halaman menulisnya bersarang sehingga nama terbaca dua kali. */
-function nameIn($: CheerioAPI, cell: Parameters<CheerioAPI>[0]): string {
+function namesIn($: CheerioAPI, cell: Parameters<CheerioAPI>[0]): string[] {
   const strong = $(cell as never).find('strong').filter((_, s) => $(s).parents('strong').length === 0)
   const texts = [...new Set(strong.toArray().map(s => clean($(s).text())).filter(Boolean))]
-  return texts.length > 0 ? texts.join(' ') : clean($(cell as never).text())
+  return texts.length > 0 ? texts : [clean($(cell as never).text())]
 }
 
 const note = (text: string) => clean(text.replace(FOOTNOTE, '').replace(/\*/g, ''))
@@ -119,10 +122,33 @@ function cellText($: CheerioAPI, cell: Parameters<CheerioAPI>[0]): string {
   return note(node.text().split('\n').map(clean).filter(Boolean).join(' / ').replace(/\b(or|and) \/ |(?<=\b(?:or|and)) \/|\/ (?=or\b|and\b)/g, m => m.replace('/', '').replace(/ +/g, ' ')))
 }
 
+/** Sel per baris dan kolom. Sel yang digabung (rowspan, colspan) diulang di setiap tempatnya. */
+function gridOf($: CheerioAPI, table: Parameters<CheerioAPI>[0]) {
+  const cellsOf = (tr: Parameters<CheerioAPI>[0]) => $(tr as never).children('td,th').toArray()
+  const grid: ReturnType<typeof cellsOf>[] = []
+  const span = (cell: Parameters<CheerioAPI>[0], name: string) => Math.min(20, Math.max(1, Number($(cell as never).attr(name)) || 1))
+  $(table as never).find('tr').toArray().forEach((tr, y) => {
+    let x = 0
+    for (const cell of cellsOf(tr)) {
+      while (grid[y]?.[x]) x++
+      for (let dy = 0; dy < span(cell, 'rowspan'); dy++) {
+        for (let dx = 0; dx < span(cell, 'colspan'); dx++) (grid[y + dy] ??= [])[x + dx] = cell
+      }
+    }
+  })
+  return grid
+}
+
 function readSubstats(lines: string[], headed: boolean): Build['substats'] {
   const text = (headed ? 'Substats: ' : '') + note(lines.join(' ; '))
   const [, label, body] = /^(?:stat priority|substats?(?: priorit\w+)?)\s*(?:\(([^)]*)\))?\s*:?[\s;]*(.*)$/i.exec(text) ?? []
   if (!body) return []
+  // "Nilou Bloom: ER% > HP%" di baris sendiri adalah urutan terpisah.
+  const orders = body.split(/\s*;\s*/).flatMap(part => {
+    const [, name, order] = /^([^:>]+):\s*(.*>.*)$/.exec(part) ?? []
+    return order && order.length <= 160 ? [{ label: short(name), text: order }] : []
+  })
+  if (orders.length > 1) return orders
   const order = clean(body.split(';').map(part => part.replace(/^\s*\d+\.\s*/, '')).map(clean).filter(Boolean).join(' > '))
   return order.length <= 160 ? [{ label: short(label), text: order }] : []
 }
@@ -194,7 +220,7 @@ export function parseDetails(
       }
       return
     }
-    const rows = node.find('tr').toArray().map(tr => $(tr).find('td,th').toArray())
+    const rows = gridOf($, el)
     const first = (rows[0] ?? []).map(cell => clean($(cell).text()).toLowerCase())
     const columns = ['sands', 'goblet', 'circlet'].map(name => first.findIndex(text => text.startsWith(name)))
     if (columns.every(i => i >= 0)) {
@@ -211,20 +237,21 @@ export function parseDetails(
     if (kind === 'er') {
       const cells = rows.map(row => row.map(cell => cellText($, cell)))
       const usable = cells.length > 1 && cells.length <= MAX_ER_ROWS && cells.every(r => r.length <= MAX_ER_COLUMNS && r.every(c => c.length <= MAX_LABEL))
-      if (usable && cells.flat().some(c => /\d/.test(c))) er.push({ label: path.at(-1) ?? null, rows: cells })
+      if (usable && cells.flat().some(c => /\d/.test(c))) er.push({ label: short(path.join(' · ')) ?? path.at(-1) ?? null, rows: cells.map(r => r.map(c => (/XX/.test(c) ? '' : c))) })
       return
     }
     if (kind !== 'sets' && kind !== 'weapons') return
-    const names = rows.flatMap(row => (row[0] ? [nameIn($, row[0])] : [])).filter(name => name && !TABLE_HEADINGS.test(name))
+    const names = rows.map(row => (row[0] ? namesIn($, row[0]) : [])).filter(texts => texts[0] && !TABLE_HEADINGS.test(texts.join(' ')))
     if (kind === 'sets') {
-      const items = names.flatMap(name => resolveSet(name, gear) ?? [])
+      const items = names.flatMap(texts => resolveSet(texts.join(' ').replace(/ (?=[245]\s*-?(pc|p|piece)\b)/g, (space, _unit, at: number, all: string) => (/[+/,]$|\bor$/.test(all.slice(0, at)) ? space : ' / ')), gear) ?? [])
       if (items.length > 0) sets.push({ path, items })
       return
     }
-    const items = names.flatMap(name => {
+    const items = names.flatMap(texts => {
+      const name = texts.join(' ')
       const whole = resolveWeapon(name, gear)
       if (whole) return [whole]
-      const parts = name.split(/\s*[,/&]\s*|\s+(?:and|or)\s+/).filter(Boolean)
+      const parts = texts.flatMap(text => resolveWeapon(text, gear) ? [text] : text.split(/\s*[,/&]\s*|\s+(?:and|or)\s+/)).filter(part => /[a-z]{3}/i.test(part))
       const found = parts.flatMap(part => resolveWeapon(part, gear) ?? [])
       if (found.length < parts.length && name.length <= MAX_LABEL && !CATEGORY.test(name)) unknown.add(name)
       return found

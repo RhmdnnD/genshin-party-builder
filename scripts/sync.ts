@@ -7,8 +7,10 @@ import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 import { z } from 'zod'
-import { AbyssDataSchema, CharacterSchema, KqmDataSchema } from '../src/shared/schema'
+import { AbyssDataSchema, CharacterSchema, GearSchema, KqmDataSchema, KqmDetailsSchema } from '../src/shared/schema'
 import { abyssProblem, parseAbyss } from './abyss-parse'
+import { CorrectionSchema, mergeDetails, type DetailsResult } from './details-merge'
+import { parseDetails } from './details-parse'
 import { parseGuide, slugOf } from './kqm-parse'
 import { mergeKqm, type GuideResult } from './sync-merge'
 
@@ -59,22 +61,42 @@ async function syncKqm(): Promise<string[]> {
   const sitemap = await fetchText(SITEMAP)
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]!).filter(url => !NOT_GUIDES.has(slugOf(url)))
   const results: GuideResult[] = []
+  const prevDetails = readData('kqm-details.json', KqmDetailsSchema)
+  const details: DetailsResult[] = []
+  const gear = GearSchema.parse(JSON.parse(readFileSync(join(DATA_DIR, 'gear.json'), 'utf8')))
+  const corrections = CorrectionSchema.array().parse(JSON.parse(readFileSync('src/data/manual/corrections.json', 'utf8')))
+  const readDetails = (html: string, url: string) => {
+    try {
+      return parseDetails(html, url, characters, gear)
+    } catch (error) {
+      return { details: null, issues: [{ slug: slugOf(url), kind: 'fetch-failed' as const, detail: `build: ${String(error)}` }] }
+    }
+  }
   for (const url of urls) {
     const slug = slugOf(url)
     if (args.only && slug !== args.only) {
       results.push({ slug, guide: prev?.guides.find(g => g.slug === slug) ?? null, issues: [] })
+      details.push({ slug, details: prevDetails?.guides.find(g => g.slug === slug) ?? null, issues: [] })
       continue
     }
     try {
-      results.push({ slug, ...parseGuide(await fetchGuide(url), url, characters) })
+      const html = await fetchGuide(url)
+      results.push({ slug, ...parseGuide(html, url, characters) })
+      details.push({ slug, ...readDetails(html, url) })
     } catch (error) {
+      details.push({ slug, details: null, issues: [] })
       results.push({ slug, guide: null, issues: [{ slug, kind: 'fetch-failed', detail: String(error) }] })
     }
   }
   const merged = mergeKqm(prev, results, now)
   if (merged.accepted) writeData('kqm.json', KqmDataSchema.parse(merged.data))
   console.log(`KQM: ${merged.accepted ? 'diterima' : 'DITOLAK'}, ${merged.data.guides.length} panduan`)
-  return merged.issues
+
+  // Diperiksa terpisah: build yang gagal dibaca tidak boleh menahan data tim.
+  const mergedDetails = mergeDetails(prevDetails, details, corrections, now)
+  if (mergedDetails.accepted) writeData('kqm-details.json', KqmDetailsSchema.parse(mergedDetails.data))
+  console.log(`Detail KQM: ${mergedDetails.accepted ? 'diterima' : 'DITOLAK'}, ${mergedDetails.data.guides.length} panduan`)
+  return [...merged.issues, ...mergedDetails.issues]
 }
 
 async function syncAbyss(): Promise<string[]> {

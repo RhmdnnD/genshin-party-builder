@@ -112,8 +112,8 @@ export const WeaponChoiceSchema = z.object({ id: z.string(), refinement: z.strin
 export type WeaponChoice = z.infer<typeof WeaponChoiceSchema>
 
 export const RotationSchema = z.object({
-  /** Posisi tim di `teams` pada panduan yang sama. */
-  team: z.number().int().min(0),
+  /** Baris tim KQM milik rotasi ini, seperti hasil `teamLine`. */
+  team: z.string(),
   /** Varian yang ditulis KQM, misalnya "Xilonen" pada "Sample Rotation (Xilonen)". */
   title: LabelSchema.nullable(),
   phase: LabelSchema.nullable(),
@@ -122,6 +122,8 @@ export const RotationSchema = z.object({
   /** Karakter yang disebut di awal langkah. */
   actors: z.array(z.string()),
 })
+/** Teks satu baris tim, untuk menghubungkan rotasi dengan timnya walaupun urutan panduan berubah. */
+export const teamLine = (labels: readonly string[]) => labels.join(' — ')
 export type Rotation = z.infer<typeof RotationSchema>
 
 const group = <T extends z.ZodType>(item: T) => z.array(z.object({ label: LabelSchema.nullable(), items: z.array(item).min(1) }))

@@ -3,7 +3,7 @@ import raw from '../src/data/generated/characters.json'
 import gearRaw from '../src/data/generated/gear.json'
 import { parseDetails, parseRotations } from '../scripts/details-parse'
 import { parseGuide } from '../scripts/kqm-parse'
-import { CharacterSchema, GearSchema, GuideDetailsSchema } from '../src/shared/schema'
+import { CharacterSchema, GearSchema, GuideDetailsSchema, teamLine } from '../src/shared/schema'
 
 const characters = CharacterSchema.array().parse(raw)
 const gear = GearSchema.parse(gearRaw)
@@ -57,7 +57,7 @@ describe('rotasi', () => {
     const rotations = rotationsOf(slug)
     expect(rotations.length).toBeGreaterThan(3)
     for (const r of rotations) {
-      expect(guide!.teams[r.team]).toBeDefined()
+      expect(guide!.teams.map(t => teamLine(t.slots.map(s => s.label)))).toContain(r.team)
       expect(r.steps.join()).not.toContain('catatan')
       expect(r.steps.length).toBeGreaterThan(1)
     }
@@ -169,6 +169,29 @@ describe('build', () => {
       <p class="substats">Stat Priority: ATK% &gt; CRIT</p><h4>C6 or Burst Talent Level 10+</h4><table><tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>DEF%</td><td>Geo</td><td>CRIT</td></tr></table>`))
     expect(builds.map(b => b.label)).toEqual(['C0–C5 and Burst Talent Level 9', 'C6 or Burst Talent Level 10+'])
     expect(builds[0]!.substats).toHaveLength(1)
+  })
+
+  test('sel ER yang digabung diulang, sehingga kolomnya tetap lurus', () => {
+    const html = page('<h2>ER Requirements</h2><table><tr><td rowspan="2">Solo</td><td>C0</td><td>200%</td></tr><tr><td>C2</td><td>180%</td></tr></table>')
+    expect(detailsOf('hu-tao', html).er.data[0]!.rows).toEqual([['Solo', 'C0', '200%'], ['Solo', 'C2', '180%']])
+  })
+
+  test('beberapa nama dalam satu sel tidak menempel', () => {
+    const cell = (...names: string[]) => `<table><tr><td>${names.map(n => `<strong>${n}</strong>`).join('<br>')}</td><td>x</td></tr></table>`
+    const [build] = buildsOf('nicole', page(`${stats}<h2>Artifact Sets</h2>${cell('4pc Instructor', '4pc Noblesse Oblige')}<h2>Weapons</h2>${cell('5★', 'Azurelight,', 'Summit Shaper')}`))
+    expect(build!.sets[0]!.items).toEqual([{ label: '4pc Instructor / 4pc Noblesse Oblige', ids: ['instructor', 'noblesse-oblige'] }])
+    expect(build!.weapons[0]!.items.map(w => w.id)).toEqual(['azurelight', 'summit-shaper'])
+    expect(parseDetails(page(`${stats}<h2>Weapons</h2>${cell('5★', 'Azurelight,', 'Summit Shaper')}`), urlOf('nicole'), characters, gear).issues.filter(i => i.kind === 'build-unknown')).toEqual([])
+  })
+
+  test('dua urutan substat dalam satu paragraf dipisah', () => {
+    const [build] = buildsOf('yaoyao', page(`${stats}<p class="substats">Stat Priority:<br>Nilou Bloom: ER% &gt; HP%<br>Spread: CRIT &gt; EM</p>`))
+    expect(build!.substats).toEqual([{ label: 'Nilou Bloom', text: 'ER% > HP%' }, { label: 'Spread', text: 'CRIT > EM' }])
+  })
+
+  test('angka ER yang belum diisi KQM dikosongkan, dan label memuat nama build', () => {
+    const html = page('<h2>Freeze</h2><h3>ER Requirements</h3><h4>Solo Cryo</h4><table><tr><td></td><td>C0</td></tr><tr><td>1 Skill</td><td>XXX–YYY%</td></tr><tr><td>2 Skills</td><td>150%</td></tr></table>')
+    expect(detailsOf('rosaria', html).er.data).toEqual([{ label: 'Freeze · Solo Cryo', rows: [['', 'C0'], ['1 Skill', ''], ['2 Skills', '150%']] }])
   })
 
   test('kelompok umum bukan nama yang tidak dikenal', () => {

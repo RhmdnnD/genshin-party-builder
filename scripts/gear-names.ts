@@ -38,7 +38,7 @@ export function resolveSet(text: string, gear: Gear): SetChoice | null {
   const label = undouble(clean(text)).replace(/\([^)]*\)?/g, '').replace(/\*/g, '')
     .replace(/\b([1245])\s*-?\s*(?:pieces?|pcs?|p)?\.?\s+(?=[A-Z])/g, '$1pc ').replace(/\s+/g, ' ').trim()
   if (!label || label.length > MAX_LABEL) return null
-  const parts = label.split(/\s*[/+]\s*|\s+or\s+/)
+  const parts = label.split(/\s*[/+,]\s*|\s+or\s+/)
   const ids = parts.flatMap(part => find(gear.artifacts, part.replace(/^[1245]pc /, ''))?.id ?? [])
   return ids.length > 0 || /^[24]\s*pc/i.test(label) ? { label, ids } : null
 }
