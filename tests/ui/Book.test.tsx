@@ -216,3 +216,15 @@ test('di layar lebar halaman hanya diganti dari atas', () => {
   expect(screen.getAllByRole('button', { name: 'Halaman berikutnya' })).toHaveLength(1)
   expect(screen.queryByText('1 / 3')).toBeNull()
 })
+
+test('gambar item yang tidak ada di HoYoverse diambil dari Enka, lalu simbol', () => {
+  const icon = 'https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Yue.png?x-oss-process=image/resize,w_128/format,webp'
+  const { container } = render(<LangProvider initial="id"><GearItem name="Sacrificial Jade" icon={icon} rarity={4} band="★★★★" /></LangProvider>)
+  const img = () => container.querySelector('.ph img')
+  expect(img()).toHaveAttribute('src', icon)
+  fireEvent.error(img()!)
+  expect(img()).toHaveAttribute('src', 'https://enka.network/ui/UI_EquipIcon_Catalyst_Yue.png')
+  fireEvent.error(img()!)
+  expect(img()).toBeNull()
+  expect(screen.getByText('✦')).toBeInTheDocument()
+})

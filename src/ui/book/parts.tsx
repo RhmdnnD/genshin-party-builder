@@ -25,11 +25,18 @@ export function shortName({ name }: Character): string {
   return /^(Raiden|Yae) /.test(name) ? words[0]! : words.at(-1)!
 }
 
-/** Gambar dari server HoYoverse; `fallback` tampil jika gambarnya tidak ada. */
-export function Picture({ src, fallback }: { src?: string; fallback: string }) {
-  const [failed, setFailed] = useState<string>()
-  return src && src !== failed
-    ? <img src={src} alt="" width={128} height={128} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(src)} />
+/** Gambar yang sama di Enka.Network, karena server HoYoverse tidak punya kebanyakan item sejak versi 4.0. */
+function enkaIcon(icon?: string): string | undefined {
+  const file = /\/equip\/(\w+)\.png/.exec(icon ?? '')?.[1]
+  return file && `https://enka.network/ui/${file}.png`
+}
+
+/** Gambar dari server HoYoverse, lalu dari `backup`; `fallback` tampil jika keduanya tidak ada. */
+export function Picture({ src, backup, fallback }: { src?: string; backup?: string; fallback: string }) {
+  const [failed, setFailed] = useState<string[]>([])
+  const url = [src, backup].find(u => u && !failed.includes(u))
+  return url
+    ? <img key={url} src={url} alt="" width={128} height={128} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(f => [...f, url])} />
     : <b aria-hidden="true">{fallback}</b>
 }
 
@@ -72,7 +79,7 @@ export function GearItem({ name, icon, rarity, band }: { name: string; icon?: st
   return (
     <span className="gear">
       <span className="item" data-rarity={rarity}>
-        <span className="ph"><Picture src={icon} fallback="✦" /></span>
+        <span className="ph"><Picture src={icon} backup={enkaIcon(icon)} fallback="✦" /></span>
         <span className="band" {...(/^★+$/.test(band) && { role: 'img', 'aria-label': t.details.rarity(rarity) })}>{band}</span>
       </span>
       <small>{name}</small>

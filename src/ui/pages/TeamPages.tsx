@@ -39,7 +39,7 @@ const Steps = ({ rotation, steps, from, data }: StepsProps) => (
         <li key={i} data-element={character?.element}>
           <span className="no">{from + i + 1}</span>
           {character && <Item character={character} />}
-          <span className="act">{actions.map((action, j) => <kbd key={j}>{action}</kbd>)}</span>
+          <span className="act">{actions.map((action, j) => action === '/' ? <span key={j}>/</span> : <kbd key={j}>{action}</kbd>)}</span>
         </li>
       )
     })}

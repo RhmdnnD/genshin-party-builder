@@ -214,7 +214,7 @@ button.row:hover .end { color: #3f6412; }
 .steps[data-two] { grid-template-columns: 1fr 1fr; }
 .steps li { display: flex; align-items: center; gap: 1.1rem; min-height: 8.2rem; padding: .4rem 1.2rem; background: linear-gradient(90deg, var(--a, #e9e0d0), #faf7f1 60%); box-shadow: 0 0 0 .13rem #d8ccb9; }
 .no { flex: none; width: 2.6rem; text-align: center; font-size: 2.2rem; color: #80694a; }
-.act { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
 kbd { padding: .45rem .9rem .15rem; border-radius: .5rem; background: #4b5265; color: #fbf7ec; font: 600 1.8rem 'Proza Libre', serif; overflow-wrap: anywhere; }
 .note { margin-bottom: .8rem; padding: .7rem 1.4rem .5rem; background: #f3dfac; font-size: 1.7rem; color: #5f4417; }
 .label { margin: .2rem 0 .6rem; font-size: 1.75rem; color: #6f4d28; }

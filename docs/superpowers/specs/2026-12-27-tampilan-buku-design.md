@@ -84,7 +84,7 @@ Baris tim di daftar sudah menandai "Dengan pengganti", supaya tim pengganti tida
 
 Ikon ketujuh elemen memakai gambar asli dari HoYoverse, bukan gambar buatan sendiri. **[Pemilik]** Gambarnya disimpan di web sendiri, dan nama elemennya tetap terbaca oleh pembaca layar.
 
-Senjata dan artefak tampil dengan gambarnya. Sekitar seperempat gambar yang dicek belum tersedia, umumnya untuk item baru; item itu memakai simbol ✦ dan namanya tetap tertulis.
+Senjata dan artefak tampil dengan gambarnya. Gambar yang tidak ada di server HoYoverse (122 dari 322, umumnya item sejak versi 4.0) dimuat dari Enka.Network; jika itu pun gagal, item memakai simbol ✦ dan namanya tetap tertulis.
 
 ### Tanpa scroll bar
 - Di layar lebar, buku selalu pas satu layar dan isinya dibagi ke halaman.

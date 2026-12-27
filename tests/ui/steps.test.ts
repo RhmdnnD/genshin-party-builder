@@ -18,11 +18,14 @@ test.each([
   ['(Bennett Q)', 'bennett', ['(Q)']],
   ['Traveler E', 'traveler-pyro', ['E']],
   ['Pyro Traveler E', 'traveler-pyro', ['E']],
+  // Garis miring di antara tombol berarti pilihan aksi, bukan pilihan karakter.
+  ['Bennett Q/E E', 'bennett', ['Q/E', 'E']],
+  ['Bennett E / Q N1', 'bennett', ['E', '/', 'Q', 'N1']],
 ])('%s: pelakunya dikenali', (step, id, actions) => {
   expect(splitStep(step, cast, data)).toEqual({ id, actions })
 })
 
-test.each(['Yelan/Xingqiu EQ', 'E N1C', '(Bennett)', 'repeat', 'Barbarafield E', 'Fischl E'])('%s: ditampilkan utuh tanpa menebak', step => {
+test.each(['Yelan/Xingqiu EQ', 'Yelan / Xingqiu EQ', 'Yelan E/Xingqiu E', '(Hu Tao tEP / Childe C)', 'Bennett E / Pyro Traveler E', 'E N1C', '(Bennett)', 'repeat', 'Barbarafield E', 'Fischl E'])('%s: ditampilkan utuh tanpa menebak', step => {
   expect(splitStep(step, cast, data)).toEqual({ id: null, actions: [step] })
 })
 

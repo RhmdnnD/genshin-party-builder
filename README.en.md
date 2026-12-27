@@ -23,7 +23,7 @@ npm start
 
 ## Data sources
 
-Teams, rotations, and builds come from [KQM](https://keqingmains.com/) guides. Spiral Abyss usage comes from [YShelper](https://www.yshelper.com/). Character, weapon, and artifact images belong to HoYoverse and load directly from their servers. Most weapons and artifacts released since version 4.0 have no image there, so the site shows ✦ and the name.
+Teams, rotations, and builds come from [KQM](https://keqingmains.com/) guides. Spiral Abyss usage comes from [YShelper](https://www.yshelper.com/). Character, weapon, and artifact images belong to HoYoverse and load directly from their servers; item images missing there load from [Enka.Network](https://enka.network/). Most weapons and artifacts released since version 4.0 have no image there, so the site shows ✦ and the name.
 
 If you represent one of these sources and want your data changed or removed, please open an issue.
 

@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
 import { act, cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { loadGameData } from '../../src/data'
+import { patchIndex } from '../../src/shared/versions'
 import { ACCOUNT_PREFIX } from '../../src/ui/accountStore'
 import { defaultRoster } from '../../src/ui/rosterStore'
 import { box, button, next, open, raw, seed, stored, tab } from './helpers'
 
 const user = userEvent.setup()
+const data = loadGameData()
 const travelers = defaultRoster().owned
 beforeEach(() => localStorage.clear())
 afterEach(() => {
@@ -31,40 +34,59 @@ test('centang tersimpan dan terbaca lagi setelah web dibuka ulang', async () => 
 
 test('131 karakter dibagi ke empat halaman, yang dimiliki di depan', async () => {
   await roster(['yelan', 'bennett'])
-  expect(names().slice(0, 3)).toEqual(['Bennett', 'Yelan', 'Aino'])
+  expect(names().slice(0, 2)).toEqual(['Yelan', 'Bennett'])
   expect(names()).toHaveLength(40)
   for (let i = 0; i < 3; i++) await user.click(next())
   expect(names()).toHaveLength(11)
   expect(next()).toHaveAttribute('aria-disabled', 'true')
 })
 
+test('urut dari rilis terbaru, bintang 5 dulu di versi yang sama', async () => {
+  await roster([])
+  const all = names()
+  for (let i = 0; i < 3; i++) {
+    await user.click(next())
+    all.push(...names())
+  }
+  const list = all.map(name => [...data.characters.values()].find(c => c.name === name)!)
+  expect(list).toHaveLength(131)
+  for (const [i, b] of list.entries()) {
+    const a = list[i - 1]
+    if (!a) continue
+    const newer = patchIndex(a.version) - patchIndex(b.version)
+    expect(newer > 0 || (newer === 0 && a.rarity >= b.rarity), `${a.name} sebelum ${b.name}`).toBe(true)
+  }
+  expect(all.indexOf('Odette')).toBeLessThan(all.indexOf('Skirk'))
+  expect(all.indexOf('Skirk')).toBeLessThan(all.indexOf('Dahlia'))
+})
+
 test('mencentang tidak memindahkan karakter', async () => {
   await roster(['yelan'])
   const before = names()
-  await user.click(box('Amber'))
+  await user.click(box('Odette'))
   await user.click(box('Yelan'))
   expect(names()).toEqual(before)
   await user.click(tab('Gacha'))
   await user.click(tab('Karakter'))
-  expect(names()[0]).toBe('Amber')
+  expect(names()[0]).toBe('Odette')
 })
 
 test('ID yang tidak ada di data tetap tersimpan', async () => {
   await roster(['karakter-hilang', 'hu-tao'])
-  await user.click(box('Amber'))
-  expect(stored('a')!.owned).toEqual(['karakter-hilang', 'hu-tao', 'amber'])
+  await user.click(box('Odette'))
+  expect(stored('a')!.owned).toEqual(['karakter-hilang', 'hu-tao', 'odette'])
 })
 
 test('perubahan dari tab lain ikut terbaca', async () => {
   await roster(['hu-tao'])
-  seed('a', { owned: ['hu-tao', 'amber'] })
+  seed('a', { owned: ['hu-tao', 'odette'] })
   act(() => void window.dispatchEvent(new StorageEvent('storage', { key: `${ACCOUNT_PREFIX}a` })))
-  expect(box('Amber')).toBeChecked()
+  expect(box('Odette')).toBeChecked()
 })
 
 test('bintang hanya untuk yang dimiliki, dan ikut hilang saat centangnya dihapus', async () => {
   await roster(['hu-tao'])
-  expect(screen.queryByRole('button', { name: 'Prioritaskan Amber' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Prioritaskan Odette' })).toBeNull()
   await user.click(button('Prioritaskan Hu Tao'))
   expect(button('Prioritaskan Hu Tao')).toHaveAttribute('aria-pressed', 'true')
   expect(stored('a')!.starred).toEqual(['hu-tao'])
@@ -82,7 +104,7 @@ test('cari dan filter elemen kembali ke halaman pertama', async () => {
   await user.click(button('Hydro'))
   expect(screen.getByText('Tidak ada karakter yang cocok.')).toBeVisible()
   await user.clear(search)
-  expect(names()).toContain('Barbara')
+  expect(names()).toContain('Vodyanitsa')
   expect(names()).not.toContain('Hu Tao')
   await user.click(button('Hydro'))
   expect(names()).toHaveLength(40)
@@ -112,10 +134,10 @@ test('penyimpanan diblokir: tetap bisa mencentang dan diberi tahu', async () => 
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('diblokir') })
   open()
   expect(within(screen.getByRole('tabpanel')).getByText('Browser memblokir penyimpanan, jadi roster tidak akan tersimpan.')).toBeVisible()
-  await user.click(box('Amber'))
-  await user.click(box('Barbara'))
-  expect(box('Amber')).toBeChecked()
-  expect(box('Barbara')).toBeChecked()
+  await user.click(box('Odette'))
+  await user.click(box('Skirk'))
+  expect(box('Odette')).toBeChecked()
+  expect(box('Skirk')).toBeChecked()
 })
 
 test('pencarian dan konfirmasi tidak terbawa ke akun lain', async () => {

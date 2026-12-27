@@ -7,6 +7,7 @@ import { Divider, ElementIcon, Item, Notice } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
 import { MAX_STARS } from '../accountStore'
 import type { Accounts } from '../useAccounts'
+import { patchIndex } from '../../shared/versions'
 import { useReturnFocus } from '../useReturnFocus'
 import { AccountButton, OwnedSummary } from './AccountButton'
 
@@ -27,11 +28,11 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
   useEffect(() => setClearing(false), [current.id, nav.tab, nav.accounts])
   useReturnFocus(clearing ? 'kosongkan' : null)
 
-  // Yang dimiliki di depan, tetapi hanya dihitung saat halaman ini dibuka, supaya karakter tidak melompat ketika dicentang.
+  // Yang dimiliki di depan, lalu rilis terbaru, lalu bintang 5. Yang dimiliki hanya dihitung saat halaman ini dibuka, supaya karakter tidak melompat ketika dicentang.
   const order = useMemo(() => {
     const first = new Set(current.owned)
     return [...data.characters.values()]
-      .sort((a, b) => Number(first.has(b.id)) - Number(first.has(a.id)) || a.name.localeCompare(b.name))
+      .sort((a, b) => Number(first.has(b.id)) - Number(first.has(a.id)) || patchIndex(b.version) - patchIndex(a.version) || b.rarity - a.rarity || a.name.localeCompare(b.name))
   }, [data, current.id, nav.tab])
 
   const owned = new Set(current.owned)

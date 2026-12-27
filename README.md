@@ -111,7 +111,7 @@ Workflow **Terbitkan** memasang web di GitHub Pages setiap `main` berubah. Agar 
 
 ## Sumber data
 
-Susunan tim, rotasi, dan build berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter, senjata, dan artefak milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Jika gambarnya tidak ada, web menampilkan inisial atau ✦; ini terjadi pada kebanyakan senjata dan artefak yang rilis sejak versi 4.0. Gambar latar (`src/assets/latar.webp`) dan ikon elemen (`src/assets/elements/`) juga milik HoYoverse, tetapi disimpan di repo ini.
+Susunan tim, rotasi, dan build berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter, senjata, dan artefak milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Gambar senjata dan artefak yang tidak ada di sana, umumnya yang rilis sejak versi 4.0, dimuat dari [Enka.Network](https://enka.network/). Jika tetap tidak ada, web menampilkan inisial atau ✦. Gambar latar (`src/assets/latar.webp`) dan ikon elemen (`src/assets/elements/`) juga milik HoYoverse, tetapi disimpan di repo ini.
 
 Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
 
