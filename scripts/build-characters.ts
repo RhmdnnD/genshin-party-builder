@@ -2,11 +2,10 @@ import { writeFileSync } from 'node:fs'
 import genshindb from 'genshin-db'
 import { CharacterSchema, ELEMENTS, type Character } from '../src/shared/schema'
 import { iconUrl, TRAVELER_ICON } from './icon'
+import { toId } from './names'
 
 const EXCLUDED = new Set(['Aether', 'Lumine', 'Manekin', 'Manekina'])
 const NOT_IN_GACHA = new Set(['Aloy'])
-
-const toId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 const names = genshindb.characters('names', { matchCategories: true }) as unknown as string[]
 const characters: Character[] = names

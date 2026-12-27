@@ -1,0 +1,1551 @@
+{
+ "weapons": [
+  {
+   "id": "a-teaspoon-of-transcendence",
+   "name": "A Teaspoon of Transcendence",
+   "rarity": 5
+  },
+  {
+   "id": "a-thousand-blazing-suns",
+   "name": "A Thousand Blazing Suns",
+   "rarity": 5
+  },
+  {
+   "id": "a-thousand-floating-dreams",
+   "name": "A Thousand Floating Dreams",
+   "rarity": 5
+  },
+  {
+   "id": "absolution",
+   "name": "Absolution",
+   "rarity": 5
+  },
+  {
+   "id": "akuoumaru",
+   "name": "Akuoumaru",
+   "rarity": 4
+  },
+  {
+   "id": "alley-hunter",
+   "name": "Alley Hunter",
+   "rarity": 4
+  },
+  {
+   "id": "amenoma-kageuchi",
+   "name": "Amenoma Kageuchi",
+   "rarity": 4
+  },
+  {
+   "id": "amos-bow",
+   "name": "Amos' Bow",
+   "rarity": 5
+  },
+  {
+   "id": "angelos-heptades",
+   "name": "Angelos' Heptades",
+   "rarity": 5
+  },
+  {
+   "id": "apprentice-s-notes",
+   "name": "Apprentice's Notes",
+   "rarity": 1
+  },
+  {
+   "id": "aqua-simulacra",
+   "name": "Aqua Simulacra",
+   "rarity": 5
+  },
+  {
+   "id": "aquila-favonia",
+   "name": "Aquila Favonia",
+   "rarity": 5
+  },
+  {
+   "id": "ash-graven-drinking-horn",
+   "name": "Ash-Graven Drinking Horn",
+   "rarity": 4
+  },
+  {
+   "id": "astral-vulture-s-crimson-plumage",
+   "name": "Astral Vulture's Crimson Plumage",
+   "rarity": 5
+  },
+  {
+   "id": "athame-artis",
+   "name": "Athame Artis",
+   "rarity": 5
+  },
+  {
+   "id": "azurelight",
+   "name": "Azurelight",
+   "rarity": 5
+  },
+  {
+   "id": "ballad-of-the-boundless-blue",
+   "name": "Ballad of the Boundless Blue",
+   "rarity": 4
+  },
+  {
+   "id": "ballad-of-the-fjords",
+   "name": "Ballad of the Fjords",
+   "rarity": 4
+  },
+  {
+   "id": "beacon-of-the-reed-sea",
+   "name": "Beacon of the Reed Sea",
+   "rarity": 5
+  },
+  {
+   "id": "beginner-s-protector",
+   "name": "Beginner's Protector",
+   "rarity": 1
+  },
+  {
+   "id": "beyond-the-chrysalis",
+   "name": "Beyond the Chrysalis",
+   "rarity": 5
+  },
+  {
+   "id": "black-tassel",
+   "name": "Black Tassel",
+   "rarity": 3
+  },
+  {
+   "id": "blackcliff-agate",
+   "name": "Blackcliff Agate",
+   "rarity": 4
+  },
+  {
+   "id": "blackcliff-longsword",
+   "name": "Blackcliff Longsword",
+   "rarity": 4
+  },
+  {
+   "id": "blackcliff-pole",
+   "name": "Blackcliff Pole",
+   "rarity": 4
+  },
+  {
+   "id": "blackcliff-slasher",
+   "name": "Blackcliff Slasher",
+   "rarity": 4
+  },
+  {
+   "id": "blackcliff-warbow",
+   "name": "Blackcliff Warbow",
+   "rarity": 4
+  },
+  {
+   "id": "blackmarrow-lantern",
+   "name": "Blackmarrow Lantern",
+   "rarity": 4
+  },
+  {
+   "id": "blade-of-atonement",
+   "name": "Blade of Atonement",
+   "rarity": 4
+  },
+  {
+   "id": "blazing-lionfang",
+   "name": "Blazing Lionfang",
+   "rarity": 4
+  },
+  {
+   "id": "bloodsoaked-ruins",
+   "name": "Bloodsoaked Ruins",
+   "rarity": 5
+  },
+  {
+   "id": "bloodtainted-greatsword",
+   "name": "Bloodtainted Greatsword",
+   "rarity": 3
+  },
+  {
+   "id": "breezeborne-refrain",
+   "name": "Breezeborne Refrain",
+   "rarity": 4
+  },
+  {
+   "id": "calamity-of-eshu",
+   "name": "Calamity of Eshu",
+   "rarity": 4
+  },
+  {
+   "id": "calamity-queller",
+   "name": "Calamity Queller",
+   "rarity": 5
+  },
+  {
+   "id": "cashflow-supervision",
+   "name": "Cashflow Supervision",
+   "rarity": 5
+  },
+  {
+   "id": "chain-breaker",
+   "name": "Chain Breaker",
+   "rarity": 4
+  },
+  {
+   "id": "cinnabar-spindle",
+   "name": "Cinnabar Spindle",
+   "rarity": 4
+  },
+  {
+   "id": "clash-of-kings",
+   "name": "Clash of Kings",
+   "rarity": 4
+  },
+  {
+   "id": "cloudforged",
+   "name": "Cloudforged",
+   "rarity": 4
+  },
+  {
+   "id": "compound-bow",
+   "name": "Compound Bow",
+   "rarity": 4
+  },
+  {
+   "id": "cool-steel",
+   "name": "Cool Steel",
+   "rarity": 3
+  },
+  {
+   "id": "covenant-of-frost-and-snow",
+   "name": "Covenant of Frost and Snow",
+   "rarity": 4
+  },
+  {
+   "id": "crane-s-echoing-call",
+   "name": "Crane's Echoing Call",
+   "rarity": 5
+  },
+  {
+   "id": "crescent-pike",
+   "name": "Crescent Pike",
+   "rarity": 4
+  },
+  {
+   "id": "crimson-moon-s-semblance",
+   "name": "Crimson Moon's Semblance",
+   "rarity": 5
+  },
+  {
+   "id": "dark-iron-sword",
+   "name": "Dark Iron Sword",
+   "rarity": 3
+  },
+  {
+   "id": "dawning-frost",
+   "name": "Dawning Frost",
+   "rarity": 4
+  },
+  {
+   "id": "deathmatch",
+   "name": "Deathmatch",
+   "rarity": 4
+  },
+  {
+   "id": "debate-club",
+   "name": "Debate Club",
+   "rarity": 3
+  },
+  {
+   "id": "dialogues-of-the-desert-sages",
+   "name": "Dialogues of the Desert Sages",
+   "rarity": 4
+  },
+  {
+   "id": "disaster-and-remorse",
+   "name": "Disaster and Remorse",
+   "rarity": 5
+  },
+  {
+   "id": "dodoco-tales",
+   "name": "Dodoco Tales",
+   "rarity": 4
+  },
+  {
+   "id": "dragon-s-bane",
+   "name": "Dragon's Bane",
+   "rarity": 4
+  },
+  {
+   "id": "dragonspine-spear",
+   "name": "Dragonspine Spear",
+   "rarity": 4
+  },
+  {
+   "id": "dull-blade",
+   "name": "Dull Blade",
+   "rarity": 1
+  },
+  {
+   "id": "earth-shaker",
+   "name": "Earth Shaker",
+   "rarity": 4
+  },
+  {
+   "id": "echoes-of-the-heart",
+   "name": "Echoes of the Heart",
+   "rarity": 4
+  },
+  {
+   "id": "elegy-for-the-end",
+   "name": "Elegy for the End",
+   "rarity": 5
+  },
+  {
+   "id": "emberwell",
+   "name": "Emberwell",
+   "rarity": 4
+  },
+  {
+   "id": "emerald-orb",
+   "name": "Emerald Orb",
+   "rarity": 3
+  },
+  {
+   "id": "end-of-the-line",
+   "name": "End of the Line",
+   "rarity": 4
+  },
+  {
+   "id": "engulfing-lightning",
+   "name": "Engulfing Lightning",
+   "rarity": 5
+  },
+  {
+   "id": "etherlight-spindlelute",
+   "name": "Etherlight Spindlelute",
+   "rarity": 4
+  },
+  {
+   "id": "everlasting-moonglow",
+   "name": "Everlasting Moonglow",
+   "rarity": 5
+  },
+  {
+   "id": "exaiphanes-blade",
+   "name": "Exaiphanes Blade",
+   "rarity": 5
+  },
+  {
+   "id": "eye-of-perception",
+   "name": "Eye of Perception",
+   "rarity": 4
+  },
+  {
+   "id": "fading-twilight",
+   "name": "Fading Twilight",
+   "rarity": 4
+  },
+  {
+   "id": "fang-of-the-mountain-king",
+   "name": "Fang of the Mountain King",
+   "rarity": 5
+  },
+  {
+   "id": "favonius-codex",
+   "name": "Favonius Codex",
+   "rarity": 4
+  },
+  {
+   "id": "favonius-greatsword",
+   "name": "Favonius Greatsword",
+   "rarity": 4
+  },
+  {
+   "id": "favonius-lance",
+   "name": "Favonius Lance",
+   "rarity": 4
+  },
+  {
+   "id": "favonius-sword",
+   "name": "Favonius Sword",
+   "rarity": 4
+  },
+  {
+   "id": "favonius-warbow",
+   "name": "Favonius Warbow",
+   "rarity": 4
+  },
+  {
+   "id": "ferrous-shadow",
+   "name": "Ferrous Shadow",
+   "rarity": 3
+  },
+  {
+   "id": "festering-desire",
+   "name": "Festering Desire",
+   "rarity": 4
+  },
+  {
+   "id": "fillet-blade",
+   "name": "Fillet Blade",
+   "rarity": 3
+  },
+  {
+   "id": "finale-of-the-deep",
+   "name": "Finale of the Deep",
+   "rarity": 4
+  },
+  {
+   "id": "flame-forged-insight",
+   "name": "Flame-Forged Insight",
+   "rarity": 4
+  },
+  {
+   "id": "fleuve-cendre-ferryman",
+   "name": "Fleuve Cendre Ferryman",
+   "rarity": 4
+  },
+  {
+   "id": "flower-wreathed-feathers",
+   "name": "Flower-Wreathed Feathers",
+   "rarity": 4
+  },
+  {
+   "id": "flowing-purity",
+   "name": "Flowing Purity",
+   "rarity": 4
+  },
+  {
+   "id": "flute-of-ezpitzal",
+   "name": "Flute of Ezpitzal",
+   "rarity": 4
+  },
+  {
+   "id": "footprint-of-the-rainbow",
+   "name": "Footprint of the Rainbow",
+   "rarity": 4
+  },
+  {
+   "id": "forest-regalia",
+   "name": "Forest Regalia",
+   "rarity": 4
+  },
+  {
+   "id": "forged-by-the-golden-melody",
+   "name": "Forged by the Golden Melody",
+   "rarity": 4
+  },
+  {
+   "id": "fractured-halo",
+   "name": "Fractured Halo",
+   "rarity": 5
+  },
+  {
+   "id": "freedom-sworn",
+   "name": "Freedom-Sworn",
+   "rarity": 5
+  },
+  {
+   "id": "frostbearer",
+   "name": "Frostbearer",
+   "rarity": 4
+  },
+  {
+   "id": "frostbreath",
+   "name": "Frostbreath",
+   "rarity": 4
+  },
+  {
+   "id": "fruit-of-fulfillment",
+   "name": "Fruit of Fulfillment",
+   "rarity": 4
+  },
+  {
+   "id": "fruitful-hook",
+   "name": "Fruitful Hook",
+   "rarity": 4
+  },
+  {
+   "id": "gest-of-the-mighty-wolf",
+   "name": "Gest of the Mighty Wolf",
+   "rarity": 5
+  },
+  {
+   "id": "golden-frostbound-oath",
+   "name": "Golden Frostbound Oath",
+   "rarity": 5
+  },
+  {
+   "id": "hakushin-ring",
+   "name": "Hakushin Ring",
+   "rarity": 4
+  },
+  {
+   "id": "halberd",
+   "name": "Halberd",
+   "rarity": 3
+  },
+  {
+   "id": "hamayumi",
+   "name": "Hamayumi",
+   "rarity": 4
+  },
+  {
+   "id": "haran-geppaku-futsu",
+   "name": "Haran Geppaku Futsu",
+   "rarity": 5
+  },
+  {
+   "id": "harbinger-of-dawn",
+   "name": "Harbinger of Dawn",
+   "rarity": 3
+  },
+  {
+   "id": "heretic-s-molten-blade",
+   "name": "Heretic's Molten Blade",
+   "rarity": 4
+  },
+  {
+   "id": "hunter-s-bow",
+   "name": "Hunter's Bow",
+   "rarity": 1
+  },
+  {
+   "id": "hunter-s-path",
+   "name": "Hunter's Path",
+   "rarity": 5
+  },
+  {
+   "id": "hymn-of-the-maelstrom",
+   "name": "Hymn of the Maelstrom",
+   "rarity": 5
+  },
+  {
+   "id": "ibis-piercer",
+   "name": "Ibis Piercer",
+   "rarity": 4
+  },
+  {
+   "id": "iron-point",
+   "name": "Iron Point",
+   "rarity": 2
+  },
+  {
+   "id": "iron-sting",
+   "name": "Iron Sting",
+   "rarity": 4
+  },
+  {
+   "id": "jade-vista",
+   "name": "Jade Vista",
+   "rarity": 4
+  },
+  {
+   "id": "jadefall-s-splendor",
+   "name": "Jadefall's Splendor",
+   "rarity": 5
+  },
+  {
+   "id": "kagotsurube-isshin",
+   "name": "Kagotsurube Isshin",
+   "rarity": 4
+  },
+  {
+   "id": "kagura-s-verity",
+   "name": "Kagura's Verity",
+   "rarity": 5
+  },
+  {
+   "id": "katsuragikiri-nagamasa",
+   "name": "Katsuragikiri Nagamasa",
+   "rarity": 4
+  },
+  {
+   "id": "key-of-khaj-nisut",
+   "name": "Key of Khaj-Nisut",
+   "rarity": 5
+  },
+  {
+   "id": "king-s-squire",
+   "name": "King's Squire",
+   "rarity": 4
+  },
+  {
+   "id": "kitain-cross-spear",
+   "name": "Kitain Cross Spear",
+   "rarity": 4
+  },
+  {
+   "id": "light-of-foliar-incision",
+   "name": "Light of Foliar Incision",
+   "rarity": 5
+  },
+  {
+   "id": "lightbearing-moonshard",
+   "name": "Lightbearing Moonshard",
+   "rarity": 5
+  },
+  {
+   "id": "lion-s-roar",
+   "name": "Lion's Roar",
+   "rarity": 4
+  },
+  {
+   "id": "lithic-blade",
+   "name": "Lithic Blade",
+   "rarity": 4
+  },
+  {
+   "id": "lithic-spear",
+   "name": "Lithic Spear",
+   "rarity": 4
+  },
+  {
+   "id": "lost-prayer-to-the-sacred-winds",
+   "name": "Lost Prayer to the Sacred Winds",
+   "rarity": 5
+  },
+  {
+   "id": "lumidouce-elegy",
+   "name": "Lumidouce Elegy",
+   "rarity": 5
+  },
+  {
+   "id": "luxurious-sea-lord",
+   "name": "Luxurious Sea-Lord",
+   "rarity": 4
+  },
+  {
+   "id": "magic-guide",
+   "name": "Magic Guide",
+   "rarity": 3
+  },
+  {
+   "id": "mailed-flower",
+   "name": "Mailed Flower",
+   "rarity": 4
+  },
+  {
+   "id": "makhaira-aquamarine",
+   "name": "Makhaira Aquamarine",
+   "rarity": 4
+  },
+  {
+   "id": "mappa-mare",
+   "name": "Mappa Mare",
+   "rarity": 4
+  },
+  {
+   "id": "master-key",
+   "name": "Master Key",
+   "rarity": 4
+  },
+  {
+   "id": "memory-of-dust",
+   "name": "Memory of Dust",
+   "rarity": 5
+  },
+  {
+   "id": "messenger",
+   "name": "Messenger",
+   "rarity": 3
+  },
+  {
+   "id": "missive-windspear",
+   "name": "Missive Windspear",
+   "rarity": 4
+  },
+  {
+   "id": "mistsplitter-reforged",
+   "name": "Mistsplitter Reforged",
+   "rarity": 5
+  },
+  {
+   "id": "mitternachts-waltz",
+   "name": "Mitternachts Waltz",
+   "rarity": 4
+  },
+  {
+   "id": "moonpiercer",
+   "name": "Moonpiercer",
+   "rarity": 4
+  },
+  {
+   "id": "moonweaver-s-dawn",
+   "name": "Moonweaver's Dawn",
+   "rarity": 4
+  },
+  {
+   "id": "mountain-bracing-bolt",
+   "name": "Mountain-Bracing Bolt",
+   "rarity": 4
+  },
+  {
+   "id": "mouun-s-moon",
+   "name": "Mouun's Moon",
+   "rarity": 4
+  },
+  {
+   "id": "new-bough",
+   "name": "New Bough",
+   "rarity": 4
+  },
+  {
+   "id": "nightweaver-s-looking-glass",
+   "name": "Nightweaver's Looking Glass",
+   "rarity": 5
+  },
+  {
+   "id": "nocturne-s-curtain-call",
+   "name": "Nocturne's Curtain Call",
+   "rarity": 5
+  },
+  {
+   "id": "oathsworn-eye",
+   "name": "Oathsworn Eye",
+   "rarity": 4
+  },
+  {
+   "id": "old-merc-s-pal",
+   "name": "Old Merc's Pal",
+   "rarity": 2
+  },
+  {
+   "id": "otherworldly-story",
+   "name": "Otherworldly Story",
+   "rarity": 3
+  },
+  {
+   "id": "peak-patrol-song",
+   "name": "Peak Patrol Song",
+   "rarity": 5
+  },
+  {
+   "id": "pocket-grimoire",
+   "name": "Pocket Grimoire",
+   "rarity": 2
+  },
+  {
+   "id": "polar-star",
+   "name": "Polar Star",
+   "rarity": 5
+  },
+  {
+   "id": "portable-power-saw",
+   "name": "Portable Power Saw",
+   "rarity": 4
+  },
+  {
+   "id": "predator",
+   "name": "Predator",
+   "rarity": 4
+  },
+  {
+   "id": "primordial-jade-cutter",
+   "name": "Primordial Jade Cutter",
+   "rarity": 5
+  },
+  {
+   "id": "primordial-jade-winged-spear",
+   "name": "Primordial Jade Winged-Spear",
+   "rarity": 5
+  },
+  {
+   "id": "prized-isshin-blade",
+   "name": "Prized Isshin Blade",
+   "rarity": 4
+  },
+  {
+   "id": "prospector-s-drill",
+   "name": "Prospector's Drill",
+   "rarity": 4
+  },
+  {
+   "id": "prospector-s-shovel",
+   "name": "Prospector's Shovel",
+   "rarity": 4
+  },
+  {
+   "id": "prototype-amber",
+   "name": "Prototype Amber",
+   "rarity": 4
+  },
+  {
+   "id": "prototype-archaic",
+   "name": "Prototype Archaic",
+   "rarity": 4
+  },
+  {
+   "id": "prototype-crescent",
+   "name": "Prototype Crescent",
+   "rarity": 4
+  },
+  {
+   "id": "prototype-rancour",
+   "name": "Prototype Rancour",
+   "rarity": 4
+  },
+  {
+   "id": "prototype-starglitter",
+   "name": "Prototype Starglitter",
+   "rarity": 4
+  },
+  {
+   "id": "rainbow-serpent-s-rain-bow",
+   "name": "Rainbow Serpent's Rain Bow",
+   "rarity": 4
+  },
+  {
+   "id": "rainslasher",
+   "name": "Rainslasher",
+   "rarity": 4
+  },
+  {
+   "id": "range-gauge",
+   "name": "Range Gauge",
+   "rarity": 4
+  },
+  {
+   "id": "raven-bow",
+   "name": "Raven Bow",
+   "rarity": 3
+  },
+  {
+   "id": "recurve-bow",
+   "name": "Recurve Bow",
+   "rarity": 3
+  },
+  {
+   "id": "redhorn-stonethresher",
+   "name": "Redhorn Stonethresher",
+   "rarity": 5
+  },
+  {
+   "id": "reliquary-of-truth",
+   "name": "Reliquary of Truth",
+   "rarity": 5
+  },
+  {
+   "id": "rightful-reward",
+   "name": "Rightful Reward",
+   "rarity": 4
+  },
+  {
+   "id": "ring-of-yaxche",
+   "name": "Ring of Yaxche",
+   "rarity": 4
+  },
+  {
+   "id": "royal-bow",
+   "name": "Royal Bow",
+   "rarity": 4
+  },
+  {
+   "id": "royal-greatsword",
+   "name": "Royal Greatsword",
+   "rarity": 4
+  },
+  {
+   "id": "royal-grimoire",
+   "name": "Royal Grimoire",
+   "rarity": 4
+  },
+  {
+   "id": "royal-longsword",
+   "name": "Royal Longsword",
+   "rarity": 4
+  },
+  {
+   "id": "royal-spear",
+   "name": "Royal Spear",
+   "rarity": 4
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificer-s-staff",
+   "name": "Sacrificer's Staff",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificial-bow",
+   "name": "Sacrificial Bow",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificial-fragments",
+   "name": "Sacrificial Fragments",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificial-greatsword",
+   "name": "Sacrificial Greatsword",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificial-jade",
+   "name": "Sacrificial Jade",
+   "rarity": 4
+  },
+  {
+   "id": "sacrificial-sword",
+   "name": "Sacrificial Sword",
+   "rarity": 4
+  },
+  {
+   "id": "sapwood-blade",
+   "name": "Sapwood Blade",
+   "rarity": 4
+  },
+  {
+   "id": "scion-of-the-blazing-sun",
+   "name": "Scion of the Blazing Sun",
+   "rarity": 4
+  },
+  {
+   "id": "seasoned-hunter-s-bow",
+   "name": "Seasoned Hunter's Bow",
+   "rarity": 2
+  },
+  {
+   "id": "sequence-of-solitude",
+   "name": "Sequence of Solitude",
+   "rarity": 4
+  },
+  {
+   "id": "serenity-s-call",
+   "name": "Serenity's Call",
+   "rarity": 4
+  },
+  {
+   "id": "serpent-spine",
+   "name": "Serpent Spine",
+   "rarity": 4
+  },
+  {
+   "id": "sharpshooter-s-oath",
+   "name": "Sharpshooter's Oath",
+   "rarity": 3
+  },
+  {
+   "id": "silver-light",
+   "name": "Silver Light",
+   "rarity": 4
+  },
+  {
+   "id": "silver-sword",
+   "name": "Silver Sword",
+   "rarity": 2
+  },
+  {
+   "id": "silverdawn",
+   "name": "Silverdawn",
+   "rarity": 5
+  },
+  {
+   "id": "silvershower-heartstrings",
+   "name": "Silvershower Heartstrings",
+   "rarity": 5
+  },
+  {
+   "id": "skyrider-greatsword",
+   "name": "Skyrider Greatsword",
+   "rarity": 3
+  },
+  {
+   "id": "skyrider-sword",
+   "name": "Skyrider Sword",
+   "rarity": 3
+  },
+  {
+   "id": "skyward-atlas",
+   "name": "Skyward Atlas",
+   "rarity": 5
+  },
+  {
+   "id": "skyward-blade",
+   "name": "Skyward Blade",
+   "rarity": 5
+  },
+  {
+   "id": "skyward-harp",
+   "name": "Skyward Harp",
+   "rarity": 5
+  },
+  {
+   "id": "skyward-pride",
+   "name": "Skyward Pride",
+   "rarity": 5
+  },
+  {
+   "id": "skyward-spine",
+   "name": "Skyward Spine",
+   "rarity": 5
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "rarity": 3
+  },
+  {
+   "id": "snare-hook",
+   "name": "Snare Hook",
+   "rarity": 4
+  },
+  {
+   "id": "snow-tombed-starsilver",
+   "name": "Snow-Tombed Starsilver",
+   "rarity": 4
+  },
+  {
+   "id": "solar-pearl",
+   "name": "Solar Pearl",
+   "rarity": 4
+  },
+  {
+   "id": "song-of-broken-pines",
+   "name": "Song of Broken Pines",
+   "rarity": 5
+  },
+  {
+   "id": "song-of-stillness",
+   "name": "Song of Stillness",
+   "rarity": 4
+  },
+  {
+   "id": "song-of-the-vigil",
+   "name": "Song of the Vigil",
+   "rarity": 4
+  },
+  {
+   "id": "splendor-of-tranquil-waters",
+   "name": "Splendor of Tranquil Waters",
+   "rarity": 5
+  },
+  {
+   "id": "staff-of-homa",
+   "name": "Staff of Homa",
+   "rarity": 5
+  },
+  {
+   "id": "staff-of-the-scarlet-sands",
+   "name": "Staff of the Scarlet Sands",
+   "rarity": 5
+  },
+  {
+   "id": "starcaller-s-watch",
+   "name": "Starcaller's Watch",
+   "rarity": 5
+  },
+  {
+   "id": "starsealed-edict",
+   "name": "Starsealed Edict",
+   "rarity": 5
+  },
+  {
+   "id": "sturdy-bone",
+   "name": "Sturdy Bone",
+   "rarity": 4
+  },
+  {
+   "id": "summit-shaper",
+   "name": "Summit Shaper",
+   "rarity": 5
+  },
+  {
+   "id": "sunny-morning-sleep-in",
+   "name": "Sunny Morning Sleep-In",
+   "rarity": 5
+  },
+  {
+   "id": "surf-s-up",
+   "name": "Surf's Up",
+   "rarity": 5
+  },
+  {
+   "id": "sword-of-descension",
+   "name": "Sword of Descension",
+   "rarity": 4
+  },
+  {
+   "id": "sword-of-narzissenkreuz",
+   "name": "Sword of Narzissenkreuz",
+   "rarity": 4
+  },
+  {
+   "id": "symphonist-of-scents",
+   "name": "Symphonist of Scents",
+   "rarity": 5
+  },
+  {
+   "id": "talking-stick",
+   "name": "Talking Stick",
+   "rarity": 4
+  },
+  {
+   "id": "tamayuratei-no-ohanashi",
+   "name": "Tamayuratei no Ohanashi",
+   "rarity": 4
+  },
+  {
+   "id": "the-alley-flash",
+   "name": "The Alley Flash",
+   "rarity": 4
+  },
+  {
+   "id": "the-bell",
+   "name": "The Bell",
+   "rarity": 4
+  },
+  {
+   "id": "the-black-sword",
+   "name": "The Black Sword",
+   "rarity": 4
+  },
+  {
+   "id": "the-catch",
+   "name": "\"The Catch\"",
+   "rarity": 4
+  },
+  {
+   "id": "the-daybreak-chronicles",
+   "name": "The Daybreak Chronicles",
+   "rarity": 5
+  },
+  {
+   "id": "the-dockhand-s-assistant",
+   "name": "The Dockhand's Assistant",
+   "rarity": 4
+  },
+  {
+   "id": "the-first-great-magic",
+   "name": "The First Great Magic",
+   "rarity": 5
+  },
+  {
+   "id": "the-flute",
+   "name": "The Flute",
+   "rarity": 4
+  },
+  {
+   "id": "the-stringless",
+   "name": "The Stringless",
+   "rarity": 4
+  },
+  {
+   "id": "the-unforged",
+   "name": "The Unforged",
+   "rarity": 5
+  },
+  {
+   "id": "the-viridescent-hunt",
+   "name": "The Viridescent Hunt",
+   "rarity": 4
+  },
+  {
+   "id": "the-widsith",
+   "name": "The Widsith",
+   "rarity": 4
+  },
+  {
+   "id": "thrilling-tales-of-dragon-slayers",
+   "name": "Thrilling Tales of Dragon Slayers",
+   "rarity": 3
+  },
+  {
+   "id": "thundering-pulse",
+   "name": "Thundering Pulse",
+   "rarity": 5
+  },
+  {
+   "id": "tidal-shadow",
+   "name": "Tidal Shadow",
+   "rarity": 4
+  },
+  {
+   "id": "tome-of-the-eternal-flow",
+   "name": "Tome of the Eternal Flow",
+   "rarity": 5
+  },
+  {
+   "id": "torrents-of-spring",
+   "name": "Torrents of Spring",
+   "rarity": 5
+  },
+  {
+   "id": "toukabou-shigure",
+   "name": "Toukabou Shigure",
+   "rarity": 4
+  },
+  {
+   "id": "traveler-s-handy-sword",
+   "name": "Traveler's Handy Sword",
+   "rarity": 3
+  },
+  {
+   "id": "tulaytullah-s-remembrance",
+   "name": "Tulaytullah's Remembrance",
+   "rarity": 5
+  },
+  {
+   "id": "twin-nephrite",
+   "name": "Twin Nephrite",
+   "rarity": 3
+  },
+  {
+   "id": "ultimate-overlord-s-mega-magic-sword",
+   "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+   "rarity": 4
+  },
+  {
+   "id": "uraku-misugiri",
+   "name": "Uraku Misugiri",
+   "rarity": 5
+  },
+  {
+   "id": "verdict",
+   "name": "Verdict",
+   "rarity": 5
+  },
+  {
+   "id": "vivid-notions",
+   "name": "Vivid Notions",
+   "rarity": 5
+  },
+  {
+   "id": "vortex-vanquisher",
+   "name": "Vortex Vanquisher",
+   "rarity": 5
+  },
+  {
+   "id": "wandering-evenstar",
+   "name": "Wandering Evenstar",
+   "rarity": 4
+  },
+  {
+   "id": "waster-greatsword",
+   "name": "Waster Greatsword",
+   "rarity": 1
+  },
+  {
+   "id": "wavebreaker-s-fin",
+   "name": "Wavebreaker's Fin",
+   "rarity": 4
+  },
+  {
+   "id": "waveriding-whirl",
+   "name": "Waveriding Whirl",
+   "rarity": 4
+  },
+  {
+   "id": "white-iron-greatsword",
+   "name": "White Iron Greatsword",
+   "rarity": 3
+  },
+  {
+   "id": "white-tassel",
+   "name": "White Tassel",
+   "rarity": 3
+  },
+  {
+   "id": "whiteblind",
+   "name": "Whiteblind",
+   "rarity": 4
+  },
+  {
+   "id": "whitelake-frostfeather",
+   "name": "Whitelake Frostfeather",
+   "rarity": 5
+  },
+  {
+   "id": "windblume-ode",
+   "name": "Windblume Ode",
+   "rarity": 4
+  },
+  {
+   "id": "wine-and-song",
+   "name": "Wine and Song",
+   "rarity": 4
+  },
+  {
+   "id": "winter-s-heavy-heart",
+   "name": "Winter's Heavy Heart",
+   "rarity": 4
+  },
+  {
+   "id": "wolf-fang",
+   "name": "Wolf-Fang",
+   "rarity": 4
+  },
+  {
+   "id": "wolf-s-gravestone",
+   "name": "Wolf's Gravestone",
+   "rarity": 5
+  },
+  {
+   "id": "xiphos-moonlight",
+   "name": "Xiphos' Moonlight",
+   "rarity": 4
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "a-day-carved-from-rising-winds",
+   "name": "A Day Carved From Rising Winds"
+  },
+  {
+   "id": "adventurer",
+   "name": "Adventurer"
+  },
+  {
+   "id": "archaic-petra",
+   "name": "Archaic Petra"
+  },
+  {
+   "id": "aubade-of-morningstar-and-moon",
+   "name": "Aubade of Morningstar and Moon"
+  },
+  {
+   "id": "berserker",
+   "name": "Berserker"
+  },
+  {
+   "id": "blizzard-strayer",
+   "name": "Blizzard Strayer"
+  },
+  {
+   "id": "bloodstained-chivalry",
+   "name": "Bloodstained Chivalry"
+  },
+  {
+   "id": "brave-heart",
+   "name": "Brave Heart"
+  },
+  {
+   "id": "celestial-gift",
+   "name": "Celestial Gift"
+  },
+  {
+   "id": "crimson-witch-of-flames",
+   "name": "Crimson Witch of Flames"
+  },
+  {
+   "id": "deepwood-memories",
+   "name": "Deepwood Memories"
+  },
+  {
+   "id": "defender-s-will",
+   "name": "Defender's Will"
+  },
+  {
+   "id": "desert-pavilion-chronicle",
+   "name": "Desert Pavilion Chronicle"
+  },
+  {
+   "id": "disenchantment-in-deep-shadow",
+   "name": "Disenchantment in Deep Shadow"
+  },
+  {
+   "id": "echoes-of-an-offering",
+   "name": "Echoes of an Offering"
+  },
+  {
+   "id": "emblem-of-severed-fate",
+   "name": "Emblem of Severed Fate"
+  },
+  {
+   "id": "empyrean-sojourn",
+   "name": "Empyrean Sojourn"
+  },
+  {
+   "id": "epochal-advent",
+   "name": "Epochal Advent"
+  },
+  {
+   "id": "finale-of-the-deep-galleries",
+   "name": "Finale of the Deep Galleries"
+  },
+  {
+   "id": "flower-of-paradise-lost",
+   "name": "Flower of Paradise Lost"
+  },
+  {
+   "id": "fragment-of-harmonic-whimsy",
+   "name": "Fragment of Harmonic Whimsy"
+  },
+  {
+   "id": "gambler",
+   "name": "Gambler"
+  },
+  {
+   "id": "gilded-dreams",
+   "name": "Gilded Dreams"
+  },
+  {
+   "id": "gladiator-s-finale",
+   "name": "Gladiator's Finale"
+  },
+  {
+   "id": "golden-troupe",
+   "name": "Golden Troupe"
+  },
+  {
+   "id": "heart-of-depth",
+   "name": "Heart of Depth"
+  },
+  {
+   "id": "heart-of-the-furnace",
+   "name": "Heart of the Furnace"
+  },
+  {
+   "id": "husk-of-opulent-dreams",
+   "name": "Husk of Opulent Dreams"
+  },
+  {
+   "id": "instructor",
+   "name": "Instructor"
+  },
+  {
+   "id": "lavawalker",
+   "name": "Lavawalker"
+  },
+  {
+   "id": "long-night-s-oath",
+   "name": "Long Night's Oath"
+  },
+  {
+   "id": "lucky-dog",
+   "name": "Lucky Dog"
+  },
+  {
+   "id": "maiden-beloved",
+   "name": "Maiden Beloved"
+  },
+  {
+   "id": "marechaussee-hunter",
+   "name": "Marechaussee Hunter"
+  },
+  {
+   "id": "martial-artist",
+   "name": "Martial Artist"
+  },
+  {
+   "id": "night-of-the-sky-s-unveiling",
+   "name": "Night of the Sky's Unveiling"
+  },
+  {
+   "id": "nighttime-whispers-in-the-echoing-woods",
+   "name": "Nighttime Whispers in the Echoing Woods"
+  },
+  {
+   "id": "noblesse-oblige",
+   "name": "Noblesse Oblige"
+  },
+  {
+   "id": "nymph-s-dream",
+   "name": "Nymph's Dream"
+  },
+  {
+   "id": "obsidian-codex",
+   "name": "Obsidian Codex"
+  },
+  {
+   "id": "ocean-hued-clam",
+   "name": "Ocean-Hued Clam"
+  },
+  {
+   "id": "pale-flame",
+   "name": "Pale Flame"
+  },
+  {
+   "id": "prayers-for-destiny",
+   "name": "Prayers for Destiny"
+  },
+  {
+   "id": "prayers-for-illumination",
+   "name": "Prayers for Illumination"
+  },
+  {
+   "id": "prayers-for-wisdom",
+   "name": "Prayers for Wisdom"
+  },
+  {
+   "id": "prayers-to-springtime",
+   "name": "Prayers to Springtime"
+  },
+  {
+   "id": "resolution-of-sojourner",
+   "name": "Resolution of Sojourner"
+  },
+  {
+   "id": "retracing-bolide",
+   "name": "Retracing Bolide"
+  },
+  {
+   "id": "scarlet-proof",
+   "name": "Scarlet Proof"
+  },
+  {
+   "id": "scholar",
+   "name": "Scholar"
+  },
+  {
+   "id": "scroll-of-the-hero-of-cinder-city",
+   "name": "Scroll of the Hero of Cinder City"
+  },
+  {
+   "id": "shimenawa-s-reminiscence",
+   "name": "Shimenawa's Reminiscence"
+  },
+  {
+   "id": "silken-moon-s-serenade",
+   "name": "Silken Moon's Serenade"
+  },
+  {
+   "id": "song-of-days-past",
+   "name": "Song of Days Past"
+  },
+  {
+   "id": "tenacity-of-the-millelith",
+   "name": "Tenacity of the Millelith"
+  },
+  {
+   "id": "the-exile",
+   "name": "The Exile"
+  },
+  {
+   "id": "thundering-fury",
+   "name": "Thundering Fury"
+  },
+  {
+   "id": "thundersoother",
+   "name": "Thundersoother"
+  },
+  {
+   "id": "tiny-miracle",
+   "name": "Tiny Miracle"
+  },
+  {
+   "id": "traveling-doctor",
+   "name": "Traveling Doctor"
+  },
+  {
+   "id": "unfinished-reverie",
+   "name": "Unfinished Reverie"
+  },
+  {
+   "id": "vermillion-hereafter",
+   "name": "Vermillion Hereafter"
+  },
+  {
+   "id": "viridescent-venerer",
+   "name": "Viridescent Venerer"
+  },
+  {
+   "id": "vourukasha-s-glow",
+   "name": "Vourukasha's Glow"
+  },
+  {
+   "id": "wanderer-s-troupe",
+   "name": "Wanderer's Troupe"
+  }
+ ]
+}

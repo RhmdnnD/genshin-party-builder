@@ -8,7 +8,8 @@ const ALIASES: Record<string, string> = {
   lneffa: 'ineffa', chevereuse: 'chevreuse', charlottel: 'charlotte',
 }
 
-const squash = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
+export const toId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const squash = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
 
 /** Mengubah nama atau slug menjadi ID karakter; null jika tidak dikenal atau ambigu. */
 export function resolveName(name: string, characters: Character[]): string | null {

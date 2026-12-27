@@ -23,10 +23,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Perbarui daftar karakter
+      - name: Perbarui daftar karakter, senjata, dan artefak
         run: |
           npm update genshin-db
           npm run characters
+          npm run gear
       - name: Ambil data YShelper
         # KQM menolak server GitHub (HTTP 403), jadi datanya dikirim dari komputer pemilik. Lihat README.
         run: npm run sync -- --source yshelper

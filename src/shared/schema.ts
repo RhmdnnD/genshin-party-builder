@@ -94,3 +94,19 @@ export const SeasonSchema = z.object({
   }),
 })
 export type Season = z.infer<typeof SeasonSchema>
+
+const GearIdSchema = z.object({ id: z.string(), name: z.string() })
+export const GearSchema = z.object({
+  weapons: z.array(GearIdSchema.extend({ rarity: z.number().int().min(1).max(5) })),
+  artifacts: z.array(GearIdSchema),
+})
+export type Gear = z.infer<typeof GearSchema>
+
+/** Label dari KQM yang lebih panjang dari ini adalah kalimat, bukan data. */
+export const MAX_LABEL = 60
+const LabelSchema = z.string().min(1).max(MAX_LABEL)
+
+export const SetChoiceSchema = z.object({ label: LabelSchema, ids: z.array(z.string()) })
+export type SetChoice = z.infer<typeof SetChoiceSchema>
+export const WeaponChoiceSchema = z.object({ id: z.string(), refinement: z.string().regex(/^R\d$/).optional() })
+export type WeaponChoice = z.infer<typeof WeaponChoiceSchema>
