@@ -1,6 +1,8 @@
 # Genshin Party Builder
 
-Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Web ini juga menyarankan karakter yang layak digacha.
+Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Setiap tim bisa dibuka untuk melihat rotasi, artefak, senjata, dan stat yang disarankan. Web ini juga menyarankan karakter yang layak digacha.
+
+**Buka webnya: https://rhmdnnd.github.io/genshin-party-builder/**
 
 Tidak berafiliasi dengan HoYoverse atau KQM.
 
@@ -19,9 +21,11 @@ npm start
 
 | Data | File | Cara |
 |---|---|---|
-| Tim KQM | `src/data/generated/` | Otomatis setiap hari dari komputer pemilik, atau `npm run sync` (sekitar 5 menit) |
+| Tim, rotasi, dan build KQM | `src/data/generated/` | Otomatis setiap hari dari komputer pemilik, atau `npm run sync` (sekitar 5 menit) |
 | Pemakaian Abyss, daftar karakter | `src/data/generated/` | Otomatis setiap hari di GitHub, atau `npm run sync` |
 | Musim Stygian Onslaught dan Imaginarium Theater | `src/data/manual/season.json` | Diisi manual setiap musim |
+| Nama senjata dan artefak | `src/data/generated/gear.json` | `npm run gear` setelah memperbarui paket `genshin-db` |
+| Koreksi build | `src/data/manual/corrections.json` | Diisi manual bila stat utama salah terbaca |
 | Peran dan nilai exploration karakter | `src/data/manual/roles.json` | Diisi manual saat ada karakter baru |
 
 File di `src/data/generated/` jangan diubah dengan tangan, karena akan ditimpa.
@@ -38,6 +42,24 @@ Jika musimnya sudah lewat dan belum diisi, web tetap menyusun tim tetapi menanda
 
 - `roles`: `dps`, `subdps`, `support`, `healer`, `shielder`. Dipakai untuk mengisi slot seperti "Pyro DPS" dan mencari pengganti.
 - `exploration`: nilai 0 sampai 3 untuk `mobility`, `sustain`, dan `ease`.
+
+### Mengisi `corrections.json`
+
+Dipakai jika Sands, Goblet, atau Circlet di web berbeda dari halaman KQM. Contoh:
+
+```json
+[
+  { "slug": "xiangling-quickguide", "build": 0, "field": "goblet", "expected": null, "value": "Pyro DMG Bonus" }
+]
+```
+
+- `slug`: nama panduan, seperti di `kqm-details.json`.
+- `build`: urutan build di panduan itu, mulai dari 0.
+- `field`: `sands`, `goblet`, atau `circlet`.
+- `expected`: isi yang terbaca sekarang, atau `null` jika kosong. Jika bacaannya berubah, koreksi tidak dipakai dan muncul di laporan.
+- `value`: isi yang benar menurut halaman KQM.
+
+Koreksi berlaku saat data KQM diperbarui berikutnya.
 
 Setelah mengubah data manual, jalankan `npm test`. Untuk melihat apa yang masih perlu diisi, jalankan `npm run reminders`.
 
@@ -62,6 +84,10 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 | Isi | Artinya |
 |---|---|
 | `unknown-name` | KQM memakai nama atau istilah yang belum dikenal. Tim itu dilewati. Nama lain bisa ditambahkan di `scripts/names.ts`. |
+| `build-unknown` | Nama senjata atau artefak, atau bagian build, tidak dikenali. Bagian itu dilewati. Senjata baru mungkin perlu `npm run gear`. |
+| `... tidak terbaca lagi, memakai versi ...` | Rotasi, build, atau target ER satu panduan tidak terbaca, jadi data lamanya dipakai. |
+| `koreksi ... tidak dipakai` | Bacaan dari KQM sudah berubah. Periksa lagi koreksi itu di `corrections.json`. |
+| `Detail KQM: jumlah ... turun dari ...` | Hasilnya terlihat rusak, jadi seluruh rotasi dan build lama dipertahankan. |
 | `bad-slot-count` | Baris tim tidak berisi empat slot, jadi dilewati. |
 | `no-teams`, `not-a-guide`, `fetch-failed` | Satu panduan tidak terbaca. Data lamanya dipakai, bila ada. |
 | `KQM: ... turun dari ... menjadi ...` | Hasilnya terlihat rusak, jadi seluruh data KQM lama dipertahankan. |
@@ -78,7 +104,7 @@ Workflow **Terbitkan** memasang web di GitHub Pages setiap `main` berubah. Agar 
 
 ## Sumber data
 
-Susunan tim berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Tanpa internet, web menampilkan inisial.
+Susunan tim, rotasi, dan build berasal dari panduan [KQM](https://keqingmains.com/), dan angka pemakaian Spiral Abyss dari [YShelper](https://www.yshelper.com/). Gambar karakter milik HoYoverse dan dimuat langsung dari server mereka, tidak disimpan di repo ini. Tanpa internet, web menampilkan inisial.
 
 Jika kamu mewakili salah satunya dan ingin datanya diubah atau dihapus, silakan buka issue.
 

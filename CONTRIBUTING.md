@@ -7,6 +7,7 @@ Terima kasih sudah mau membantu. Issue dan pull request boleh ditulis dalam baha
 - **Peran karakter** di `src/data/manual/roles.json`, terutama karakter baru.
 - **Data musim** Stygian Onslaught dan Imaginarium Theater di `src/data/manual/season.json`. Sertakan tautan sumbernya di pull request.
 - **Nama atau istilah KQM yang belum dikenal**, ditambahkan di `scripts/names.ts`.
+- **Koreksi build** di `src/data/manual/corrections.json`, jika stat utama di web berbeda dari halaman KQM. Sertakan tautan panduannya.
 - **Laporan tim yang terasa salah.** Sebutkan mode, karakter yang dicentang, karakter ★, dan tim yang kamu harapkan.
 
 Arti setiap isian dijelaskan di [README](README.md#memperbarui-data).
@@ -22,6 +23,6 @@ Arti setiap isian dijelaskan di [README](README.md#memperbarui-data).
 ## Aturan data
 
 - Jangan ubah `src/data/generated/` dengan tangan, karena akan ditimpa.
-- Jangan salin paragraf panduan KQM. Simpan hanya susunan tim, nama rekan, versi, tanggal, dan tautan, termasuk di fixture tes.
+- Jangan salin paragraf panduan KQM. Simpan hanya susunan tim, langkah rotasi, nama artefak dan senjata, stat, nama rekan, versi, tanggal, dan tautan, termasuk di fixture tes.
 - Jangan hapus jeda antarhalaman di `scripts/sync.ts`, supaya situs KQM tidak terbebani.
 - `src/engine/` tidak boleh memakai jaringan, DOM, `Date.now()`, atau angka acak.
