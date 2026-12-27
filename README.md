@@ -4,7 +4,7 @@
 
 Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Setiap tim bisa dibuka untuk melihat rotasi, artefak, senjata, dan stat yang disarankan. Jika karakter jatuh ke tim yang tidak kamu inginkan, buka "Pilihan lain" di tim itu untuk memilih versi lain; tim lainnya disusun ulang. Web ini juga menyarankan karakter yang layak digacha.
 
-Tampilannya meniru buku Adventurer Handbook dan tersedia dalam bahasa Indonesia dan Inggris. Satu browser bisa menyimpan beberapa akun, masing-masing dengan karakter dan paling banyak tiga ★ sendiri.
+Tampilannya meniru Buku Panduan Petualang (Adventurer Handbook) dan tersedia dalam bahasa Indonesia dan Inggris. Satu browser bisa menyimpan beberapa akun, masing-masing dengan karakter dan paling banyak tiga ★ sendiri.
 
 **Buka webnya: https://rhmdnnd.github.io/genshin-party-builder/**
 
@@ -121,7 +121,7 @@ Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lisensi
 
-Kode di repo ini memakai [lisensi MIT](LICENSE). Lisensi itu tidak mencakup data dari KQM dan YShelper, atau nama dan materi Genshin Impact milik HoYoverse, termasuk `src/assets/latar.webp` dan `src/assets/elements/`. Font Proza Libre memakai SIL Open Font License.
+Kode di repo ini memakai [lisensi MIT](LICENSE). Lisensi itu tidak mencakup data dari KQM dan YShelper, atau nama dan materi Genshin Impact milik HoYoverse, termasuk `src/assets/latar.webp`, `src/assets/paimon-*.webp`, dan `src/assets/elements/`. Font Proza Libre memakai SIL Open Font License.
 
 ## Pengembangan
 

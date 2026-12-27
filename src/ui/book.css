@@ -70,7 +70,7 @@ h2:focus-visible { outline: 0 !important; box-shadow: none !important; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='130'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.13' stroke-width='1.6'%3E%3Cpath d='M0 22L24 8 40 0M10 14L30 30M0 60H26M150 0L168 20M176 98L196 70M150 130L166 118 190 124M40 130L60 120'/%3E%3C/g%3E%3C/svg%3E") 0 / 100% 100%,
     var(--c);
 }
-.tabs button:hover { filter: brightness(1.12); }
+.tabs button:not([aria-selected=true]):hover { filter: brightness(1.12); }
 .tabs span { position: relative; text-shadow: 0 .08rem .3rem #000a; }
 .orn { position: absolute; left: 50%; top: 50%; width: 6.3rem; height: 6.3rem; translate: -54% -50%; }
 .tabs [aria-selected=true] {
@@ -262,15 +262,19 @@ dd { font-size: 1.7rem; }
 .footer a { color: inherit; }
 .footer span + span::before { content: ' · '; }
 
-.hint {
-  position: absolute; z-index: 5; display: flex; align-items: center; gap: .8rem; padding: .3rem .3rem .3rem 1.2rem; border-radius: 1.2rem;
-  background: #1c2536e6; color: #f4eee3; font-size: 1.5rem; line-height: 1.2; animation: hint .4s ease-out;
+/* Layar muat: elemen abu-abu terisi dari kiri ke kanan, seperti di Genshin. Lamanya sama dengan SHOWN_FOR. */
+.splash {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; padding: 20px; text-align: center;
+  background: #fdfdfd; color: #666; font-size: 16px; line-height: 1.4; animation: leave .35s 2.65s ease-in both;
 }
-.hint svg { flex: none; width: 2.6rem; height: 2.6rem; fill: none; stroke: #ffdc68; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hint p { flex: 1; }
-.hint button { flex: none; width: 4rem; height: 4rem; font-size: 2.4rem; line-height: 1; }
-@keyframes hint { from { opacity: 0; translate: 0 -1rem; } }
-@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+.splash img { height: min(230px, 34vh); filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 8px #0003); }
+.splash b { margin: 22px 0 6px; color: #4d4d4d; font-size: min(24px, 6.4vw); line-height: 1.2; }
+.splash p { max-width: 300px; }
+.splash svg { width: 96px; margin: 22px 0 28px; fill: none; stroke: #8b8b8b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.elements { width: min(280px, 76vw); aspect-ratio: 1136 / 128; background: linear-gradient(90deg, #5c5c5c 50%, #ececec 50%) 0 0 / 200% 100%; mask: url('../assets/elements/deretan.webp') 0 0 / 100% 100%; animation: load 2.6s linear both; }
+@keyframes load { from { background-position: 100% 0; } }
+@keyframes leave { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .splash, .elements { animation: none; } }
 
 /* Di HP, sumber data dibuka lewat satu baris kecil di bawah buku. */
 .credits { position: relative; z-index: 5; width: max-content; margin: .6rem auto 0; color: #f4eee3; font-size: 11px; font-weight: 500; line-height: 1.3; }
@@ -296,26 +300,33 @@ dd { font-size: 1.7rem; }
   .book::before { content: ''; position: absolute; inset: 0 .5rem 0 3.6rem; z-index: 1; border-radius: 1rem; background: linear-gradient(90deg, #141313, #3b3939 3%, #1b1a1a 7%, #262525); box-shadow: 0 .4rem 1.6rem #000a; }
   .book::after {
     content: ''; position: absolute; inset: -.4rem .1rem -.4rem 3.4rem; z-index: 2; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%280 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%2890 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%28180 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 100% 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%28270 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 100%; background-size: 7.4rem 7.4rem; background-repeat: no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%280 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%2890 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 100% 0, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%28180 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 100% 100%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 92 92'%3E%3Cg transform='rotate%28270 45 45%29'%3E%3Cpath d='M0 87V9Q0 0 9 0H85C75 5 70 15 64 21 58 27 51 25 45 18A16.5 16.5 0 1 0 19 41C28 50 28 57 22 63 13 70 6 74 0 87Z' fill='%2393866e' stroke='%23c9bb9c' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='7' fill='%235d5342' stroke='%23c9bb9c' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 100%; background-size: 6.2rem 6.2rem; background-repeat: no-repeat;
   }
   .paper {
     left: 5rem; right: 1.7rem; top: 1.3rem; bottom: 2.1rem; width: auto; height: auto; padding: 1.2rem 1.1rem 0; border-radius: 1.2rem;
-    display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; background-image: linear-gradient(90deg, #8d765233, transparent 5%);
-    box-shadow: inset 0 0 2.6rem #c7a87266, .3rem .3rem 0 -.05rem #d3c5ab, .4rem .4rem 0 #efe6d6, .7rem .7rem 0 -.05rem #bfb196, .8rem .8rem 0 #e6dccb;
+    display: flex; flex-direction: column; touch-action: pan-y pinch-zoom; background-image: none;
+    box-shadow: inset -1.2rem 0 2.4rem -1rem #c7a87288, inset 0 0 1.2rem #c7a8722e, .3rem .3rem 0 -.05rem #d3c5ab, .4rem .4rem 0 #efe6d6, .7rem .7rem 0 -.05rem #bfb196, .8rem .8rem 0 #e6dccb;
   }
 
-  .tabs { left: 0; top: 4.6rem; bottom: 5.4rem; width: 6.2rem; grid-auto-rows: minmax(0, 11.6rem); gap: .7rem; align-content: center; }
-  .tabs button { width: 5.2rem; height: 100%; margin: 0 0 0 .4rem; padding: 0; border-radius: .8rem 0 0 .8rem; font-size: 1.5rem; background: linear-gradient(90deg, #fff2, transparent 12% 75%, #0005), var(--c); }
+  /* Mulai di bawah sudut logam, dan di atas sampul. */
+  .tabs { left: 0; top: 6.3rem; bottom: 6.3rem; width: 5rem; grid-auto-rows: minmax(0, 11.6rem); gap: .7rem; align-content: center; z-index: 4; }
+  .tabs button { width: 4.6rem; height: 100%; margin: 0 0 0 .4rem; padding: 0; border-radius: .8rem 0 0 .8rem; font-size: 1.5rem; background: linear-gradient(90deg, #fff2, transparent 12% 75%, #0005), var(--c); }
   .tabs span { display: block; margin: auto; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
   .orn { display: none; }
-  .tabs [aria-selected=true] { width: 6.2rem; height: 100%; margin: 0; padding: 0; font-size: 1.6rem; }
-  .tabs [aria-selected=true]::before { width: 3rem; }
-  .tabs [aria-selected=true]::after { inset: 0 0 0 .6rem; border-radius: .7rem 0 0 .7rem; background: linear-gradient(90deg, #ddd6cb, #eee6db 40%); }
+  /* Penanda yang aktif adalah bagian dari kertas: warnanya sama, dan sambungannya melengkung. */
+  .tabs [aria-selected=true] {
+    width: 6.2rem; height: 100%; margin: 0; padding: 0; border-radius: .9rem 0 0 .9rem; font-size: 1.6rem;
+    background: linear-gradient(color-mix(in srgb, var(--c) 88%, #fff) 0 0) 0 0 / 3rem 100% no-repeat;
+  }
+  .tabs [aria-selected=true]::before {
+    inset: -1.1rem auto -1.1rem 3.9rem; width: 1.15rem; border-radius: 0; box-shadow: none;
+    background: radial-gradient(circle at 0 0, #eee6db00 1.1rem, #eee6db 1.15rem) 0 0 / 100% 1.1rem no-repeat, radial-gradient(circle at 0 100%, #eee6db00 1.1rem, #eee6db 1.15rem) 0 100% / 100% 1.1rem no-repeat;
+  }
+  .tabs [aria-selected=true]::after { inset: 0 .4rem 0 .6rem; border-radius: .9rem 0 0 .9rem; background: linear-gradient(90deg, #e4dbcd, #eee6db 1.6rem); }
 
   .lang { top: -5rem; right: .8rem; }
   .lang button { min-width: 4.8rem; padding: 1rem .6rem .8rem; }
   .ribbon { left: auto; right: 0; top: .8rem; width: 5.6rem; height: 4.6rem; padding: 1rem 1rem 1rem 1.8rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12% 50%); }
-  .hint { left: .8rem; right: 12rem; top: -5rem; min-height: 4.4rem; }
 
   .turn { position: static; flex: none; justify-content: center; margin-bottom: .7rem; }
   .turn h2 { min-width: 0; padding: 0 4.4rem; font-size: 2.2rem; line-height: 1.15; white-space: normal; }

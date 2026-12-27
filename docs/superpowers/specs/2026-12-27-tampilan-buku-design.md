@@ -110,7 +110,8 @@ Dua tim yang tampil bersama tidak boleh memakai karakter yang sama, jadi satu ka
   - **A, layar tegak (HP dan tablet): satu halaman buku setinggi layar.** Sampul, sudut logam, dan enam penanda tegak di kiri tetap ada; panel kiri menjadi ringkasan di atas isi. Halaman dibalik dengan menggeser jari atau panah di bawah. Isinya 4 tim atau 20 karakter per halaman. Di HP yang pendek, isi halaman bisa digulir sedikit.
   - **B, HP dan tablet yang dimiringkan: buku terbuka penuh** seperti di komputer, dibesarkan sampai tepi layar.
   - Tablet besar yang dimiringkan (lebar 1200 px ke atas) memakai tampilan komputer. Jendela komputer yang sempit, pendek, atau diperbesar memakai satu halaman (A).
-- Setiap kali web dibuka di smartphone yang tegak, muncul pemberitahuan bahwa tampilan landscape lebih bagus. **[Pemilik]** Pemberitahuan ini tidak muncul di tablet, HP lipat yang terbuka, atau komputer. Ia hilang jika ditutup, setelah 8 detik, atau saat HP diputar. **[Usulan]**
+- Setiap kali web dibuka di smartphone yang tegak, muncul layar muat selama 3 detik yang menyarankan tampilan landscape: stiker Paimon, lalu tujuh elemen abu-abu yang terisi dari kiri ke kanan seperti di Genshin. **[Pemilik]** memilihnya dari tiga contoh; dialog Paimon dan halaman buku tidak dipakai. Layar ini hilang sendiri tanpa tombol, atau langsung saat HP diputar. Tidak muncul di tablet, HP lipat yang terbuka, atau komputer. Dua stiker dari HoYoLAB muncul bergantian.
+  - Penanda yang aktif menyatu dengan kertas, dan sudut logam tidak menimpa penanda. **[Pemilik]**
 
 ### Keadaan khusus
 - Roster kurang dari empat karakter: ajakan mencentang dan tombol ke tab Karakter.
@@ -160,7 +161,7 @@ Sekarang web hanya punya satu tempat simpan, sehingga pemain dengan dua akun har
 - Gambar resmi versi 7.3 "The World She Loves", tajam di atas dan makin buram ke bawah. **[Pemilik]**
 - Gambar diganti sendiri setiap patch, satu file. Selama belum diganti, gambar patch sebelumnya tetap dipakai. **[Pemilik]**
 - Cara menggantinya ditulis di CONTRIBUTING.
-- Gambar latar dan ikon elemen milik HoYoverse dan tidak termasuk lisensi MIT repo. Hal ini ditulis di README dan di kaki halaman.
+- Gambar latar, ikon elemen, dan stiker Paimon milik HoYoverse dan tidak termasuk lisensi MIT repo. Hal ini ditulis di README dan di kaki halaman.
 - Jika gambar gagal dimuat, latarnya biru tua polos.
 
 ## 7. Huruf, ukuran, dan aksesibilitas [Usulan]

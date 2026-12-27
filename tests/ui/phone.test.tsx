@@ -11,7 +11,7 @@ vi.mock('../../src/data/details', () => ({ loadDetails: () => new Promise(() => 
 const user = userEvent.setup()
 const owned = [...loadGameData().characters.keys()]
 const today = '2026-12-27'
-const HINT = 'Putar HP-mu. Tampilan landscape lebih bagus.'
+const HINT = 'Putar HP-mu ke samping'
 
 let listeners = new Set<() => void>()
 let shape: 'tegak' | 'miring' | 'komputer' = 'tegak'
@@ -49,24 +49,29 @@ test('syarat layar di CSS sama dengan di kode', () => {
   expect(css).toContain(`@media ${OPEN_ON_PHONE} {`)
 })
 
-test('pemberitahuan landscape muncul setiap kali web dibuka, bisa ditutup', async () => {
-  for (let i = 0; i < 2; i++) {
+test('layar muat dengan Paimon muncul setiap kali web dibuka, stikernya bergantian', () => {
+  const stickers = [1, 2, 3].map(() => {
     open({ today })
     expect(screen.getByText(HINT)).toBeVisible()
-    await user.click(button('Tutup pemberitahuan'))
-    expect(screen.queryByText(HINT)).toBeNull()
+    const src = document.querySelector('.splash img')!.getAttribute('src')
     cleanup()
-  }
+    return src
+  })
+  expect(stickers[1]).not.toBe(stickers[0])
+  expect(stickers[2]).toBe(stickers[0])
 })
 
-test('pemberitahuan hilang sendiri, dan tidak muncul lagi setelah HP diputar', () => {
+test('layar muat hilang sendiri setelah tiga detik, tanpa tombol', () => {
   vi.useFakeTimers()
   open({ today })
-  act(() => void vi.advanceTimersByTime(7000))
+  expect(document.querySelector('.splash button')).toBeNull()
+  act(() => void vi.advanceTimersByTime(2900))
   expect(screen.getByText(HINT)).toBeVisible()
-  act(() => void vi.advanceTimersByTime(2000))
+  act(() => void vi.advanceTimersByTime(200))
   expect(screen.queryByText(HINT)).toBeNull()
-  cleanup()
+})
+
+test('layar muat hilang saat HP diputar, dan tidak muncul lagi', () => {
   open({ today })
   rotate('miring')
   expect(screen.queryByText(HINT)).toBeNull()
@@ -74,7 +79,7 @@ test('pemberitahuan hilang sendiri, dan tidak muncul lagi setelah HP diputar', (
   expect(screen.queryByText(HINT)).toBeNull()
 })
 
-test('pemberitahuan tidak muncul di komputer', () => {
+test('layar muat tidak muncul di komputer', () => {
   shape = 'komputer'
   open({ today })
   expect(screen.queryByText(HINT)).toBeNull()
