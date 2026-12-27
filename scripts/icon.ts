@@ -18,3 +18,9 @@ export function iconUrl(images: Images | undefined): string | undefined {
   })
   return url && url + SMALL
 }
+
+/** Gambar senjata dan artefak, dari nama file di dalam game. */
+export function gearIcon(filename: string | undefined): string | undefined {
+  return filename && /^\w+$/.test(filename)
+    ? `https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/${filename}.png${SMALL}` : undefined
+}

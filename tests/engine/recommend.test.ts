@@ -26,11 +26,12 @@ test.each([['sa', 2], ['so', 3], ['it', 4], ['exploration', 1]] as const)(
     expect(new Set(people).size).toBe(people.length)
   })
 
-test('label slot', () => {
-  const labels = (mode: Request['mode']) => engine.recommend(req(mode)).slots.map(s => s.label)
-  expect(labels('sa')).toEqual(['Tim 1', 'Tim 2'])
-  expect(labels('so')).toEqual(['Bos A', 'Bos B', 'Bos C'])
-  expect(labels('exploration')).toEqual(['Tim utama'])
+test('jumlah slot dan bosnya', () => {
+  const bosses = (mode: Request['mode']) => engine.recommend(req(mode)).slots.map(s => s.boss)
+  expect(bosses('sa')).toEqual([null, null])
+  expect(bosses('so')).toEqual([0, 1, 2])
+  expect(bosses('it')).toEqual([null, null, null, null])
+  expect(bosses('exploration')).toEqual([null])
 })
 
 test('roster hanya cukup untuk satu tim', () => {

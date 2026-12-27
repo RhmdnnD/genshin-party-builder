@@ -2,7 +2,7 @@ import characters from '../src/data/generated/characters.json'
 import detailsRaw from '../src/data/generated/kqm-details.json'
 import gear from '../src/data/generated/gear.json'
 import kqm from '../src/data/generated/kqm.json'
-import { KqmDetailsSchema, teamLine } from '../src/shared/schema'
+import { GearSchema, KqmDetailsSchema, teamLine } from '../src/shared/schema'
 
 const { guides } = KqmDetailsSchema.parse(detailsRaw)
 const ids = (list: { id: string }[]) => new Set(list.map(x => x.id))
@@ -30,4 +30,10 @@ test('semua ID dikenal, dan rotasi menunjuk tim yang ada', () => {
       for (const id of r.actors.flat()) expect(people).toContain(id)
     }
   }
+})
+
+test('semua senjata dan set artefak punya alamat gambar', () => {
+  const { weapons, artifacts } = GearSchema.parse(gear)
+  expect(weapons.length).toBeGreaterThanOrEqual(257)
+  expect([...weapons, ...artifacts].filter(g => !g.icon).map(g => g.id)).toEqual([])
 })

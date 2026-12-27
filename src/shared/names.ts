@@ -1,4 +1,4 @@
-import type { Character } from '../src/shared/schema'
+import type { Character } from './schema'
 
 /** Nama panggilan yang tidak bisa ditebak dari nama resminya. */
 const ALIASES: Record<string, string> = {

@@ -8,7 +8,8 @@ import { buildTeams, type Team } from './substitute'
 
 export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string }
 export type Result = {
-  slots: { label: string; team: RankedTeam | null }[]
+  /** `boss` adalah urutan bos di data musim SO; null di mode lain. */
+  slots: { boss: number | null; team: RankedTeam | null }[]
   alternatives: RankedTeam[]
   nearlyComplete: AlmostTeam[]
   seasonStale: boolean
@@ -34,10 +35,10 @@ const MAX_NEARLY_COMPLETE = 5
 const AUTO_CANDIDATES = 12
 const GOOD_SUSTAIN = 2
 
-function slotLabels(mode: Mode, data: GameData): string[] {
-  if (mode === 'so') return data.season.so.bosses.map(b => b.name)
-  if (mode === 'exploration') return ['Tim utama']
-  return Array.from({ length: mode === 'sa' ? 2 : 4 }, (_, i) => `Tim ${i + 1}`)
+/** Satu slot untuk setiap tim yang dicari, dengan bosnya untuk SO. */
+function slotBosses(mode: Mode): (number | null)[] {
+  if (mode === 'so') return [0, 1, 2]
+  return Array<null>({ sa: 2, it: 4, exploration: 1 }[mode]).fill(null)
 }
 
 /** Tim exploration yang disusun sendiri dari karakter paling nyaman untuk jelajah. */
@@ -120,13 +121,13 @@ export function createEngine(data: GameData): Engine {
     const traits = teams(req).map(createTraits(starred, data, req.today))
     const rank = (boss: number, top?: number) => rankPool(traits, team => context.fit(team, boss), top)
 
-    const labels = slotLabels(req.mode, data)
+    const bosses = slotBosses(req.mode)
     const isBoss = req.mode === 'so'
     const firstPool = rank(0)
-    let chosen = chooseSet(labels.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
+    let chosen = chooseSet(bosses.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
     if (chosen.includes(null) && firstPool.length > 0) {
       const everything = rank(0, Infinity)
-      const pools = labels.map((_, i) => (isBoss && i > 0 ? rank(i, Infinity) : everything))
+      const pools = bosses.map((_, i) => (isBoss && i > 0 ? rank(i, Infinity) : everything))
       chosen = findFullerSet(pools, chosen) ?? chosen
     }
     if (!isBoss) chosen.sort((a, b) => (a && b ? compareTeams(a, b) : Number(!a) - Number(!b)))
@@ -139,7 +140,7 @@ export function createEngine(data: GameData): Engine {
     }
 
     return {
-      slots: labels.map((label, i) => ({ label, team: chosen[i]! })),
+      slots: bosses.map((boss, i) => ({ boss, team: chosen[i]! })),
       alternatives,
       nearlyComplete: shown.length > 0 ? [] : nearlyComplete(owned, starred, req),
       seasonStale: context.stale,

@@ -95,7 +95,11 @@ export const SeasonSchema = z.object({
 })
 export type Season = z.infer<typeof SeasonSchema>
 
-const GearIdSchema = z.object({ id: z.string(), name: z.string() })
+const GearIdSchema = z.object({
+  id: z.string(), name: z.string(),
+  /** Alamatnya disusun dari nama file game, jadi item terbaru bisa belum punya gambar di sana. */
+  icon: z.url({ protocol: /^https$/ }).optional(),
+})
 export const GearSchema = z.object({
   weapons: z.array(GearIdSchema.extend({ rarity: z.number().int().min(1).max(5) })),
   artifacts: z.array(GearIdSchema),

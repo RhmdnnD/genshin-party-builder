@@ -1,5 +1,5 @@
 import raw from '../src/data/generated/characters.json'
-import { resolveName } from '../scripts/names'
+import { resolveName } from '../src/shared/names'
 import { CharacterSchema } from '../src/shared/schema'
 
 const characters = CharacterSchema.array().parse(raw)

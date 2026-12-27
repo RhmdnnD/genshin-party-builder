@@ -38,6 +38,8 @@ Web ini menjawab tiga pertanyaan, untuk pemilik proyek dan pemain lain: **[Pemil
 
 ## 2. Pengalaman pengguna
 
+> Tampilan, bahasa, dan penyimpanan akun di bagian ini sudah digantikan oleh [desain tampilan buku](2026-12-27-tampilan-buku-design.md).
+
 Satu layar: roster di kiri, hasil di kanan. **[Pemilik]** Di HP, roster menjadi panel lipat di atas hasil. **[Usulan]**
 
 ```

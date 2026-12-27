@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { AbyssDataSchema, type AbyssData, type Character } from '../src/shared/schema'
-import { resolveName } from './names'
+import { resolveName } from '../src/shared/names'
 
 const RowSchema = z.object({ ename: z.string(), use_rate: z.number() })
 const ResponseSchema = z.object({

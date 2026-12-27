@@ -5,7 +5,7 @@ import {
 import { parseVersion } from '../src/shared/versions'
 import { resolveSet, resolveWeapon } from './gear-names'
 import { readGuide, slugOf, type ParseIssue } from './kqm-parse'
-import { resolveName } from './names'
+import { resolveName } from '../src/shared/names'
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim()
 const NOTE_MARK = '\u0001'

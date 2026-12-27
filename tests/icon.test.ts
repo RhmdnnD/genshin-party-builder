@@ -1,4 +1,4 @@
-import { iconUrl } from '../scripts/icon'
+import { gearIcon, iconUrl } from '../scripts/icon'
 
 const SMALL = '?x-oss-process=image/resize,w_128/format,webp'
 
@@ -17,4 +17,12 @@ test('tanpa ikon atau dari alamat lain: tidak ada ikon', () => {
   expect(iconUrl({})).toBeUndefined()
   expect(iconUrl({ hoyowiki_icon: 'https://contoh.com/a.png' })).toBeUndefined()
   expect(iconUrl({ hoyowiki_icon: 'http://act-webstatic.hoyoverse.com/a.png' })).toBeUndefined()
+})
+
+test('gambar senjata dan artefak', () => {
+  expect(gearIcon('UI_EquipIcon_Pole_Homa')).toBe(
+    'https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Homa.png?x-oss-process=image/resize,w_128/format,webp')
+  expect(gearIcon(undefined)).toBeUndefined()
+  expect(gearIcon('../rahasia')).toBeUndefined()
+  expect(gearIcon('ikon?x=1')).toBeUndefined()
 })
