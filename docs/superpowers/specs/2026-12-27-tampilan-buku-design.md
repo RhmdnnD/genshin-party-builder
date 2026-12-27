@@ -1,7 +1,7 @@
 # Desain: Tampilan buku, dua bahasa, dan beberapa akun
 
 Tanggal: 27 Desember 2026
-Status: menunggu persetujuan pemilik
+Status: disetujui 27 Desember 2026
 
 Melengkapi [desain utama](2026-12-26-genshin-party-builder-design.md). Aturan pemilihan tim, saran gacha, dan data di dokumen itu tetap berlaku. Dokumen ini menggantikan bagian 2 tentang susunan layar dan bahasa antarmuka.
 
