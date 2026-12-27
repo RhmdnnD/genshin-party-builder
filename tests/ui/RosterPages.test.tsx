@@ -41,7 +41,7 @@ test('131 karakter dibagi ke empat halaman, yang dimiliki di depan', async () =>
   expect(next()).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('urut dari rilis terbaru, bintang 5 dulu di versi yang sama', async () => {
+test('semua bintang 5 dulu, lalu bintang 4, masing-masing dari rilis terbaru', async () => {
   await roster([])
   const all = names()
   for (let i = 0; i < 3; i++) {
@@ -54,7 +54,7 @@ test('urut dari rilis terbaru, bintang 5 dulu di versi yang sama', async () => {
     const a = list[i - 1]
     if (!a) continue
     const newer = patchIndex(a.version) - patchIndex(b.version)
-    expect(newer > 0 || (newer === 0 && a.rarity >= b.rarity), `${a.name} sebelum ${b.name}`).toBe(true)
+    expect(a.rarity > b.rarity || (a.rarity === b.rarity && newer >= 0), `${a.name} sebelum ${b.name}`).toBe(true)
   }
   expect(all.indexOf('Odette')).toBeLessThan(all.indexOf('Skirk'))
   expect(all.indexOf('Skirk')).toBeLessThan(all.indexOf('Dahlia'))
