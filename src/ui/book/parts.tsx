@@ -36,9 +36,11 @@ export function Picture({ src, fallback }: { src?: string; fallback: string }) {
 type ItemProps = {
   character: Character
   starred?: boolean
+  /** Belum dimiliki. */
+  missing?: boolean
   button?: { role?: 'checkbox'; on: boolean; onClick(): void }
 }
-export function Item({ character, starred, button }: ItemProps) {
+export function Item({ character, starred, missing, button }: ItemProps) {
   const { name, element, rarity, icon } = character
   const body = (
     <>
@@ -48,7 +50,7 @@ export function Item({ character, starred, button }: ItemProps) {
       {starred && <span className="str" aria-hidden="true">★</span>}
     </>
   )
-  if (!button) return <span className="item" data-rarity={rarity} title={name}>{body}<span className="sr">{name}, {element}</span></span>
+  if (!button) return <span className="item" data-rarity={rarity} data-missing={missing || undefined} title={name}>{body}<span className="sr">{name}, {element}</span></span>
   const state = button.role === 'checkbox' ? { role: 'checkbox', 'aria-checked': button.on } : { 'aria-pressed': button.on }
   return (
     <button type="button" className="item" data-rarity={rarity} aria-label={name} aria-description={element} title={name} onClick={button.onClick} {...state}>
@@ -57,8 +59,12 @@ export function Item({ character, starred, button }: ItemProps) {
   )
 }
 
-export const Items = ({ characters, starred }: { characters: Character[]; starred?: Set<string> }) =>
-  <span className="items">{characters.map(c => <Item key={c.id} character={c} starred={starred?.has(c.id)} />)}</span>
+type ItemsProps = { characters: Character[]; starred?: Set<string>; missing?: string }
+export const Items = ({ characters, starred, missing }: ItemsProps) => (
+  <span className="items">
+    {characters.map(c => <Item key={c.id} character={c} starred={starred?.has(c.id)} missing={c.id === missing} />)}
+  </span>
+)
 
 export function GearItem({ name, icon, rarity, band }: { name: string; icon?: string; rarity: number; band: string }) {
   const { t } = useLang()

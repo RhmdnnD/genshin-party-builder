@@ -165,6 +165,8 @@ input::placeholder { color: #75664f; }
 .item .el { position: absolute; left: .15rem; top: .15rem; width: 2.1rem; height: 2.1rem; padding: .12rem; border-radius: 50%; background: #2a3144e6; }
 .str { position: absolute; right: .3rem; top: 0; color: #ffdc68; font-size: 1.6rem; text-shadow: 0 0 .3rem #000; }
 .item[aria-pressed=true], .item[aria-checked=true] { outline: .3rem solid #7fb238; outline-offset: .1rem; }
+.item[data-missing] { outline: .25rem dashed #9a3b2c; outline-offset: .1rem; }
+.item[data-missing] .ph { filter: grayscale(.8); opacity: .65; }
 .items { position: relative; display: flex; gap: .55rem; }
 .left .items { flex-wrap: wrap; justify-content: center; gap: .9rem; }
 .left .items .item, .four .item { width: 7.7rem; height: 7.7rem; }
