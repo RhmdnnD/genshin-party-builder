@@ -123,7 +123,7 @@ h2:focus-visible { outline: 0 !important; box-shadow: none !important; }
 .name { font-size: 2.1rem; font-weight: 700; line-height: 1.1; color: #6f4d28; }
 .medal { position: relative; width: 18rem; height: 14rem; margin-top: .6rem; display: grid; place-items: center; }
 .medal svg { position: absolute; width: 15.5rem; }
-.medal span { position: relative; display: grid; place-items: center; width: 9.4rem; height: 9.4rem; padding: .4rem; border-radius: 50%; background: #f8f4ea; border: .35rem solid #dfd6c8; box-shadow: 0 0 0 .15rem #c9bca8, inset 0 0 1rem #d8ccb6; font-size: 2.4rem; color: #4d4b4a; }
+.medal > span { position: relative; display: grid; place-items: center; width: 9.4rem; height: 9.4rem; padding: .4rem; border-radius: 50%; background: #f8f4ea; border: .35rem solid #dfd6c8; box-shadow: 0 0 0 .15rem #c9bca8, inset 0 0 1rem #d8ccb6; font-size: 2.4rem; color: #4d4b4a; }
 .medal small { font-size: 1.6rem; line-height: 1.05; }
 .seg { display: flex; gap: .45rem; margin: .5rem 0 1.3rem; }
 .seg i { width: 1.95rem; height: 1.2rem; background: #d9d0c1; }
