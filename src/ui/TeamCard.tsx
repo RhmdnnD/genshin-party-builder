@@ -6,6 +6,7 @@ import type { Substitution } from '../engine/substitute'
 import { patchIndex } from '../shared/versions'
 import { formatDate, nameOf } from './labels'
 import { Portrait } from './Portrait'
+import { TeamDetails } from './TeamDetails'
 
 const ORIGINS = { kqm: 'Dari KQM', substitute: 'Pengganti', auto: 'Susunan otomatis' }
 const TIERS = { 2: 'cocok', 1: 'cukup', 0: 'kurang' }
@@ -91,6 +92,7 @@ export function TeamCard({ label, hint, team, showFit, starred, data, today }: P
           {showFit && <span>Kecocokan: {TIERS[team.fit.tier]}</span>}
           <GuideLinks sources={team.sources} data={data} today={today} />
         </div>
+        <TeamDetails key={team.members.join()} team={team} data={data} today={today} />
       </>
     )
   }

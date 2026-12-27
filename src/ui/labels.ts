@@ -16,3 +16,11 @@ export function localToday(now = new Date()): string {
   const two = (n: number) => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`
 }
+
+export const NOT_WRITTEN = 'Tidak ditulis KQM'
+
+/** Singkatan yang dipakai KQM di dalam rotasi. */
+export const NOTATION: [sign: string, meaning: string][] = [
+  ['E', 'Elemental Skill'], ['tE', 'Skill ditekan sebentar'], ['hE', 'Skill ditahan'], ['Q', 'Elemental Burst'],
+  ['N', 'Normal Attack; N2 berarti dua pukulan'], ['C', 'Charged Attack'], ['P', 'Plunging Attack'], ['D', 'Dash'], ['J', 'Lompat'],
+]
