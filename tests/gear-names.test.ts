@@ -17,6 +17,9 @@ test.each([
   ['4★ “The Catch”', 'the-catch', undefined],
   ['4★ Lion’s Roar', 'lion-s-roar', undefined],
   ['4★ The Widsith4★ The Widsith', 'the-widsith', undefined],
+  ['5 Skyward Spine', 'skyward-spine', undefined],
+  ['4★ Wolf-Fang', 'wolf-fang', undefined],
+  ['4★ Widsith', 'the-widsith', undefined],
   ['3★ Thrilling Tales of Dragon Slayers (TTDS)', 'thrilling-tales-of-dragon-slayers', undefined],
 ])('senjata %s', (text, id, refinement) =>
   expect(resolveWeapon(text, gear)).toEqual(refinement ? { id, refinement } : { id }))
@@ -28,6 +31,8 @@ test('kelompok senjata bukan satu senjata', () => {
 
 test('set artefak', () => {
   expect(resolveSet('4pc Emblem of Severed Fate (ESF)', gear)).toEqual({ label: '4pc Emblem of Severed Fate', ids: ['emblem-of-severed-fate'] })
+  expect(resolveSet('4 Noblesse Oblige (4 NO)', gear)).toEqual({ label: '4pc Noblesse Oblige', ids: ['noblesse-oblige'] })
+  expect(resolveSet('4p Gilded Dreams', gear)).toEqual({ label: '4pc Gilded Dreams', ids: ['gilded-dreams'] })
   expect(resolveSet('2pc EM + 2pc EM', gear)).toEqual({ label: '2pc EM + 2pc EM', ids: [] })
   expect(resolveSet('2pc Mixed Sets2pc Mixed Sets', gear)).toEqual({ label: '2pc Mixed Sets', ids: [] })
   expect(resolveSet('4pc Heart of the Furnace / 4pc Blizzard Strayer', gear))

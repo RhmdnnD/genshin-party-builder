@@ -5,7 +5,7 @@ import { resolveName } from './names'
 
 export type ParseIssue = {
   slug: string
-  kind: 'unknown-name' | 'bad-slot-count' | 'no-teams' | 'not-a-guide' | 'fetch-failed'
+  kind: 'unknown-name' | 'bad-slot-count' | 'no-teams' | 'not-a-guide' | 'fetch-failed' | 'build-unknown'
   detail: string
 }
 

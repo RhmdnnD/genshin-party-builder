@@ -123,3 +123,39 @@ export const RotationSchema = z.object({
   actors: z.array(z.string()),
 })
 export type Rotation = z.infer<typeof RotationSchema>
+
+const group = <T extends z.ZodType>(item: T) => z.array(z.object({ label: LabelSchema.nullable(), items: z.array(item).min(1) }))
+const StatSchema = z.string().min(1).max(MAX_LABEL).nullable()
+export const BuildSchema = z.object({
+  /** null jika panduan hanya punya satu build. */
+  label: LabelSchema.nullable(),
+  sands: StatSchema,
+  goblet: StatSchema,
+  circlet: StatSchema,
+  substats: z.array(z.object({ label: LabelSchema.nullable(), text: z.string().min(1).max(160) })),
+  /** Label kelompok ditulis KQM, misalnya "Freeze / Mono Cryo". */
+  sets: group(SetChoiceSchema),
+  weapons: group(WeaponChoiceSchema),
+  /** false jika KQM menyatakan daftarnya tidak berurutan. */
+  weaponsOrdered: z.boolean(),
+})
+export type Build = z.infer<typeof BuildSchema>
+export type Group<T> = { label: string | null; items: T[] }
+
+export const ErTableSchema = z.object({ label: LabelSchema.nullable(), rows: z.array(z.array(z.string().max(MAX_LABEL))).min(1) })
+export type ErTable = z.infer<typeof ErTableSchema>
+
+/** Setiap bagian menyimpan versinya sendiri, karena bagian yang gagal dibaca memakai data lama. */
+const section = <T extends z.ZodType>(item: T) =>
+  z.object({ version: VersionSchema.nullable(), modified: DateSchema, data: z.array(item) })
+export const GuideDetailsSchema = z.object({
+  slug: z.string(),
+  url: z.url(),
+  ownerId: z.string(),
+  rotations: section(RotationSchema),
+  builds: section(BuildSchema),
+  er: section(ErTableSchema),
+})
+export type GuideDetails = z.infer<typeof GuideDetailsSchema>
+export const KqmDetailsSchema = z.object({ updatedAt: DateSchema, guides: z.array(GuideDetailsSchema) })
+export type KqmDetails = z.infer<typeof KqmDetailsSchema>

@@ -37,7 +37,7 @@ $('h1,h2,h3,h4,h5,h6,p,figcaption,table').each((_, el) => {
   } else if (details && el.tagName === 'p' && /\bsubstats/.test(node.attr('class') ?? '')) {
     parts.push(`<p class="${node.attr('class')!.split(/\s+/).find(c => c.startsWith('substats'))}">${node.html()!.replace(/<(?!br)[^>]*>/g, '')}</p>`)
   } else if (details && el.tagName === 'table' && (/^er req/.test(section) || /sands/i.test(node.find('tr').first().text()))) {
-    const rows = node.find('tr').toArray().map(tr => `<tr>${$(tr).find('td,th').toArray().map(td => `<td>${$(td).text().trim()}</td>`).join('')}</tr>`)
+    const rows = node.find('tr').toArray().map(tr => `<tr>${$(tr).find('td,th').toArray().map(td => `<td>${$(td).html()!.replace(/<(?!br)[^>]*>/g, '').trim()}</td>`).join('')}</tr>`)
     parts.push(`<table><tbody>${rows.join('')}</tbody></table>`)
   } else if (details && /alphabetically|no particular order/i.test(node.text()) && el.tagName !== 'table') {
     parts.push(`<p>${/alphabetically|no particular order/i.exec(node.text())![0]}</p>`)
@@ -50,6 +50,8 @@ $('h1,h2,h3,h4,h5,h6,p,figcaption,table').each((_, el) => {
         const image = $(td).find('img').length > 0
         if (i > 0 && !image) return '<td></td>'
         const names = $(td).find('strong,a').toArray().map(s => `<${s.tagName}>${$(s).text()}</${s.tagName}>`)
+        const text = $(td).text().trim()
+        if (details && i === 0 && names.length === 0 && text.length <= 60) names.push(text)
         return `<td>${image ? '<img>' : ''}${names.join(' ')}</td>`
       })
       return `<tr>${cells.join('')}</tr>`

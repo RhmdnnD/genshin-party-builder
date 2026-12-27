@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
 import raw from '../src/data/generated/characters.json'
-import { parseRotations } from '../scripts/details-parse'
+import gearRaw from '../src/data/generated/gear.json'
+import { parseDetails, parseRotations } from '../scripts/details-parse'
 import { parseGuide } from '../scripts/kqm-parse'
-import { CharacterSchema } from '../src/shared/schema'
+import { CharacterSchema, GearSchema, GuideDetailsSchema } from '../src/shared/schema'
 
 const characters = CharacterSchema.array().parse(raw)
+const gear = GearSchema.parse(gearRaw)
 const urlOf = (slug: string) => `https://keqingmains.com/q/${slug}-quickguide/`
 const fixture = (slug: string) => readFileSync(`tests/fixtures/kqm-details/${slug}.html`, 'utf8')
 const rotationsOf = (slug: string, html = fixture(slug)) => parseRotations(html, urlOf(slug), characters)
@@ -62,4 +64,134 @@ describe('rotasi', () => {
   })
 
   test('panduan tanpa rotasi', () => expect(rotationsOf('hu-tao')).toEqual([]))
+})
+
+describe('build', () => {
+  const detailsOf = (slug: string, html = fixture(slug)) => {
+    const { details } = parseDetails(html, urlOf(slug), characters, gear)
+    return GuideDetailsSchema.parse(details)
+  }
+  const buildsOf = (slug: string, html?: string) => detailsOf(slug, html).builds.data
+
+  test('satu build per bab: Kokomi', () => {
+    const builds = buildsOf('kokomi')
+    expect(builds.map(b => b.label)).toEqual(['On-Field Healer / Enabler', 'Off-Field Support', 'Bloom DPS'])
+    expect(builds[1]!.weapons[0]!.items[0]).toEqual({ id: 'thrilling-tales-of-dragon-slayers' })
+    expect(builds[2]!.sets[0]!.items[0]!.ids).toEqual(['flower-of-paradise-lost'])
+    expect(builds[2]!.sets.flatMap(g => g.items.flatMap(i => i.ids))).not.toContain('ocean-hued-clam')
+  })
+
+  test('beberapa main stat, set dan senjata dipakai bersama: Bennett', () => {
+    const builds = buildsOf('bennett')
+    expect(builds.map(b => b.label).slice(0, 2)).toEqual(['Healing Support', 'Invested Support or DPS'])
+    expect(builds[0]).toMatchObject({ sands: 'ER / HP%', goblet: 'HP%' })
+    expect(builds[1]).toMatchObject({ sands: 'EM / ATK% / ER', goblet: 'Pyro DMG Bonus' })
+    expect(builds[0]!.sets.length).toBeGreaterThan(0)
+    expect(builds[0]!.sets).toEqual(builds[1]!.sets)
+  })
+
+  test('Xiangling', () => {
+    const { builds, er, version } = { ...detailsOf('xiangling'), builds: buildsOf('xiangling'), version: detailsOf('xiangling').builds.version }
+    expect(builds).toHaveLength(1)
+    expect(builds[0]).toMatchObject({
+      label: null, sands: 'ER% or EM or ATK%', goblet: 'Pyro DMG Bonus', circlet: 'CRIT Rate or CRIT DMG',
+      substats: [{ label: null, text: 'ER% (until requirement) > CRIT > ATK% (= EM)' }], weaponsOrdered: true,
+    })
+    expect(builds[0]!.sets).toHaveLength(1)
+    expect(builds[0]!.sets[0]!.items[0]).toEqual({ label: '4pc Emblem of Severed Fate', ids: ['emblem-of-severed-fate'] })
+    expect(builds[0]!.sets[0]!.items).toHaveLength(3)
+    expect(builds[0]!.weapons[0]!.items).toHaveLength(5)
+    expect(builds[0]!.weapons[0]!.items).toContainEqual({ id: 'the-catch', refinement: 'R5' })
+    expect(er.data[0]!.rows.length).toBeGreaterThan(2)
+    expect(version).toBe('4.5')
+  })
+
+  test('baris judul tabel dan substat bernomor: Hu Tao', () => {
+    const [build] = buildsOf('hu-tao')
+    expect(build!.weapons[0]!.items[0]).toEqual({ id: 'staff-of-homa' })
+    expect(build!.substats[0]!.text).toMatch(/^EM to ~100 > CRIT > EM to 200-300 > HP%/)
+  })
+
+  test('prioritas talent bukan substat: Raiden', () => {
+    const builds = buildsOf('raiden')
+    expect(builds.map(b => b.label)).toEqual(['On-Field DPS', 'Hyperbloom / Overloaded Trigger'])
+    expect(builds[1]).toMatchObject({ sands: 'Elemental Mastery', goblet: 'Elemental Mastery', circlet: 'Elemental Mastery', substats: [{ text: 'EM' }] })
+    expect(JSON.stringify(builds)).not.toContain('Talent')
+  })
+
+  test('daftar senjata menurut abjad: Tartaglia', () => {
+    const [build] = buildsOf('tartaglia')
+    expect(build!.weaponsOrdered).toBe(false)
+    expect(build!.weapons.length).toBeGreaterThan(0)
+  })
+
+  test('kelompok senjata tetap memakai label KQM: Ganyu', () => {
+    const [build] = buildsOf('ganyu')
+    expect(build!.weapons.map(g => g.label)).toEqual(['Freeze / Mono Cryo', 'Melt', 'Off-Field'])
+    expect(build!.substats.map(s => s.label)).toEqual(['Freeze / Support', 'Melt'])
+  })
+
+  test('kelompok set: Mavuika', () =>
+    expect(buildsOf('mavuika')[0]!.sets.map(g => g.label)).toEqual(['On-Field', 'Off-Field']))
+
+  test('tanpa baris tim, build tetap terbaca: Lisa', () => {
+    const details = detailsOf('lisa')
+    expect(details.rotations.data).toEqual([])
+    expect(details.builds.data.map(b => b.label)).toEqual(['On-Field Electro DPS', 'Off-Field Electro DPS / Support'])
+  })
+
+  const table = (...cells: string[]) => `<table>${cells.map(c => `<tr><td><strong>${c}</strong></td><td>x</td></tr>`).join('')}</table>`
+  const stats = '<h2>Artifact Stats</h2><table><tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>ATK%</td><td>ATK%</td><td>CRIT</td></tr></table>'
+
+  const statPage = (rows: string, after = '') => page(`<h2>Artifact Stats</h2><table>${rows}</table>${after}`)
+
+  test('pilihan main stat di baris terpisah tidak menempel', () => {
+    const [build] = buildsOf('sara', statPage('<tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>ER%<br>ATK%</td><td><p>Electro DMG%</p><p>ATK%</p></td><td>CRIT Rate<br>CRIT DMG</td></tr>',
+      '<p><strong>Substats</strong><br>ER% (until requirement) &gt; ATK%</p>'))
+    expect(build).toMatchObject({ sands: 'ER% / ATK%', goblet: 'Electro DMG% / ATK%', circlet: 'CRIT Rate / CRIT DMG', substats: [{ label: null, text: 'ER% (until requirement) > ATK%' }] })
+  })
+
+  test('satu baris per gaya main menjadi build sendiri', () => {
+    const builds = buildsOf('hu-tao', statPage(
+      '<tr><td>Mainstats</td><td>Sands</td><td>Goblet</td><td>Circlet*</td></tr><tr><td>Quicken</td><td>ER</td><td>ATK</td><td>CRIT</td></tr><tr><td>Bloom</td><td>EM</td><td>EM</td><td>EM</td></tr>',
+      '<h3>Substat Priority</h3><p>ER &gt; EM<sup>1</sup> &gt; CRIT</p>'))
+    expect(builds.map(b => [b.label, b.sands])).toEqual([['Quicken', 'ER'], ['Bloom', 'EM']])
+    expect(builds.map(b => b.substats)).toEqual([[{ label: null, text: 'ER > EM > CRIT' }], [{ label: null, text: 'ER > EM > CRIT' }]])
+  })
+
+  test('baris kedua tanpa nama adalah pilihan lain', () => {
+    const [build] = buildsOf('hu-tao', statPage('<tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>EM</td><td>EM</td><td>EM</td></tr><tr><td>HP%</td><td>EM</td><td>HP%</td></tr>'))
+    expect(build).toMatchObject({ sands: 'EM or HP%', goblet: 'EM' })
+  })
+
+  test('judul yang menyebut level talent tetap bagian stats', () => {
+    const builds = buildsOf('hu-tao', statPage('', `<h4>C0–C5 and Burst Talent Level 9</h4><table><tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>ATK%</td><td>Geo</td><td>CRIT</td></tr></table>
+      <p class="substats">Stat Priority: ATK% &gt; CRIT</p><h4>C6 or Burst Talent Level 10+</h4><table><tr><td>Sands</td><td>Goblet</td><td>Circlet</td></tr><tr><td>DEF%</td><td>Geo</td><td>CRIT</td></tr></table>`))
+    expect(builds.map(b => b.label)).toEqual(['C0–C5 and Burst Talent Level 9', 'C6 or Burst Talent Level 10+'])
+    expect(builds[0]!.substats).toHaveLength(1)
+  })
+
+  test('kelompok umum bukan nama yang tidak dikenal', () => {
+    const { issues } = parseDetails(page(`${stats}<h2>Weapons</h2>${table('Other 5★ CRIT Swords', 'ER% Bows', '5★ Tombak Baru')}`), urlOf('hu-tao'), characters, gear)
+    expect(issues.find(i => i.kind === 'build-unknown')!.detail).toBe('5★ Tombak Baru')
+  })
+
+  test('selalu ada pilihan 4★ ke bawah jika KQM menulisnya', () => {
+    const five = ['Staff of Homa', 'Engulfing Lightning', 'Skyward Spine', 'Vortex Vanquisher', 'Calamity Queller', 'Primordial Jade Winged-Spear']
+    const [build] = buildsOf('hu-tao', page(`${stats}<h2>Weapons</h2>${table(...five.map(n => `5★ ${n}`), '4★ Dragon’s Bane')}`))
+    expect(build!.weapons[0]!.items.map(w => w.id)).toEqual(['staff-of-homa', 'engulfing-lightning', 'skyward-spine', 'vortex-vanquisher', 'dragon-s-bane'])
+  })
+
+  test('beberapa senjata dalam satu sel, dan judul tim menutup bagian senjata', () => {
+    const [build] = buildsOf('hu-tao', page(`${stats}<h2>Weapons</h2>${table('5★ Staff of Homa, Skyward Spine')}<h4>Teambuilding</h4>${table('Deathmatch')}`))
+    expect(build!.weapons[0]!.items.map(w => w.id)).toEqual(['staff-of-homa', 'skyward-spine'])
+  })
+
+  test('nama tak dikenal dilaporkan satu baris per panduan, kalimat tidak disimpan', () => {
+    const { details, issues } = parseDetails(
+      page(`${stats}<h2>Weapons</h2>${table('5★ Tombak Baru', '4★ Pedang Baru', 'Staff of Homa')}<h2>ER Requirements</h2>${table('a'.repeat(200))}`),
+      urlOf('hu-tao'), characters, gear)
+    expect(issues.filter(i => i.kind === 'build-unknown')).toEqual([{ slug: 'hu-tao-quickguide', kind: 'build-unknown', detail: '5★ Tombak Baru, 4★ Pedang Baru' }])
+    expect(details!.er.data).toEqual([])
+  })
 })
