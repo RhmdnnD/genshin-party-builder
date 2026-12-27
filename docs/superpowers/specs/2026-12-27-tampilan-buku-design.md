@@ -1,4 +1,4 @@
-# Desain: Tampilan buku dan dua bahasa
+# Desain: Tampilan buku, dua bahasa, dan beberapa akun
 
 Tanggal: 27 Desember 2026
 Status: menunggu persetujuan pemilik
@@ -15,15 +15,17 @@ Tampilan sekarang berantakan: semua bagian bertumpuk di satu halaman, detail tim
 - Web terasa seperti buku Adventurer Handbook di Genshin, hampir 100% mirip. **[Pemilik]**
 - Tidak ada scroll bar yang terlihat. **[Pemilik]**
 - Semua tulisan antarmuka tersedia dalam bahasa Indonesia dan Inggris. **[Pemilik]**
+- Pemain dengan dua akun atau lebih bisa menyimpan semuanya tanpa saling menimpa. **[Pemilik]**
 - Semua informasi di web sekarang tetap bisa ditemukan.
 
 ### Gagal walaupun berfungsi, jika
 - Ada isi yang terpotong tanpa tanda bahwa masih ada lanjutannya.
 - Peringatan penting hilang demi tampilan, misalnya "Rotasi ini untuk tim asli dengan …".
+- Karakter satu akun hilang atau tercampur dengan akun lain.
 - Tulisan terlalu kecil untuk dibaca di laptop 1366×768.
 
 ### Tidak dikerjakan sekarang
-- Impor karakter lewat UID (lihat bagian 8).
+- Impor karakter lewat UID (lihat bagian 9).
 - Mode gelap. Buku hanya punya satu tampilan; mode gelap yang sekarang dihapus. **[Usulan]**
 - Animasi membalik halaman seperti di game. Hanya transisi pudar singkat, dan mati jika pengguna memilih gerakan minimal. **[Usulan]**
 - Terjemahan nama karakter, senjata, artefak, nama tim, langkah rotasi, dan teks lain dari KQM. Semua itu tetap Inggris di kedua bahasa. **[Usulan]**
@@ -61,8 +63,8 @@ Tampilan sekarang berantakan: semua bagian bertumpuk di satu halaman, detail tim
 
 | Tab | Panel kiri | Panel kanan |
 |---|---|---|
-| Empat mode | Jumlah karakter dimiliki, karakter Andalan (★), ringkasan musim | Tim utama dan alternatif, 5 baris per halaman; sesudahnya halaman "Hampir jadi" |
-| Karakter | Jumlah, filter elemen, pencarian, "Hapus data" | Karakter, 8×5 per halaman; klik untuk memiliki, ★ untuk andalan |
+| Empat mode | Nama akun, jumlah karakter dimiliki, karakter Andalan (★), ringkasan musim | Tim utama dan alternatif, 5 baris per halaman; sesudahnya halaman "Hampir jadi" |
+| Karakter | Nama akun, jumlah, filter elemen, pencarian, "Kosongkan karakter" | Karakter, 8×5 per halaman; klik untuk memiliki, ★ untuk andalan |
 | Gacha | Pilihan mode, karena saran berbeda per mode | Halaman "Memperkuat ★", lalu "Membuka tim baru" |
 
 **Ringkasan musim**
@@ -94,7 +96,7 @@ Senjata dan artefak tampil dengan gambarnya. Sekitar seperempat gambar yang dice
 - Tidak ada tim lengkap, tidak ada hasil pencarian, atau tidak ada saran gacha: pesan yang sama seperti sekarang.
 - Detail sedang dimuat atau gagal: pesan di halaman kanan, dengan tombol "Coba lagi".
 - Penyimpanan browser diblokir: peringatan di tab Karakter.
-- "Hapus data" tetap meminta konfirmasi. Pilihan bahasa tidak ikut terhapus.
+- "Kosongkan karakter" menggantikan "Hapus data" dan hanya mengosongkan akun yang sedang dipakai, setelah konfirmasi yang menyebut nama akunnya.
 
 ## 4. Dua bahasa
 
@@ -112,7 +114,27 @@ Senjata dan artefak tampil dengan gambarnya. Sekitar seperempat gambar yang dice
 
 Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor atau nama bos, dan antarmuka yang menulis kalimatnya.
 
-## 5. Latar patch
+## 5. Beberapa akun
+
+Sekarang web hanya punya satu tempat simpan, sehingga pemain dengan dua akun harus menghapus akun pertama untuk mengisi akun kedua. **[Pemilik]** meminta ini dicegah. Rinciannya **[Usulan]**:
+
+- Setiap akun punya nama, karakter, dan ★ sendiri. Mode terakhir dan bahasa berlaku untuk semua akun.
+- Nama akun selalu terlihat di atas panel kiri. Menekannya membuka halaman "Pilih akun": daftar akun dengan jumlah karakter dan beberapa potretnya, serta "Tambah akun". Panel kirinya memuat "Ganti nama" dan "Hapus akun".
+- Akun baru dimulai kosong, hanya dengan Traveler, dan langsung dipakai. Akun lain tidak berubah.
+- Karakter yang sudah tersimpan sekarang otomatis menjadi "Akun 1" (Inggris: "Account 1"). Pengguna tidak perlu melakukan apa pun. Simpanan lama tidak dihapus, sebagai cadangan.
+- Nama maksimal 20 huruf dan tidak boleh kosong atau sama dengan akun lain. UID tidak diminta. Jumlah akun tidak dibatasi; daftar dibagi ke halaman.
+- "Hapus akun" meminta konfirmasi yang menyebut nama dan jumlah karakternya. Akun terakhir tidak bisa dihapus, hanya dikosongkan.
+- Setiap akun disimpan terpisah, jadi satu simpanan yang rusak tidak merusak akun lain. Dua tab browser boleh membuka akun yang berbeda tanpa saling menimpa.
+- Semua tersimpan di browser itu saja. Membersihkan data browser atau berpindah perangkat berarti mengisi ulang, dan halaman "Pilih akun" menjelaskannya dalam satu kalimat.
+- Impor karakter nanti mengisi akun yang sedang dipakai.
+
+| Cara | Kelebihan | Kekurangan |
+|---|---|---|
+| **Beberapa akun di browser (dipilih)** | Tanpa server dan login; cocok dengan cara simpan sekarang | Tidak ikut ke perangkat lain |
+| Simpan dan buka file per akun | Bisa dipindah ke perangkat lain | Pemain harus mengurus file setiap berganti akun |
+| Login dan simpan di server | Sama di semua perangkat | Perlu server dan menyimpan data pemain |
+
+## 6. Latar patch
 
 - Gambar resmi versi 7.3 "The World She Loves", tajam di atas dan makin buram ke bawah. **[Pemilik]**
 - Gambar diganti sendiri setiap patch, satu file. Selama belum diganti, gambar patch sebelumnya tetap dipakai. **[Pemilik]**
@@ -120,7 +142,7 @@ Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor ata
 - Gambar latar dan ikon elemen milik HoYoverse dan tidak termasuk lisensi MIT repo. Hal ini ditulis di README dan di kaki halaman.
 - Jika gambar gagal dimuat, latarnya biru tua polos.
 
-## 6. Huruf, ukuran, dan aksesibilitas [Usulan]
+## 7. Huruf, ukuran, dan aksesibilitas [Usulan]
 
 - Huruf Proza Libre, disimpan di web sendiri, jadi browser pengunjung tidak perlu menghubungi Google.
 - Pada 1366×648 (area halaman di laptop 1366×768), teks isi minimal 12 px dan nama kecil di bawah ikon minimal 10 px.
@@ -128,16 +150,17 @@ Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor ata
 - Status dimiliki, bintang, elemen, dan tab aktif tidak hanya dibedakan lewat warna.
 - Buku, sudut logam, pena, dan latar disembunyikan dari pembaca layar.
 
-## 7. Pemeriksaan
+## 8. Pemeriksaan
 
-- Roster yang sudah tersimpan di browser pengguna tetap terbaca.
+- Roster yang sudah tersimpan di browser pengguna menjadi "Akun 1" dengan karakter dan ★ yang sama.
+- Menambah, mengganti nama, mengosongkan, dan menghapus satu akun tidak mengubah akun lain, termasuk saat dua tab terbuka.
 - Setiap kalimat ada di kedua bahasa, dan tidak ada kalimat Indonesia yang tersisa di tampilan Inggris.
 - Semua isi web lama punya tempat di buku, termasuk rotasi terpanjang (14 langkah), daftar 15 senjata, dan tabel ER.
 - Diperiksa di Chrome pada 1366×648, 1920×950, 768, dan 375 px, dalam dua bahasa: tidak ada scroll bar, tidak ada tulisan terpotong, dan tidak ada error.
 - Hasil dibandingkan dengan contoh yang disetujui.
 - Batas 200 ms setelah klik tetap berlaku.
 
-## 8. Rencana berikutnya: impor karakter
+## 9. Rencana berikutnya: impor karakter
 
 Pemilik ingin karakter bisa diimpor, dengan UID saja atau dari HoYoLAB. **[Pemilik]** Dikerjakan terpisah setelah buku ini selesai, dengan dokumennya sendiri.
 
@@ -158,7 +181,7 @@ Impor harus **menambah** centang, tidak menghapus yang sudah ada. Langkah pertam
 
 Yang disiapkan sekarang hanya tempatnya: panel kiri tab Karakter punya ruang untuk satu tombol impor. Tombol itu tidak ditampilkan sebelum fiturnya ada.
 
-## 9. Diserahkan kepada pembuat
+## 10. Diserahkan kepada pembuat
 
 - Pembagian komponen dan file, cara menggambar buku, serta cara membagi isi ke halaman.
 - Pilihan kata bahasa Inggris, selama istilah gamenya sesuai dengan yang dipakai di game.
