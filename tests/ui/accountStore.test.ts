@@ -71,3 +71,14 @@ test('paling banyak tiga andalan; simpanan lama yang lebih memakai tiga yang per
   localStorage.setItem('party-builder:roster', JSON.stringify({ version: 1, owned: ids, starred: ids, mode: 'sa' }))
   expect(openAccounts(localStorage, 'Akun 1').accounts[0]!.starred).toEqual(ids.slice(0, 3))
 })
+
+test('tim yang dikunci tersimpan per mode, dan isinya yang rusak tidak merusak akun', () => {
+  const pins = { sa: [{ boss: null, members: ['a', 'b', 'c', 'd'] }], so: [{ boss: 'Bos', members: ['a', 'b', 'c', 'd'] }] }
+  const save = (value: unknown) => localStorage.setItem(`${ACCOUNT_PREFIX}a`, JSON.stringify({ version: 1, name: 'A', created: 1, owned: ['x'], starred: [], pins: value }))
+  save(pins)
+  expect(loadAccounts(localStorage)[0]!.pins).toEqual(pins)
+  for (const broken of [undefined, 'x', { sa: [{ boss: null, members: ['a'] }] }, { lain: [] }]) {
+    save(broken)
+    expect(loadAccounts(localStorage)[0]).toMatchObject({ owned: ['x'], pins: {} })
+  }
+})

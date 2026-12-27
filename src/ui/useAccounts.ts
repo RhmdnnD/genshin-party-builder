@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Pin } from '../engine/recommend'
 import type { Mode } from '../shared/schema'
 import { ACCOUNT_PREFIX, loadAccounts, MAX_STARS, newAccount, openAccounts, saveAccount, saveLast, type Account, type Opened } from './accountStore'
 import { browserStorage, defaultRoster } from './rosterStore'
@@ -58,7 +59,8 @@ export function useAccounts(defaultName: string) {
   const toggleStar = useCallback((id: string) => change(a => (a.starred.includes(id)
     ? { ...a, starred: without(a.starred, id) }
     : a.starred.length >= MAX_STARS ? a : { ...a, owned: withId(a.owned, id), starred: withId(a.starred, id) })), [change])
-  const empty = useCallback(() => change(a => ({ ...a, owned: defaultRoster().owned, starred: [] })), [change])
+  const empty = useCallback(() => change(a => ({ ...a, owned: defaultRoster().owned, starred: [], pins: {} })), [change])
+  const setPins = useCallback((mode: Mode, pins: Pin[]) => change(a => ({ ...a, pins: { ...a.pins, [mode]: pins } })), [change])
   const rename = useCallback((to: string) => change(a => ({ ...a, name: to.trim() })), [change])
 
   const setMode = useCallback((mode: Mode) => go({ ...memory.current, mode }), [go])
@@ -84,7 +86,7 @@ export function useAccounts(defaultName: string) {
   const { accounts, currentId, mode, canSave } = state
   return {
     accounts, current: accounts.find(a => a.id === currentId)!, mode, canSave,
-    toggleOwned, toggleStar, setMode, select, add, rename, empty, remove,
+    toggleOwned, toggleStar, setPins, setMode, select, add, rename, empty, remove,
   }
 }
 export type Accounts = ReturnType<typeof useAccounts>

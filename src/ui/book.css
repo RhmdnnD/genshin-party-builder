@@ -246,7 +246,9 @@ dl[data-wide] dt { flex: none; min-width: 2.6rem; font-weight: 700; }
 dt { font-size: 1.55rem; font-weight: 500; color: #6a5b46; }
 dd { font-size: 1.7rem; }
 .choose { display: flex; align-items: center; gap: 1.4rem; margin-bottom: .8rem; }
-.choose select { width: auto; min-width: 26rem; max-width: 45rem; margin: 0; }
+.choose select { width: auto; min-width: 33rem; max-width: 45rem; margin: 0; }
+.choose .pillbtn { margin: 0; }
+.four ~ .pillbtn { margin-top: .8rem; }
 .choose p { font-size: 1.6rem; font-weight: 500; }
 .er { width: 100%; border-collapse: collapse; background: #faf7f1; font-size: 1.6rem; }
 .er :is(th, td) { padding: .7rem .9rem .5rem; border: .13rem solid #d8ccb9; text-align: left; overflow-wrap: anywhere; }

@@ -6,10 +6,14 @@ import { coreOf, findAlmostTeams, type AlmostTeam } from './missing'
 import { chooseSet, compareTeams, createTraits, createRanker, findFullerSet, rankPool, type RankedTeam } from './rank'
 import { buildTeams, type Team } from './substitute'
 
-export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string }
+/** Tim yang dikunci pemain. `boss` adalah nama bos untuk SO, supaya tidak terbawa ke musim berikutnya; null di mode lain. */
+export type Pin = { boss: string | null; members: string[] }
+export type Request = { owned: string[]; starred: string[]; mode: Mode; today: string; pins?: Pin[] }
 export type Result = {
   /** `boss` adalah urutan bos di data musim SO; null di mode lain. */
-  slots: { boss: number | null; team: RankedTeam | null }[]
+  slots: { boss: number | null; team: RankedTeam | null; pinned: boolean }[]
+  /** Kuncian yang tidak bisa dipakai, misalnya karena anggotanya tidak dicentang lagi. */
+  unusedPins: Pin[]
   alternatives: RankedTeam[]
   nearlyComplete: AlmostTeam[]
   seasonStale: boolean
@@ -28,6 +32,8 @@ export type Engine = {
    */
   ranker(req: Request): (team: Team, floor?: number) => RankedTeam | null
   recommend(req: Request): Result
+  /** Semua tim yang memuat `id`, terbaik lebih dulu. `boss` hanya untuk SO. */
+  options(req: Request, id: string, boss: number | null): RankedTeam[]
 }
 
 const ALTERNATIVES: Record<Mode, number> = { sa: 3, so: 0, it: 0, exploration: 2 }
@@ -119,28 +125,52 @@ export function createEngine(data: GameData): Engine {
     const context = fit(req)
 
     const traits = teams(req).map(createTraits(starred, data, req.today))
-    const rank = (boss: number, top?: number) => rankPool(traits, team => context.fit(team, boss), top)
-
     const bosses = slotBosses(req.mode)
     const isBoss = req.mode === 'so'
-    const firstPool = rank(0)
-    let chosen = chooseSet(bosses.map((_, i) => (isBoss && i > 0 ? rank(i) : firstPool)))
-    if (chosen.includes(null) && firstPool.length > 0) {
-      const everything = rank(0, Infinity)
-      const pools = bosses.map((_, i) => (isBoss && i > 0 ? rank(i, Infinity) : everything))
-      chosen = findFullerSet(pools, chosen) ?? chosen
+
+    const chosen: (RankedTeam | null)[] = bosses.map(() => null)
+    const pinned = new Set<RankedTeam | null>()
+    const taken = new Set<string>()
+    const unusedPins: Pin[] = []
+    for (const pin of req.pins ?? []) {
+      const at = isBoss ? data.season.so.bosses.findIndex(b => b.name === pin.boss) : chosen.indexOf(null)
+      const match = traits.filter(({ team }) => pin.members.every(id => team.members.includes(id)) && !team.members.some(id => taken.has(personOf(id))))
+      const [team] = chosen[at] === null ? rankPool(match, t => context.fit(t, isBoss ? at : 0)) : []
+      if (!team) {
+        unusedPins.push(pin)
+        continue
+      }
+      chosen[at] = team
+      pinned.add(team)
+      team.members.forEach(id => taken.add(personOf(id)))
     }
+
+    const free = taken.size > 0 ? traits.filter(({ team }) => !team.members.some(id => taken.has(personOf(id)))) : traits
+    const rank = (boss: number, top?: number) => rankPool(free, team => context.fit(team, boss), top)
+    const open = bosses.flatMap((_, i) => (chosen[i] ? [] : [i]))
+    const pools = (top?: number) => {
+      const first = isBoss ? null : rank(0, top)
+      return open.map(i => first ?? rank(i, top))
+    }
+    const choices = open.length > 0 ? pools() : []
+    let rest = chooseSet(choices)
+    if (rest.includes(null) && choices.some(pool => pool.length > 0)) rest = findFullerSet(pools(Infinity), rest) ?? rest
+    open.forEach((slot, i) => { chosen[slot] = rest[i]! })
     if (!isBoss) chosen.sort((a, b) => (a && b ? compareTeams(a, b) : Number(!a) - Number(!b)))
 
     const shown = chosen.filter(t => t !== null)
     const alternatives: RankedTeam[] = []
-    for (const team of firstPool) {
+    // Alternatif boleh memakai karakter dari tim yang dikunci.
+    const candidates = ALTERNATIVES[req.mode] === 0 ? []
+      : pinned.size > 0 ? rankPool(traits, team => context.fit(team, 0)) : choices[0]!
+    for (const team of candidates) {
       if (alternatives.length >= ALTERNATIVES[req.mode]) break
       if ([...shown, ...alternatives].every(t => shared(t, team) <= 2)) alternatives.push(team)
     }
 
     return {
-      slots: bosses.map((boss, i) => ({ boss, team: chosen[i]! })),
+      slots: bosses.map((boss, i) => ({ boss, team: chosen[i]!, pinned: pinned.has(chosen[i]!) })),
+      unusedPins,
       alternatives,
       nearlyComplete: shown.length > 0 ? [] : nearlyComplete(owned, starred, req),
       seasonStale: context.stale,
@@ -165,5 +195,11 @@ export function createEngine(data: GameData): Engine {
       .map(({ almost }) => almost)
   }
 
-  return { data, book, usable, teams, ranker, recommend }
+  function options(req: Request, id: string, boss: number | null): RankedTeam[] {
+    const context = fit(req)
+    const traits = teams(req).filter(team => team.members.includes(id)).map(createTraits(usableStars(req, usable(req)), data, req.today))
+    return rankPool(traits, team => context.fit(team, boss ?? 0), Infinity)
+  }
+
+  return { data, book, usable, teams, ranker, recommend, options }
 }

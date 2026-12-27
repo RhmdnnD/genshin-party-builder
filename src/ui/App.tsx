@@ -12,8 +12,9 @@ import { useAccountPages } from './pages/AccountPages'
 import { useGachaPages } from './pages/GachaPages'
 import { useRosterPages } from './pages/RosterPages'
 import { useTeamListPages } from './pages/TeamListPages'
-import { useTeamPages } from './pages/TeamPages'
-import { findTeam, labelOf } from './pages/teams'
+import { outcomeOf, withoutPin } from './pages/choices'
+import { useTeamPages, type Choice } from './pages/TeamPages'
+import { faceOf, findTeam, labelOf } from './pages/teams'
 import { countPeople } from './people'
 import { useAccounts } from './useAccounts'
 import { useResults } from './useResults'
@@ -33,8 +34,9 @@ function Pages({ data, today }: { data: GameData; today: string }) {
     if (mode !== accounts.mode) setMode(mode)
   }, [mode, accounts.mode, setMode])
   // Centang langsung terlihat; hasil menyusul supaya klik beruntun tetap ringan di HP.
-  const { owned, starred } = useDeferredValue(current)
-  const req = useMemo((): Request => ({ owned, starred, mode, today }), [owned, starred, mode, today])
+  const { owned, starred, pins: allPins } = useDeferredValue(current)
+  const pins = allPins[mode]
+  const req = useMemo((): Request => ({ owned, starred, mode, today, pins }), [owned, starred, mode, today, pins])
   const engine = useMemo(() => createEngine(data), [data])
   const { result, advice } = useResults(engine, req, nav.accounts || nav.tab === 'roster' ? null : nav.tab === 'gacha' ? 'gacha' : 'teams')
   const stars = useMemo(() => new Set(starred), [starred])
@@ -43,9 +45,17 @@ function Pages({ data, today }: { data: GameData; today: string }) {
   const rosterPages = useRosterPages({ data, accounts, nav })
   const listPages = useTeamListPages({ engine, req, result, accounts, nav })
   const found = nav.team === null || !result ? null : findTeam(result, nav.team)
+  const options = useMemo(() => (found ? engine.options(req, faceOf(found.team, stars), found.boss) : []), [engine, req, stars, found?.team])
+  const choice: Choice | null = found && result && {
+    options, inUse: found.label.kind === 'main', pinned: result.slots.some(s => s.pinned && s.team === found.team),
+    outcome: team => outcomeOf(result, found, team, data),
+    slotLabel: slot => labelOf({ boss: result.slots[slot]!.boss, label: { kind: 'main', n: slot + 1 } }, mode, data, t),
+    use: team => { accounts.setPins(mode, outcomeOf(result, found, team, data).pins); nav.back() },
+    release: () => { accounts.setPins(mode, withoutPin(current.pins[mode] ?? [], found.team.members)); nav.back() },
+  }
   const teamPages = useTeamPages({
     team: found?.team ?? null, label: found ? labelOf(found, mode, data, t) : '', showFit: !result?.seasonStale,
-    data, today, starred: stars, nav,
+    data, today, starred: stars, nav, choice,
   })
   const usable = engine.usable(req)
   const gachaPages = useGachaPages({

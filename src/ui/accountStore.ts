@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Pin } from '../engine/recommend'
 import { ModeSchema, type Mode } from '../shared/schema'
 import { defaultRoster, isWritable, loadRoster, STORAGE_KEY } from './rosterStore'
 
@@ -10,8 +11,11 @@ export const MAX_STARS = 3
 /** ID tetap, supaya dua tab yang memindahkan simpanan lama bersamaan membuat akun yang sama. */
 const FIRST_ID = 'pertama'
 
+const PinSchema: z.ZodType<Pin> = z.object({ boss: z.string().nullable(), members: z.array(z.string()).length(4) })
 const SavedAccountSchema = z.object({
   version: z.literal(1), name: z.string(), created: z.number(), owned: z.array(z.string()), starred: z.array(z.string()),
+  /** Tim yang dikunci pemain di setiap mode. Isinya yang rusak dilepas, supaya karakternya tetap terbaca. */
+  pins: z.partialRecord(ModeSchema, z.array(PinSchema)).default({}).catch({}),
 })
 export type Account = z.infer<typeof SavedAccountSchema> & { id: string }
 const LastSchema = z.object({ account: z.string(), mode: ModeSchema })
@@ -58,13 +62,13 @@ export function saveLast(storage: Storage | null, account: string, mode: Mode): 
 export function newAccount(name: string): Account {
   const created = Date.now()
   const id = `${created.toString(36)}${Math.random().toString(36).slice(2, 8)}`
-  return { version: 1, id, name, created, owned: defaultRoster().owned, starred: [] }
+  return { version: 1, id, name, created, owned: defaultRoster().owned, starred: [], pins: {} }
 }
 
 /** Tidak pernah melempar, dan selalu menghasilkan minimal satu akun. */
 export function openAccounts(storage: Storage | null, defaultName: string): Opened {
   const legacy = loadRoster(storage)
-  const first: Account = { version: 1, id: FIRST_ID, name: defaultName, created: 0, owned: legacy.owned, starred: legacy.starred.slice(0, MAX_STARS) }
+  const first: Account = { version: 1, id: FIRST_ID, name: defaultName, created: 0, owned: legacy.owned, starred: legacy.starred.slice(0, MAX_STARS), pins: {} }
   try {
     if (!storage) throw new Error('tanpa penyimpanan')
     const hasOld = storage.getItem(STORAGE_KEY) !== null

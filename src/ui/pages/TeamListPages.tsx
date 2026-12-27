@@ -8,11 +8,12 @@ import type { Boss } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
 import { Divider, ElementIcon, Items, Notice, Row } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
-import { nameOf } from '../labels'
+import { nameOf, namesOf } from '../labels'
 import { countPeople } from '../people'
 import type { Accounts } from '../useAccounts'
 import { AccountButton, OwnedSummary } from './AccountButton'
-import { charactersOf, GuideLink, keyOf, labelOf, newestFirst, titleOf, type FoundTeam } from './teams'
+import { withoutPin } from './choices'
+import { charactersOf, faceOf, GuideLink, keyOf, labelOf, newestFirst, titleOf, type FoundTeam } from './teams'
 
 const PER_PAGE = 5
 const MIN_ROSTER = 4
@@ -46,8 +47,8 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
       </>
     )
   }
-  const face = (team: RankedTeam) => data.characters.get(team.members.find(id => starred.has(id)) ?? team.mainId) ?? null
-  const row = ({ team, ...slot }: Omit<FoundTeam, 'team'> & { team: RankedTeam | null }) => {
+  const face = (team: RankedTeam) => data.characters.get(faceOf(team, starred)) ?? null
+  const row = ({ team, pinned, ...slot }: Omit<FoundTeam, 'team'> & { team: RankedTeam | null; pinned?: boolean }) => {
     const pill = labelOf(slot, mode, data, t)
     const hint = slot.boss !== null && !result.seasonStale ? bossHint(data.season.so.bosses[slot.boss]!, t) : ''
     if (!team) return <Row key={pill} character={null} title={t.teams.emptySlot} pill={pill} note={hint} />
@@ -55,7 +56,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
       <Row
         key={pill} character={face(team)} title={titleOf(team, data, t)} pill={pill} note={hint}
         items={<Items characters={charactersOf(team.members, data)} starred={starred} />}
-        end={status(team)} onClick={() => nav.openTeam(keyOf(team))}
+        end={pinned ? <>{t.choice.yours}<small>{status(team)}</small></> : status(team)} onClick={() => nav.openTeam(keyOf(team))}
       />
     )
   }
@@ -65,7 +66,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
   const nearly = result.nearlyComplete
   const listPages: ReactNode[] = hasTeam
     ? chunk([
-      ...result.slots.map(({ team, boss }, i) => row({ team, boss, label: { kind: 'main', n: i + 1 } })),
+      ...result.slots.map(({ team, boss, pinned }, i) => row({ team, boss, pinned, label: { kind: 'main', n: i + 1 } })),
       ...result.alternatives.map((team, i) => row({ team, boss: null, label: { kind: 'alternative', n: i + 1 } })),
     ], PER_PAGE).map(rows => <ul className="rows">{rows}</ul>)
     : [
@@ -91,7 +92,21 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
       <Divider>{t.teams.favorites}</Divider>
       {favorites.length > 0 ? <Items characters={favorites} /> : <p className="quiet">{t.teams.noFavorites}</p>}
       <div className="foot">
-        {mode === 'sa' && <p>{t.season.abyss}</p>}
+        {result.unusedPins.length > 0 && (
+          <>
+            {result.unusedPins.map(({ members }) => {
+              const missing = members.filter(id => !req.owned.includes(id))
+              return <Notice key={members.join()}>{missing.length > 0 ? t.choice.notOwned(namesOf(missing, data)) : t.choice.unavailable(namesOf(members, data))}</Notice>
+            })}
+            <button
+              type="button" className="pillbtn" data-plain
+              onClick={() => accounts.setPins(mode, result.unusedPins.reduce((pins, p) => withoutPin(pins, p.members), accounts.current.pins[mode] ?? []))}
+            >
+              {t.choice.forget}
+            </button>
+          </>
+        )}
+        {mode === 'sa' && result.unusedPins.length === 0 && <p>{t.season.abyss}</p>}
         {season && seasonState(season, today) === 'upcoming' && <Notice>{t.season.upcoming(formatDate(season.start))}</Notice>}
         {season && result.seasonStale && seasonState(season, today) !== 'upcoming' && <Notice>{t.season.stale}</Notice>}
         {active && mode === 'so' && <p>{t.season.until(formatDate(season.end))}</p>}

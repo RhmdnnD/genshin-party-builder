@@ -19,6 +19,9 @@ export function findTeam(result: Result, key: string | null): FoundTeam | null {
   return n >= 0 ? { team: result.alternatives[n]!, boss: null, label: { kind: 'alternative', n: n + 1 } } : null
 }
 
+/** Karakter yang mewakili tim: andalan pemain, atau karakter utamanya. */
+export const faceOf = (team: PureTeam, starred: Set<string>) => team.members.find(id => starred.has(id)) ?? team.mainId
+
 export function labelOf({ boss, label: { kind, n } }: Omit<FoundTeam, 'team'>, mode: Mode, data: GameData, t: Messages): string {
   if (boss !== null) return data.season.so.bosses[boss]!.name
   if (kind === 'alternative') return t.teams.alternative(n)

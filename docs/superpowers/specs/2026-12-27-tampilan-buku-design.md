@@ -88,6 +88,21 @@ Senjata dan artefak tampil dengan gambarnya. Gambar yang tidak ada di server HoY
 
 Ujung kanan setiap baris rotasi memuat kartu nama karakter dari persahabatan level 10, seperti kartu pemain di Mode Co-Op tetapi bersudut kotak. **[Pemilik]** Traveler tidak punya kartu itu dan memakai lambang elemennya.
 
+### Pilihan lain **[Pemilik]**
+Dua tim yang tampil bersama tidak boleh memakai karakter yang sama, jadi satu karakter bisa jatuh ke tim yang tidak diinginkan pemain. Contohnya Sucrose masuk tim Sandrone, padahal pemain ingin Sucrose di tim Flins. Tiga cara dipertimbangkan:
+
+| Cara | Untung rugi |
+|---|---|
+| **Pilih versi tim (dipilih)** | Rotasi dan build tetap ada karena timnya dikenal alat; pilihannya terbatas pada tim itu |
+| Tukar karakter bebas | Paling bebas, tetapi timnya bisa tanpa panduan |
+| Aturan pasangan | Sekali atur untuk semua mode, tetapi sulit dipahami |
+
+- Tombol "Pilihan lain" di detail tim membuka tim lain yang memuat karakter utamanya, terbaik lebih dulu, maksimal 12, dengan tim yang sedang dibuka di baris pertama. Daftar "Harus ada" menyaringnya menurut satu karakter.
+- Setiap baris menyebut karakter yang diambil dari tim lain. Memilih baris mengunci tim itu, lalu slot sisanya disusun ulang tanpa karakternya. "Lepas pilihan" mengembalikan susunan otomatis.
+- Pilihan disimpan per akun dan per mode; untuk SO juga per bos, sehingga tidak terbawa ke musim berikutnya.
+- Jika anggotanya tidak dicentang lagi atau timnya tidak tersedia, pilihan itu tidak dipakai dan panel kiri memberi tahu alasannya. Pilihan aktif lagi jika karakternya dicentang kembali, kecuali pemain menghapusnya.
+- Saran gacha tidak terpengaruh.
+
 ### Tanpa scroll bar
 - Di layar lebar, buku selalu pas satu layar dan isinya dibagi ke halaman.
 - Jika satu halaman tetap terlalu panjang, misalnya tabel ER besar, bagian itu masih bisa digulir dengan roda mouse, sentuhan, atau keyboard. Scroll bar tidak terlihat, dan tepi yang memudar menandakan masih ada lanjutannya. Isi tidak pernah dipotong.

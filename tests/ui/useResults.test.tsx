@@ -35,3 +35,15 @@ test('hanya bagian yang tampil yang dihitung, dan hasilnya diingat selama karakt
   expect(result.current.result).not.toBe(sa)
   expect(recommend).toHaveBeenCalledTimes(3)
 })
+
+test('mengunci tim menghitung ulang tim, bukan saran gacha', () => {
+  const engine = createEngine(makeData())
+  const { result, rerender } = renderHook(({ r, show }: { r: Request; show: 'teams' | 'gacha' }) => useResults(engine, r, show),
+    { initialProps: { r: req('sa'), show: 'gacha' } as { r: Request; show: 'teams' | 'gacha' } })
+  const { advice } = result.current
+  const pins = [{ boss: null, members: ['keqing', 'fischl', 'kaeya', 'sucrose'] }]
+  rerender({ r: req('sa', { pins }), show: 'teams' })
+  expect(result.current.result!.slots.filter(s => s.pinned)).toHaveLength(1)
+  rerender({ r: req('sa', { pins }), show: 'gacha' })
+  expect(result.current.advice).toBe(advice)
+})

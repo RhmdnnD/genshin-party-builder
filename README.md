@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Setiap tim bisa dibuka untuk melihat rotasi, artefak, senjata, dan stat yang disarankan. Web ini juga menyarankan karakter yang layak digacha.
+Centang karakter yang kamu miliki, beri ★ pada andalanmu, lalu web ini menyusun tim untuk Spiral Abyss, Stygian Onslaught, Imaginarium Theater, dan Exploration. Timnya berasal dari panduan singkat [KQM](https://keqingmains.com/). Setiap tim bisa dibuka untuk melihat rotasi, artefak, senjata, dan stat yang disarankan. Jika karakter jatuh ke tim yang tidak kamu inginkan, buka "Pilihan lain" di tim itu untuk memilih versi lain; tim lainnya disusun ulang. Web ini juga menyarankan karakter yang layak digacha.
 
 Tampilannya meniru buku Adventurer Handbook dan tersedia dalam bahasa Indonesia dan Inggris. Satu browser bisa menyimpan beberapa akun, masing-masing dengan karakter dan paling banyak tiga ★ sendiri.
 

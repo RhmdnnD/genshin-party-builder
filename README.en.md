@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md)
 
-Select the characters you own, mark your favorites with ★, and this site builds teams for Spiral Abyss, Stygian Onslaught, Imaginarium Theater, and Exploration. The teams come from the quick guides by [KQM](https://keqingmains.com/). Open any team to see its rotation and the recommended artifacts, weapons, and stats. The site also suggests which characters are worth pulling.
+Select the characters you own, mark your favorites with ★, and this site builds teams for Spiral Abyss, Stygian Onslaught, Imaginarium Theater, and Exploration. The teams come from the quick guides by [KQM](https://keqingmains.com/). Open any team to see its rotation and the recommended artifacts, weapons, and stats. If a character ends up in the wrong team, open "Other options" on that team to choose another version; the other teams are rebuilt. The site also suggests which characters are worth pulling.
 
 **Open the site: https://rhmdnnd.github.io/genshin-party-builder/**
 

@@ -103,3 +103,62 @@ test('IT: set yang lebih penuh ditemukan walau pilihan terbaik menghalanginya', 
   const people = slots.flatMap(s => s.team!.members).map(personOf)
   expect(new Set(people).size).toBe(16)
 })
+
+const flat = (r: ReturnType<typeof engine.recommend>) => r.slots.flatMap(s => s.team?.members ?? []).map(personOf)
+const same = (a: readonly string[], b: readonly string[]) => [...a].sort().join() === [...b].sort().join()
+
+test('tim pilihan pemain dipakai dan slot lain disusun ulang tanpa karakternya', () => {
+  for (const mode of ['sa', 'it', 'exploration'] as const) {
+    const auto = engine.recommend(req(mode))
+    expect(auto.slots.every(s => !s.pinned)).toBe(true)
+    const wanted = allIds.flatMap(id => engine.options(req(mode), id, null)).find(t => !auto.slots.some(s => s.team && same(s.team.members, t.members)))
+      ?? auto.slots[0]!.team!
+    // Urutan anggota di simpanan tidak penting.
+    const r = engine.recommend(req(mode, { pins: [{ boss: null, members: [...wanted.members].reverse() }] }))
+    expect(r.slots).toHaveLength(auto.slots.length)
+    expect(r.slots.filter(s => s.pinned).map(s => s.team!.members)).toEqual([wanted.members])
+    expect(new Set(flat(r)).size).toBe(flat(r).length)
+    expect(r.unusedPins).toEqual([])
+  }
+})
+
+test('SO: pilihan berlaku untuk bosnya', () => {
+  const members = engine.options(req('so'), 'ganyu', 1)[0]!.members
+  const r = engine.recommend(req('so', { pins: [{ boss: 'Bos B', members }] }))
+  expect(r.slots[1]).toMatchObject({ boss: 1, pinned: true, team: { members } })
+  expect(r.slots.map(s => s.boss)).toEqual([0, 1, 2])
+  expect(new Set(flat(r)).size).toBe(flat(r).length)
+  const old = { boss: 'Bos musim lalu', members }
+  expect(engine.recommend(req('so', { pins: [old] })).unusedPins).toEqual([old])
+})
+
+test('pilihan yang tidak bisa dipakai dilaporkan dan hasilnya kembali otomatis', () => {
+  const auto = engine.recommend(req('sa', { owned: allIds.filter(id => id !== 'fischl') }))
+  const keqing = { boss: null, members: ['keqing', 'fischl', 'kaeya', 'sucrose'] }
+  const r = engine.recommend(req('sa', { owned: allIds.filter(id => id !== 'fischl'), pins: [keqing] }))
+  expect(r).toEqual({ ...auto, unusedPins: [keqing] })
+  const unknown = { boss: null, members: ['keqing', 'barbara', 'razor', 'sayu'] }
+  const twin = { boss: null, members: ['ganyu', 'shenhe', 'kaedehara-kazuha', 'traveler-cryo'] }
+  const clash = { boss: null, members: ['tartaglia', 'kaedehara-kazuha', 'xiangling', 'bennett'] }
+  expect(engine.recommend(req('sa', { pins: [unknown, twin, clash] })).unusedPins).toEqual([unknown, clash])
+})
+
+test('kasus Flins: Sucrose bisa dipindah dari tim Sandrone', () => {
+  const data = loadGameData()
+  const real = createEngine(data)
+  const base: Request = { owned: [...data.characters.keys()], starred: ['flins', 'sandrone'], mode: 'sa', today: '2026-12-27' }
+  const wanted = real.options(base, 'flins', null).find(t => t.members.includes('sucrose') && t.members.includes('ineffa'))!
+  const { slots } = real.recommend({ ...base, pins: [{ boss: null, members: wanted.members }] })
+  expect(slots.find(s => s.pinned)!.team!.members).toEqual(wanted.members)
+  const other = slots.find(s => !s.pinned)!.team!.members
+  expect(other).toContain('sandrone')
+  expect(other).not.toContain('sucrose')
+})
+
+test('pilihan lain: semuanya memuat karakternya, terbaik lebih dulu, tanpa tim kembar', () => {
+  const list = engine.options(req('sa'), 'bennett', null)
+  expect(list.length).toBeGreaterThan(3)
+  expect(list.every(t => t.members.includes('bennett'))).toBe(true)
+  expect(list.every((t, i) => i === 0 || list[i - 1]!.score >= t.score)).toBe(true)
+  expect(new Set(list.map(t => [...t.members].sort().join())).size).toBe(list.length)
+})

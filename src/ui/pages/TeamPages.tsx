@@ -7,15 +7,18 @@ import { isStale, type RankedTeam } from '../../engine/rank'
 import { useLang } from '../../i18n/lang'
 import type { Rotation } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
-import { Divider, Item, Medal, NameCard, Notice } from '../book/parts'
+import { Divider, Item, Items, Medal, NameCard, Notice, Row } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
 import { nameOf, namesOf } from '../labels'
 import { Block, BuildView, ErView, Missing } from './BuildPage'
 import { splitStep } from './steps'
-import { charactersOf, GuideLink, keyOf, newestFirst, titleOf } from './teams'
+import { sameTeam, type Outcome } from './choices'
+import { charactersOf, faceOf, GuideLink, keyOf, newestFirst, titleOf } from './teams'
 
 const STEPS = 10
 const ONE_COLUMN = 5
+const CHOICES_PER_PAGE = 4
+const MAX_CHOICES = 12
 
 type Shared = { data: GameData; today: string }
 
@@ -61,7 +64,20 @@ function useDetails(key: string | null) {
   return { loaded, failed, load }
 }
 
+export type Choice = {
+  /** Tim lain dengan karakter yang sama, terbaik lebih dulu. */
+  options: RankedTeam[]
+  /** Tim yang dibuka mengisi slot utama, bukan alternatif. */
+  inUse: boolean
+  pinned: boolean
+  outcome(team: RankedTeam): Outcome
+  slotLabel(slot: number): string
+  use(team: RankedTeam): void
+  release(): void
+}
 type Props = Shared & {
+  /** Tanpa ini, halaman "Pilihan lain" tidak ada. */
+  choice?: Choice | null
   /** null jika tidak ada tim yang dibuka. */
   team: RankedTeam | null
   label: string
@@ -70,12 +86,13 @@ type Props = Shared & {
   nav: Nav
 }
 /** Rotasi, keterangan, lalu build setiap anggota. */
-export function useTeamPages({ team, label, showFit, data, today, starred, nav }: Props): Page[] {
+export function useTeamPages({ team, label, showFit, data, today, starred, nav, choice }: Props): Page[] {
   const { t } = useLang()
   const key = team && keyOf(team)
   const { loaded, failed, load } = useDetails(key)
   const found = useMemo(() => team && loaded && teamDetails(team, loaded.details, data), [team, loaded, data])
   const [chosen, setChosen] = useState<Record<string, number>>({})
+  const [filter, setFilter] = useState<{ team: string | null; id: string }>({ team: null, id: '' })
 
   const pages: (Omit<Page, 'left'> & { member?: string })[] = []
   if (team) {
@@ -107,6 +124,52 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav }
         pages.push({ key: `er-${id}`, title: t.details.er(name), member: id, right: <><ErView er={member.er} name={name} />{guide}</> })
       }
     }
+  }
+
+  if (team && choice) pages.push(...choicePages(team, choice))
+
+  function choicePages(opened: RankedTeam, { options, inUse, pinned, outcome, slotLabel, use, release }: Choice): typeof pages {
+    const wanted = filter.team === key ? filter.id : ''
+    const face = faceOf(opened, starred)
+    const partners = [...new Set(options.flatMap(o => o.members))].filter(id => id !== face)
+      .sort((a, b) => nameOf(a, data).localeCompare(nameOf(b, data)))
+    // Tim yang dibuka selalu di baris pertama, sebagai pembanding.
+    const list = [opened, ...options.filter(o => !sameTeam(o.members, opened.members))]
+      .filter(o => !wanted || o.members.includes(wanted)).slice(0, MAX_CHOICES)
+    return chunk(list, CHOICES_PER_PAGE).map((teams, i) => ({
+      key: `choice-${i}`, title: t.choice.open,
+      right: (
+        <>
+          <div className="choose">
+            <select aria-label={t.choice.mustHave} value={wanted} onChange={e => { setFilter({ team: key, id: e.target.value }); goTo('choice-0') }}>
+              <option value="">{t.choice.mustHave}: {t.choice.anyone}</option>
+              {partners.map(id => <option key={id} value={id}>{nameOf(id, data)}</option>)}
+            </select>
+            {pinned
+              ? <button type="button" className="pillbtn" data-plain onClick={release}>{t.choice.release}</button>
+              : <p>{t.choice.hint}</p>}
+          </div>
+          <ul className="rows">
+            {teams.map(option => {
+              const current = inUse && sameTeam(option.members, opened.members)
+              const { takes, drops } = outcome(option)
+              return (
+                <Row
+                  key={keyOf(option)} character={data.characters.get(face) ?? null} title={titleOf(option, data, t)}
+                  note={!current && [
+                    ...takes.map(({ slot, ids }) => <span key={`t${slot}`}>{t.choice.takes(namesOf(ids, data), slotLabel(slot))}</span>),
+                    ...drops.map(slot => <span key={`d${slot}`}>{t.choice.drops(slotLabel(slot))}</span>),
+                  ]}
+                  items={<Items characters={charactersOf(option.members, data)} starred={starred} />}
+                  end={current ? (pinned ? t.choice.yours : t.choice.current) : t.choice.use}
+                  onClick={current ? undefined : () => use(option)}
+                />
+              )
+            })}
+          </ul>
+        </>
+      ),
+    }))
   }
 
   function rotationPages(rotation: TeamRotation | null): typeof pages {
@@ -186,6 +249,7 @@ export function useTeamPages({ team, label, showFit, data, today, starred, nav }
       </div>
       <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('rotation')} onClick={() => showPage(0)}>{t.details.rotation}</button>
       <button type="button" className="pillbtn" aria-pressed={current?.key === 'about'} onClick={() => goTo('about')}>{t.details.about}</button>
+      {choice && <button type="button" className="pillbtn" aria-pressed={current?.key.startsWith('choice')} onClick={() => goTo('choice-0')}>{t.choice.open}</button>}
     </>
   )
   return pages.map(({ key: page, title, right }) => ({ key: `${key} ${page}`, title, left, right }))

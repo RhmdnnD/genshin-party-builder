@@ -6,10 +6,10 @@ import type { Lang } from '../../src/i18n/messages'
 import type { Mode } from '../../src/shared/schema'
 import { defaultRoster } from '../../src/ui/rosterStore'
 
-type Seed = Partial<Pick<Account, 'name' | 'owned' | 'starred' | 'created'>>
+type Seed = Partial<Pick<Account, 'name' | 'owned' | 'starred' | 'created' | 'pins'>>
 /** Menyimpan satu akun langsung ke penyimpanan. */
-export function seed(id: string, { name = id, owned = defaultRoster().owned, starred = [], created = 1 }: Seed = {}) {
-  localStorage.setItem(ACCOUNT_PREFIX + id, JSON.stringify({ version: 1, name, created, owned, starred }))
+export function seed(id: string, { name = id, owned = defaultRoster().owned, starred = [], created = 1, pins = {} }: Seed = {}) {
+  localStorage.setItem(ACCOUNT_PREFIX + id, JSON.stringify({ version: 1, name, created, owned, starred, pins }))
 }
 export const useLast = (account: string, mode: Mode) => localStorage.setItem(LAST_KEY, JSON.stringify({ account, mode }))
 export const stored = (id: string) => loadAccounts(localStorage).find(a => a.id === id)
