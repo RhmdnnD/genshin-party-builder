@@ -36,15 +36,15 @@ function Pages({ data, today }: { data: GameData; today: string }) {
   const { owned, starred } = useDeferredValue(current)
   const req = useMemo((): Request => ({ owned, starred, mode, today }), [owned, starred, mode, today])
   const engine = useMemo(() => createEngine(data), [data])
-  const { result, advice } = useResults(engine, req)
+  const { result, advice } = useResults(engine, req, nav.accounts || nav.tab === 'roster' ? null : nav.tab === 'gacha' ? 'gacha' : 'teams')
   const stars = useMemo(() => new Set(starred), [starred])
 
   const accountPages = useAccountPages({ data, accounts, nav })
   const rosterPages = useRosterPages({ data, accounts, nav })
   const listPages = useTeamListPages({ engine, req, result, accounts, nav })
-  const found = nav.team === null ? null : findTeam(result, nav.team)
+  const found = nav.team === null || !result ? null : findTeam(result, nav.team)
   const teamPages = useTeamPages({
-    team: found?.team ?? null, label: found ? labelOf(found, mode, data, t) : '', showFit: !result.seasonStale,
+    team: found?.team ?? null, label: found ? labelOf(found, mode, data, t) : '', showFit: !result?.seasonStale,
     data, today, starred: stars, nav,
   })
   const usable = engine.usable(req)

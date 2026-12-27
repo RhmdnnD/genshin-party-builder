@@ -13,7 +13,8 @@ import { AccountButton } from './AccountButton'
 import { charactersOf, titleOf } from './teams'
 
 type Props = {
-  advice: GachaAdvice
+  /** null jika halaman ini tidak tampil. */
+  advice: GachaAdvice | null
   /** Ada bintang, dan ada bintang yang boleh dipakai di mode ini. */
   stars: 'none' | 'ineligible' | 'usable'
   mode: Mode
@@ -25,6 +26,7 @@ type Props = {
 }
 export function useGachaPages({ advice, stars, mode, onMode, data, starred, accounts, nav }: Props): Page[] {
   const { t } = useLang()
+  if (!advice) return []
   const left = (
     <>
       <AccountButton accounts={accounts} nav={nav} />

@@ -6,6 +6,7 @@ import { defaultRoster, isWritable, loadRoster, STORAGE_KEY } from './rosterStor
 export const ACCOUNT_PREFIX = 'party-builder:account:'
 export const LAST_KEY = 'party-builder:last'
 export const MAX_NAME = 20
+export const MAX_STARS = 3
 /** ID tetap, supaya dua tab yang memindahkan simpanan lama bersamaan membuat akun yang sama. */
 const FIRST_ID = 'pertama'
 
@@ -34,7 +35,7 @@ export function loadAccounts(storage: Storage): Account[] {
     const saved = parse(SavedAccountSchema, storage.getItem(key))
     if (!saved) return []
     const owned = new Set(saved.owned)
-    return [{ ...saved, id: key.slice(ACCOUNT_PREFIX.length), owned: [...owned], starred: [...new Set(saved.starred)].filter(id => owned.has(id)) }]
+    return [{ ...saved, id: key.slice(ACCOUNT_PREFIX.length), owned: [...owned], starred: [...new Set(saved.starred)].filter(id => owned.has(id)).slice(0, MAX_STARS) }]
   }).sort((a, b) => a.created - b.created || (a.id < b.id ? -1 : 1))
 }
 
@@ -63,7 +64,7 @@ export function newAccount(name: string): Account {
 /** Tidak pernah melempar, dan selalu menghasilkan minimal satu akun. */
 export function openAccounts(storage: Storage | null, defaultName: string): Opened {
   const legacy = loadRoster(storage)
-  const first: Account = { version: 1, id: FIRST_ID, name: defaultName, created: 0, owned: legacy.owned, starred: legacy.starred }
+  const first: Account = { version: 1, id: FIRST_ID, name: defaultName, created: 0, owned: legacy.owned, starred: legacy.starred.slice(0, MAX_STARS) }
   try {
     if (!storage) throw new Error('tanpa penyimpanan')
     const hasOld = storage.getItem(STORAGE_KEY) !== null

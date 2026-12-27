@@ -206,6 +206,7 @@ button.row:hover .end { color: #3f6412; }
 .cgrid .item[aria-checked=false] :is(.ph, .el) { filter: grayscale(.85); opacity: .55; }
 .cgrid .item[aria-checked=false]:hover .ph { opacity: .9; }
 .star { position: absolute; right: 0; top: 0; width: 3.4rem; height: 3.4rem; font-size: 2rem; line-height: 1; color: #fffc; text-shadow: 0 0 .4rem #000, 0 0 .2rem #000; }
+.star[aria-disabled=true] { opacity: .35; }
 .star[aria-pressed=true] { color: #ffdc68; }
 
 /* Rotasi */
@@ -252,11 +253,6 @@ dd { font-size: 1.7rem; }
 .footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: .3rem 1rem .4rem; text-align: center; color: #f4eee3; font-size: max(1.3rem, 11px); font-weight: 500; line-height: 1.1; text-shadow: 0 0 .3rem #000, 0 0 .2rem #000; }
 .footer a { color: inherit; }
 .footer span + span::before { content: ' · '; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .left > *, .right > * { animation: appear .18s ease-out; }
-  @keyframes appear { from { opacity: 0; } }
-}
 
 /* Satu kolom: HP, jendela pendek, dan browser yang diperbesar. */
 @media (max-width: 1199px), (max-height: 555px) {

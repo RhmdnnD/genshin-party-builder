@@ -6,7 +6,7 @@ Select the characters you own, mark your favorites with ★, and this site build
 
 **Open the site: https://rhmdnnd.github.io/genshin-party-builder/**
 
-It looks like the Adventurer Handbook and is available in English and Indonesian. One browser can keep several accounts, each with its own characters and ★. Everything is stored in that browser only.
+It looks like the Adventurer Handbook and is available in English and Indonesian. One browser can keep several accounts, each with its own characters and up to three ★. Everything is stored in that browser only.
 
 Not affiliated with HoYoverse or KQM.
 

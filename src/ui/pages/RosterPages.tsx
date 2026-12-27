@@ -5,6 +5,7 @@ import { ELEMENTS, type Element } from '../../shared/schema'
 import { chunk, type Page } from '../book/Book'
 import { Divider, ElementIcon, Item, Notice } from '../book/parts'
 import type { Nav } from '../book/useNavigation'
+import { MAX_STARS } from '../accountStore'
 import type { Accounts } from '../useAccounts'
 import { useReturnFocus } from '../useReturnFocus'
 import { AccountButton, OwnedSummary } from './AccountButton'
@@ -35,6 +36,7 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
 
   const owned = new Set(current.owned)
   const starred = new Set(current.starred)
+  const full = starred.size >= MAX_STARS
   const words = query.trim().toLowerCase()
   const visible = order.filter(c => c.name.toLowerCase().includes(words) && (!element || c.element === element))
   const filter = (apply: () => void) => {
@@ -67,7 +69,8 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
       ) : (
         <button type="button" className="pillbtn" data-plain id="buka-kosongkan" onClick={() => setClearing(true)}>{t.roster.clear}</button>
       )}
-      <p className="foot">{t.roster.hint}</p>
+      <p className="foot">{t.roster.stars(starred.size, MAX_STARS)}</p>
+      <p className="foot" role="status">{full ? t.roster.full(MAX_STARS) : t.roster.hint}</p>
     </>
   )
 
@@ -79,7 +82,9 @@ export function useRosterPages({ data, accounts, nav }: Props): Page[] {
           <li key={c.id}>
             <Item character={c} button={{ role: 'checkbox', on: owned.has(c.id), onClick: () => toggleOwned(c.id) }} />
             {owned.has(c.id) && (
-              <button type="button" className="star" aria-pressed={starred.has(c.id)} aria-label={t.roster.prioritize(c.name)} onClick={() => toggleStar(c.id)}>
+              <button type="button" className="star" aria-pressed={starred.has(c.id)} aria-label={t.roster.prioritize(c.name)}
+                aria-disabled={full && !starred.has(c.id)} onClick={() => toggleStar(c.id)}
+              >
                 {starred.has(c.id) ? '★' : '☆'}
               </button>
             )}

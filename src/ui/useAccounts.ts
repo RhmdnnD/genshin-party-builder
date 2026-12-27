@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Mode } from '../shared/schema'
-import { ACCOUNT_PREFIX, loadAccounts, newAccount, openAccounts, saveAccount, saveLast, type Account, type Opened } from './accountStore'
+import { ACCOUNT_PREFIX, loadAccounts, MAX_STARS, newAccount, openAccounts, saveAccount, saveLast, type Account, type Opened } from './accountStore'
 import { browserStorage, defaultRoster } from './rosterStore'
 
 const without = (ids: string[], id: string) => ids.filter(x => x !== id)
@@ -57,7 +57,7 @@ export function useAccounts(defaultName: string) {
     : { ...a, owned: withId(a.owned, id) })), [change])
   const toggleStar = useCallback((id: string) => change(a => (a.starred.includes(id)
     ? { ...a, starred: without(a.starred, id) }
-    : { ...a, owned: withId(a.owned, id), starred: withId(a.starred, id) })), [change])
+    : a.starred.length >= MAX_STARS ? a : { ...a, owned: withId(a.owned, id), starred: withId(a.starred, id) })), [change])
   const empty = useCallback(() => change(a => ({ ...a, owned: defaultRoster().owned, starred: [] })), [change])
   const rename = useCallback((to: string) => change(a => ({ ...a, name: to.trim() })), [change])
 

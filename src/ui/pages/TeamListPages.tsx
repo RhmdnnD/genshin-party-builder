@@ -17,7 +17,6 @@ import { charactersOf, GuideLink, keyOf, labelOf, newestFirst, titleOf, type Fou
 const PER_PAGE = 5
 const MIN_ROSTER = 4
 const VISIONARY_CAST = 22
-const MAX_FAVORITES = 6
 
 export function bossHint({ favoredElements, favoredReactions, resistedElements }: Boss, t: Messages): string {
   const favored = [...favoredElements, ...favoredReactions]
@@ -27,9 +26,10 @@ export function bossHint({ favoredElements, favoredReactions, resistedElements }
   ].filter(Boolean).join(' · ')
 }
 
-type Props = { engine: Engine; req: Request; result: Result; accounts: Accounts; nav: Nav }
+type Props = { engine: Engine; req: Request; result: Result | null; accounts: Accounts; nav: Nav }
 export function useTeamListPages({ engine: { data }, req, result, accounts, nav }: Props): Page[] {
   const { t, formatDate } = useLang()
+  if (!result) return []
   const { mode, today } = req
   const starred = new Set(req.starred)
   const season = mode === 'so' || mode === 'it' ? data.season[mode] : null
@@ -89,7 +89,7 @@ export function useTeamListPages({ engine: { data }, req, result, accounts, nav 
     <>
       <OwnedSummary accounts={accounts} data={data} heading={<AccountButton accounts={accounts} nav={nav} />} />
       <Divider>{t.teams.favorites}</Divider>
-      {favorites.length > 0 ? <Items characters={favorites.slice(0, MAX_FAVORITES)} /> : <p className="quiet">{t.teams.noFavorites}</p>}
+      {favorites.length > 0 ? <Items characters={favorites} /> : <p className="quiet">{t.teams.noFavorites}</p>}
       <div className="foot">
         {mode === 'sa' && <p>{t.season.abyss}</p>}
         {season && seasonState(season, today) === 'upcoming' && <Notice>{t.season.upcoming(formatDate(season.start))}</Notice>}

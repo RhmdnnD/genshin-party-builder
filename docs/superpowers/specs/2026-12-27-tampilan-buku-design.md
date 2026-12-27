@@ -118,7 +118,7 @@ Mesin tim tidak lagi membuat tulisan seperti "Tim 1"; ia hanya memberi nomor ata
 
 Sekarang web hanya punya satu tempat simpan, sehingga pemain dengan dua akun harus menghapus akun pertama untuk mengisi akun kedua. **[Pemilik]** meminta ini dicegah. Rinciannya **[Usulan]**:
 
-- Setiap akun punya nama, karakter, dan ★ sendiri. Mode terakhir dan bahasa berlaku untuk semua akun.
+- Setiap akun punya nama, karakter, dan ★ sendiri. ★ dibatasi tiga per akun; simpanan lama yang lebih memakai tiga yang pertama. **[Pemilik]** Mode terakhir dan bahasa berlaku untuk semua akun.
 - Nama akun selalu terlihat di atas panel kiri. Menekannya membuka halaman "Pilih akun": daftar akun dengan jumlah karakter dan beberapa potretnya, serta "Tambah akun". Panel kirinya memuat "Ganti nama" dan "Hapus akun".
 - Akun baru dimulai kosong, hanya dengan Traveler, dan langsung dipakai. Akun lain tidak berubah.
 - Karakter yang sudah tersimpan sekarang otomatis menjadi "Akun 1" (Inggris: "Account 1"). Pengguna tidak perlu melakukan apa pun. Simpanan lama tidak dihapus, sebagai cadangan.

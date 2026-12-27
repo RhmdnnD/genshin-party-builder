@@ -61,3 +61,13 @@ test('nama akun', () => {
   expect(checkName(' akun 1 ', others)).toBe('taken')
   expect(checkName('Asia', others)).toBeNull()
 })
+
+test('paling banyak tiga andalan; simpanan lama yang lebih memakai tiga yang pertama', () => {
+  const ids = ['hu-tao', 'xingqiu', 'zhongli', 'albedo', 'bennett']
+  localStorage.setItem(`${ACCOUNT_PREFIX}a`, JSON.stringify({ version: 1, name: 'A', created: 1, owned: ids, starred: ids }))
+  expect(loadAccounts(localStorage)[0]!.starred).toEqual(ids.slice(0, 3))
+  expect(loadAccounts(localStorage)[0]!.owned).toEqual(ids)
+  localStorage.clear()
+  localStorage.setItem('party-builder:roster', JSON.stringify({ version: 1, owned: ids, starred: ids, mode: 'sa' }))
+  expect(openAccounts(localStorage, 'Akun 1').accounts[0]!.starred).toEqual(ids.slice(0, 3))
+})
