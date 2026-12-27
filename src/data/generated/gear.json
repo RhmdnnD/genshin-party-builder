@@ -3,1549 +3,1871 @@
   {
    "id": "a-teaspoon-of-transcendence",
    "name": "A Teaspoon of Transcendence",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_CrystallineSword.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "a-thousand-blazing-suns",
    "name": "A Thousand Blazing Suns",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_RadianceSword.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "a-thousand-floating-dreams",
    "name": "A Thousand Floating Dreams",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ayus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "absolution",
    "name": "Absolution",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Estoc.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "akuoumaru",
    "name": "Akuoumaru",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Maria.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "alley-hunter",
    "name": "Alley Hunter",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Outlaw.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "amenoma-kageuchi",
    "name": "Amenoma Kageuchi",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Bakufu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "amos-bow",
    "name": "Amos' Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Amos.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "angelos-heptades",
    "name": "Angelos' Heptades",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_FairyGarden.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "apprentice-s-notes",
    "name": "Apprentice's Notes",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Apprentice.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 1
   },
   {
    "id": "aqua-simulacra",
    "name": "Aqua Simulacra",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Kirin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "aquila-favonia",
    "name": "Aquila Favonia",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Falcon.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "ash-graven-drinking-horn",
    "name": "Ash-Graven Drinking Horn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_ConchSprayer.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "astral-vulture-s-crimson-plumage",
    "name": "Astral Vulture's Crimson Plumage",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Qoyllorsnova.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "athame-artis",
    "name": "Athame Artis",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Motsognir.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "azurelight",
    "name": "Azurelight",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_OuterSword.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "ballad-of-the-boundless-blue",
    "name": "Ballad of the Boundless Blue",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_DandelionPoem.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "ballad-of-the-fjords",
    "name": "Ballad of the Fjords",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Shanty.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "beacon-of-the-reed-sea",
    "name": "Beacon of the Reed Sea",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Deshret.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "beginner-s-protector",
    "name": "Beginner's Protector",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Gewalt.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 1
   },
   {
    "id": "beyond-the-chrysalis",
    "name": "Beyond the Chrysalis",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Samosvist.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "black-tassel",
    "name": "Black Tassel",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Noire.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "blackcliff-agate",
    "name": "Blackcliff Agate",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Blackrock.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blackcliff-longsword",
    "name": "Blackcliff Longsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Blackrock.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blackcliff-pole",
    "name": "Blackcliff Pole",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Blackrock.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blackcliff-slasher",
    "name": "Blackcliff Slasher",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Blackrock.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blackcliff-warbow",
    "name": "Blackcliff Warbow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Blackrock.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blackmarrow-lantern",
    "name": "Blackmarrow Lantern",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ilmarinen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blade-of-atonement",
    "name": "Blade of Atonement",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_GlintstoneClaymore.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "blazing-lionfang",
    "name": "Blazing Lionfang",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_NatlanEventVennessa.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "bloodsoaked-ruins",
    "name": "Bloodsoaked Ruins",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_TummaLyhty.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "bloodtainted-greatsword",
    "name": "Bloodtainted Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Siegfry.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "breezeborne-refrain",
    "name": "Breezeborne Refrain",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Windtalker.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "calamity-of-eshu",
    "name": "Calamity of Eshu",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SacrificialNgombe.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "calamity-queller",
    "name": "Calamity Queller",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Santika.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "cashflow-supervision",
    "name": "Cashflow Supervision",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Wheatley.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "chain-breaker",
    "name": "Chain Breaker",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Isikhulu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "cinnabar-spindle",
    "name": "Cinnabar Spindle",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Opus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "clash-of-kings",
    "name": "Clash of Kings",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SandMemoria.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "cloudforged",
    "name": "Cloudforged",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ultimatum.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "compound-bow",
    "name": "Compound Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Exotic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "cool-steel",
    "name": "Cool Steel",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Steel.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "covenant-of-frost-and-snow",
    "name": "Covenant of Frost and Snow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_GlintstoneBow.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "crane-s-echoing-call",
    "name": "Crane's Echoing Call",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MountainGale.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "crescent-pike",
    "name": "Crescent Pike",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Exotic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "crimson-moon-s-semblance",
    "name": "Crimson Moon's Semblance",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_BloodMoon.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "dark-iron-sword",
    "name": "Dark Iron Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Darker.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "dawning-frost",
    "name": "Dawning Frost",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ziedas.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "deathmatch",
    "name": "Deathmatch",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Gladiator.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "debate-club",
    "name": "Debate Club",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Reasoning.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "dialogues-of-the-desert-sages",
    "name": "Dialogues of the Desert Sages",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Caduceus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "disaster-and-remorse",
    "name": "Disaster and Remorse",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Carbine.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "dodoco-tales",
    "name": "Dodoco Tales",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Ludiharpastum.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "dragon-s-bane",
    "name": "Dragon's Bane",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Stardust.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "dragonspine-spear",
    "name": "Dragonspine Spear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Everfrost.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "dull-blade",
    "name": "Dull Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Blunt.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 1
   },
   {
    "id": "earth-shaker",
    "name": "Earth Shaker",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Isikhulu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "echoes-of-the-heart",
    "name": "Echoes of the Heart",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_GlintstoneCatalyst.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "elegy-for-the-end",
    "name": "Elegy for the End",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Widsith.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "emberwell",
    "name": "Emberwell",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_GlintstoneSword.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "emerald-orb",
    "name": "Emerald Orb",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Jade.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "end-of-the-line",
    "name": "End of the Line",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "engulfing-lightning",
    "name": "Engulfing Lightning",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Narukami.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "etherlight-spindlelute",
    "name": "Etherlight Spindlelute",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SeeliesLute.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "everlasting-moonglow",
    "name": "Everlasting Moonglow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Kaleido.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "exaiphanes-blade",
    "name": "Exaiphanes Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "eye-of-perception",
    "name": "Eye of Perception",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Truelens.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fading-twilight",
    "name": "Fading Twilight",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fallensun.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fang-of-the-mountain-king",
    "name": "Fang of the Mountain King",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EmeraldSword.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "favonius-codex",
    "name": "Favonius Codex",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Zephyrus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "favonius-greatsword",
    "name": "Favonius Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Zephyrus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "favonius-lance",
    "name": "Favonius Lance",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Zephyrus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "favonius-sword",
    "name": "Favonius Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Zephyrus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "favonius-warbow",
    "name": "Favonius Warbow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Zephyrus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "ferrous-shadow",
    "name": "Ferrous Shadow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Glaive.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "festering-desire",
    "name": "Festering Desire",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Magnum.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fillet-blade",
    "name": "Fillet Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Sashimi.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "finale-of-the-deep",
    "name": "Finale of the Deep",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Vorpal.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "flame-forged-insight",
    "name": "Flame-Forged Insight",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Polilith.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fleuve-cendre-ferryman",
    "name": "Fleuve Cendre Ferryman",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Machination.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "flower-wreathed-feathers",
    "name": "Flower-Wreathed Feathers",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Umpakati.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "flowing-purity",
    "name": "Flowing Purity",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Vorpal.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "flute-of-ezpitzal",
    "name": "Flute of Ezpitzal",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Isikhulu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "footprint-of-the-rainbow",
    "name": "Footprint of the Rainbow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Isikhulu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "forest-regalia",
    "name": "Forest Regalia",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Arakalari.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "forged-by-the-golden-melody",
    "name": "Forged by the Golden Melody",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EscapeWheel.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fractured-halo",
    "name": "Fractured Halo",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Perdix.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "freedom-sworn",
    "name": "Freedom-Sworn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Widsith.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "frostbearer",
    "name": "Frostbearer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Everfrost.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "frostbreath",
    "name": "Frostbreath",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_FaesCrystalle.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fruit-of-fulfillment",
    "name": "Fruit of Fulfillment",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Arakalari.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "fruitful-hook",
    "name": "Fruitful Hook",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Umpakati.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "gest-of-the-mighty-wolf",
    "name": "Gest of the Mighty Wolf",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_EnsisAquilonis.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "golden-frostbound-oath",
    "name": "Golden Frostbound Oath",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Alkonost.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "hakushin-ring",
    "name": "Hakushin Ring",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Bakufu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "halberd",
    "name": "Halberd",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Halberd.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "hamayumi",
    "name": "Hamayumi",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Bakufu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "haran-geppaku-futsu",
    "name": "Haran Geppaku Futsu",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Amenoma.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "harbinger-of-dawn",
    "name": "Harbinger of Dawn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Dawn.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "heretic-s-molten-blade",
    "name": "Heretic's Molten Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SerpentTooth.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "hunter-s-bow",
    "name": "Hunter's Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Hunters.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 1
   },
   {
    "id": "hunter-s-path",
    "name": "Hunter's Path",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ayus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "hymn-of-the-maelstrom",
    "name": "Hymn of the Maelstrom",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Bludnye.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "ibis-piercer",
    "name": "Ibis Piercer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ibis.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "iron-point",
    "name": "Iron Point",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Rod.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 2
   },
   {
    "id": "iron-sting",
    "name": "Iron Sting",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Exotic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "jade-vista",
    "name": "Jade Vista",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_ShatteredMirror.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "jadefall-s-splendor",
    "name": "Jadefall's Splendor",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Morax.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "kagotsurube-isshin",
    "name": "Kagotsurube Isshin",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Youtou.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "kagura-s-verity",
    "name": "Kagura's Verity",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Narukami.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "katsuragikiri-nagamasa",
    "name": "Katsuragikiri Nagamasa",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Bakufu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "key-of-khaj-nisut",
    "name": "Key of Khaj-Nisut",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Deshret.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "king-s-squire",
    "name": "King's Squire",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arakalari.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "kitain-cross-spear",
    "name": "Kitain Cross Spear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Bakufu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "light-of-foliar-incision",
    "name": "Light of Foliar Incision",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Ayus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "lightbearing-moonshard",
    "name": "Lightbearing Moonshard",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SilverwareSaw.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "lion-s-roar",
    "name": "Lion's Roar",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Rockkiller.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "lithic-blade",
    "name": "Lithic Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Lapis.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "lithic-spear",
    "name": "Lithic Spear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Lapis.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "lost-prayer-to-the-sacred-winds",
    "name": "Lost Prayer to the Sacred Winds",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Fourwinds.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "lumidouce-elegy",
    "name": "Lumidouce Elegy",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Muguet.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "luxurious-sea-lord",
    "name": "Luxurious Sea-Lord",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_MillenniaTuna.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "magic-guide",
    "name": "Magic Guide",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Intro.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "mailed-flower",
    "name": "Mailed Flower",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Fleurfair.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "makhaira-aquamarine",
    "name": "Makhaira Aquamarine",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Pleroma.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "mappa-mare",
    "name": "Mappa Mare",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Exotic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "master-key",
    "name": "Master Key",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Ilmarinen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "memory-of-dust",
    "name": "Memory of Dust",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Kunwu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "messenger",
    "name": "Messenger",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Msg.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "missive-windspear",
    "name": "Missive Windspear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Windvane.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "mistsplitter-reforged",
    "name": "Mistsplitter Reforged",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Narukami.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "mitternachts-waltz",
    "name": "Mitternachts Waltz",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Nachtblind.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "moonpiercer",
    "name": "Moonpiercer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Arakalari.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "moonweaver-s-dawn",
    "name": "Moonweaver's Dawn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Miekka.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "mountain-bracing-bolt",
    "name": "Mountain-Bracing Bolt",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Umpakati.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "mouun-s-moon",
    "name": "Mouun's Moon",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Maria.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "new-bough",
    "name": "New Bough",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_SpikedStake.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "nightweaver-s-looking-glass",
    "name": "Nightweaver's Looking Glass",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MenulisRing.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "nocturne-s-curtain-call",
    "name": "Nocturne's Curtain Call",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Brisingamen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "oathsworn-eye",
    "name": "Oathsworn Eye",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Jyanome.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "old-merc-s-pal",
    "name": "Old Merc's Pal",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Oyaji.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 2
   },
   {
    "id": "otherworldly-story",
    "name": "Otherworldly Story",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Lightnov.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "peak-patrol-song",
    "name": "Peak Patrol Song",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_XochitlsTube.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "pocket-grimoire",
    "name": "Pocket Grimoire",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pocket.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 2
   },
   {
    "id": "polar-star",
    "name": "Polar Star",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Worldbane.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "portable-power-saw",
    "name": "Portable Power Saw",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Mechanic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "predator",
    "name": "Predator",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Predator.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "primordial-jade-cutter",
    "name": "Primordial Jade Cutter",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Morax.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "primordial-jade-winged-spear",
    "name": "Primordial Jade Winged-Spear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Morax.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "prized-isshin-blade",
    "name": "Prized Isshin Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_YoutouEnchanted.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prospector-s-drill",
    "name": "Prospector's Drill",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Mechanic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prospector-s-shovel",
    "name": "Prospector's Shovel",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Ilmarinen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prototype-amber",
    "name": "Prototype Amber",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Proto.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prototype-archaic",
    "name": "Prototype Archaic",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Proto.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prototype-crescent",
    "name": "Prototype Crescent",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Proto.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prototype-rancour",
    "name": "Prototype Rancour",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Proto.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "prototype-starglitter",
    "name": "Prototype Starglitter",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Proto.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "rainbow-serpent-s-rain-bow",
    "name": "Rainbow Serpent's Rain Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_ElegguaBow.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "rainslasher",
    "name": "Rainslasher",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Perdue.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "range-gauge",
    "name": "Range Gauge",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Mechanic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "raven-bow",
    "name": "Raven Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Crowfeather.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "recurve-bow",
    "name": "Recurve Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Curve.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "redhorn-stonethresher",
    "name": "Redhorn Stonethresher",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Itadorimaru.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "reliquary-of-truth",
    "name": "Reliquary of Truth",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Sistrum.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "rightful-reward",
    "name": "Rightful Reward",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Vorpal.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "ring-of-yaxche",
    "name": "Ring of Yaxche",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Isikhulu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "royal-bow",
    "name": "Royal Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Theocrat.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "royal-greatsword",
    "name": "Royal Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Theocrat.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "royal-grimoire",
    "name": "Royal Grimoire",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Theocrat.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "royal-longsword",
    "name": "Royal Longsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Theocrat.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "royal-spear",
    "name": "Royal Spear",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Theocrat.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "rust",
    "name": "Rust",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Recluse.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificer-s-staff",
    "name": "Sacrificer's Staff",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Krivule.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificial-bow",
    "name": "Sacrificial Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fossil.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificial-fragments",
    "name": "Sacrificial Fragments",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Fossil.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificial-greatsword",
    "name": "Sacrificial Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Fossil.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificial-jade",
    "name": "Sacrificial Jade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Yue.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sacrificial-sword",
    "name": "Sacrificial Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Fossil.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sapwood-blade",
    "name": "Sapwood Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Arakalari.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "scion-of-the-blazing-sun",
    "name": "Scion of the Blazing Sun",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Gurabad.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "seasoned-hunter-s-bow",
    "name": "Seasoned Hunter's Bow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Old.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 2
   },
   {
    "id": "sequence-of-solitude",
    "name": "Sequence of Solitude",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Stinger.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "serenity-s-call",
    "name": "Serenity's Call",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Ilmarinen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "serpent-spine",
    "name": "Serpent Spine",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Kione.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sharpshooter-s-oath",
    "name": "Sharpshooter's Oath",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arjuna.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "silver-light",
    "name": "Silver Light",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Fajian.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "silver-sword",
    "name": "Silver Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Silver.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 2
   },
   {
    "id": "silverdawn",
    "name": "Silverdawn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ullr.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "silvershower-heartstrings",
    "name": "Silvershower Heartstrings",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arcdange.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "skyrider-greatsword",
    "name": "Skyrider Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Mitsurugi.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "skyrider-sword",
    "name": "Skyrider Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Mitsurugi.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "skyward-atlas",
    "name": "Skyward Atlas",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Dvalin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "skyward-blade",
    "name": "Skyward Blade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Dvalin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "skyward-harp",
    "name": "Skyward Harp",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Dvalin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "skyward-pride",
    "name": "Skyward Pride",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Dvalin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "skyward-spine",
    "name": "Skyward Spine",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Dvalin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "slingshot",
    "name": "Slingshot",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Sling.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "snare-hook",
    "name": "Snare Hook",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Ilmarinen.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "snow-tombed-starsilver",
    "name": "Snow-Tombed Starsilver",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Dragonfell.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "solar-pearl",
    "name": "Solar Pearl",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Resurrection.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "song-of-broken-pines",
    "name": "Song of Broken Pines",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Widsith.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "song-of-stillness",
    "name": "Song of Stillness",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Vorpal.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "song-of-the-vigil",
    "name": "Song of the Vigil",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_GlintstonePolearm.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "splendor-of-tranquil-waters",
    "name": "Splendor of Tranquil Waters",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Regalis.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "staff-of-homa",
    "name": "Staff of Homa",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Homa.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "staff-of-the-scarlet-sands",
    "name": "Staff of the Scarlet Sands",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Deshret.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "starcaller-s-watch",
    "name": "Starcaller's Watch",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Figurines.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "starsealed-edict",
    "name": "Starsealed Edict",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Chernaya.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "sturdy-bone",
    "name": "Sturdy Bone",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Umpakati.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "summit-shaper",
    "name": "Summit Shaper",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Kunwu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "sunny-morning-sleep-in",
    "name": "Sunny Morning Sleep-In",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_SakuraFan.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "surf-s-up",
    "name": "Surf's Up",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_MechaPufferfish.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "sword-of-descension",
    "name": "Sword of Descension",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Psalmus.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "sword-of-narzissenkreuz",
    "name": "Sword of Narzissenkreuz",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Purewill.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "symphonist-of-scents",
    "name": "Symphonist of Scents",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Trident.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "talking-stick",
    "name": "Talking Stick",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_BeastTamer.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "tamayuratei-no-ohanashi",
    "name": "Tamayuratei no Ohanashi",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Aoandon.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-alley-flash",
    "name": "The Alley Flash",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Outlaw.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-bell",
    "name": "The Bell",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Troupe.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-black-sword",
    "name": "The Black Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Bloodstained.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-catch",
    "name": "\"The Catch\"",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Mori.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-daybreak-chronicles",
    "name": "The Daybreak Chronicles",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Arianna.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "the-dockhand-s-assistant",
    "name": "The Dockhand's Assistant",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Mechanic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-first-great-magic",
    "name": "The First Great Magic",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Pledge.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "the-flute",
    "name": "The Flute",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Troupe.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-stringless",
    "name": "The Stringless",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Troupe.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-unforged",
    "name": "The Unforged",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Kunwu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "the-viridescent-hunt",
    "name": "The Viridescent Hunt",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Viridescent.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "the-widsith",
    "name": "The Widsith",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Troupe.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "thrilling-tales-of-dragon-slayers",
    "name": "Thrilling Tales of Dragon Slayers",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pulpfic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "thundering-pulse",
    "name": "Thundering Pulse",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Narukami.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "tidal-shadow",
    "name": "Tidal Shadow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Vorpal.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "tome-of-the-eternal-flow",
    "name": "Tome of the Eternal Flow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Iudex.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "torrents-of-spring",
    "name": "Torrents of Spring",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Anchor.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "toukabou-shigure",
    "name": "Toukabou Shigure",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Kasabouzu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "traveler-s-handy-sword",
    "name": "Traveler's Handy Sword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Traveler.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "tulaytullah-s-remembrance",
    "name": "Tulaytullah's Remembrance",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Alaya.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "twin-nephrite",
    "name": "Twin Nephrite",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Phoney.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "ultimate-overlord-s-mega-magic-sword",
    "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Champion.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "uraku-misugiri",
    "name": "Uraku Misugiri",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Needle.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "verdict",
    "name": "Verdict",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_GoldenVerdict.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "vivid-notions",
    "name": "Vivid Notions",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_VaresaTransformer.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "vortex-vanquisher",
    "name": "Vortex Vanquisher",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Kunwu.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "wandering-evenstar",
    "name": "Wandering Evenstar",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Pleroma.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "waster-greatsword",
    "name": "Waster Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Aniki.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 1
   },
   {
    "id": "wavebreaker-s-fin",
    "name": "Wavebreaker's Fin",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Maria.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "waveriding-whirl",
    "name": "Waveriding Whirl",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Umpakati.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "white-iron-greatsword",
    "name": "White Iron Greatsword",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Tin.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "white-tassel",
    "name": "White Tassel",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Pole_Ruby.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 3
   },
   {
    "id": "whiteblind",
    "name": "Whiteblind",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Exotic.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "whitelake-frostfeather",
    "name": "Whitelake Frostfeather",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Swanlake.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "windblume-ode",
    "name": "Windblume Ode",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Bow_Fleurfair.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "wine-and-song",
    "name": "Wine and Song",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_Outlaw.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "winter-s-heavy-heart",
    "name": "Winter's Heavy Heart",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Catalyst_FrostScepter.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "wolf-fang",
    "name": "Wolf-Fang",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Boreas.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   },
   {
    "id": "wolf-s-gravestone",
    "name": "Wolf's Gravestone",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Claymore_Wolfmound.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 5
   },
   {
    "id": "xiphos-moonlight",
    "name": "Xiphos' Moonlight",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_EquipIcon_Sword_Pleroma.png?x-oss-process=image/resize,w_128/format,webp",
    "rarity": 4
   }
  ],
  "artifacts": [
   {
    "id": "a-day-carved-from-rising-winds",
-   "name": "A Day Carved From Rising Winds"
+   "name": "A Day Carved From Rising Winds",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15044_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "adventurer",
-   "name": "Adventurer"
+   "name": "Adventurer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10010_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "archaic-petra",
-   "name": "Archaic Petra"
+   "name": "Archaic Petra",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15014_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "aubade-of-morningstar-and-moon",
-   "name": "Aubade of Morningstar and Moon"
+   "name": "Aubade of Morningstar and Moon",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15043_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "berserker",
-   "name": "Berserker"
+   "name": "Berserker",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10005_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "blizzard-strayer",
-   "name": "Blizzard Strayer"
+   "name": "Blizzard Strayer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_14001_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "bloodstained-chivalry",
-   "name": "Bloodstained Chivalry"
+   "name": "Bloodstained Chivalry",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15008_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "brave-heart",
-   "name": "Brave Heart"
+   "name": "Brave Heart",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10002_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "celestial-gift",
-   "name": "Celestial Gift"
+   "name": "Celestial Gift",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15045_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "crimson-witch-of-flames",
-   "name": "Crimson Witch of Flames"
+   "name": "Crimson Witch of Flames",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15006_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "deepwood-memories",
-   "name": "Deepwood Memories"
+   "name": "Deepwood Memories",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15025_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "defender-s-will",
-   "name": "Defender's Will"
+   "name": "Defender's Will",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10003_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "desert-pavilion-chronicle",
-   "name": "Desert Pavilion Chronicle"
+   "name": "Desert Pavilion Chronicle",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15027_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "disenchantment-in-deep-shadow",
-   "name": "Disenchantment in Deep Shadow"
+   "name": "Disenchantment in Deep Shadow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15046_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "echoes-of-an-offering",
-   "name": "Echoes of an Offering"
+   "name": "Echoes of an Offering",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15024_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "emblem-of-severed-fate",
-   "name": "Emblem of Severed Fate"
+   "name": "Emblem of Severed Fate",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15020_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "empyrean-sojourn",
-   "name": "Empyrean Sojourn"
+   "name": "Empyrean Sojourn",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15050_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "epochal-advent",
-   "name": "Epochal Advent"
+   "name": "Epochal Advent",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15049_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "finale-of-the-deep-galleries",
-   "name": "Finale of the Deep Galleries"
+   "name": "Finale of the Deep Galleries",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15040_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "flower-of-paradise-lost",
-   "name": "Flower of Paradise Lost"
+   "name": "Flower of Paradise Lost",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15028_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "fragment-of-harmonic-whimsy",
-   "name": "Fragment of Harmonic Whimsy"
+   "name": "Fragment of Harmonic Whimsy",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15035_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "gambler",
-   "name": "Gambler"
+   "name": "Gambler",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10008_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "gilded-dreams",
-   "name": "Gilded Dreams"
+   "name": "Gilded Dreams",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15026_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "gladiator-s-finale",
-   "name": "Gladiator's Finale"
+   "name": "Gladiator's Finale",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15001_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "golden-troupe",
-   "name": "Golden Troupe"
+   "name": "Golden Troupe",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15032_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "heart-of-depth",
-   "name": "Heart of Depth"
+   "name": "Heart of Depth",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15016_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "heart-of-the-furnace",
-   "name": "Heart of the Furnace"
+   "name": "Heart of the Furnace",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15048_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "husk-of-opulent-dreams",
-   "name": "Husk of Opulent Dreams"
+   "name": "Husk of Opulent Dreams",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15021_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "instructor",
-   "name": "Instructor"
+   "name": "Instructor",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10007_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "lavawalker",
-   "name": "Lavawalker"
+   "name": "Lavawalker",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_14003_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "long-night-s-oath",
-   "name": "Long Night's Oath"
+   "name": "Long Night's Oath",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15039_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "lucky-dog",
-   "name": "Lucky Dog"
+   "name": "Lucky Dog",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10011_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "maiden-beloved",
-   "name": "Maiden Beloved"
+   "name": "Maiden Beloved",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_14004_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "marechaussee-hunter",
-   "name": "Marechaussee Hunter"
+   "name": "Marechaussee Hunter",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15031_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "martial-artist",
-   "name": "Martial Artist"
+   "name": "Martial Artist",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10006_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "night-of-the-sky-s-unveiling",
-   "name": "Night of the Sky's Unveiling"
+   "name": "Night of the Sky's Unveiling",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15041_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "nighttime-whispers-in-the-echoing-woods",
-   "name": "Nighttime Whispers in the Echoing Woods"
+   "name": "Nighttime Whispers in the Echoing Woods",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15034_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "noblesse-oblige",
-   "name": "Noblesse Oblige"
+   "name": "Noblesse Oblige",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15007_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "nymph-s-dream",
-   "name": "Nymph's Dream"
+   "name": "Nymph's Dream",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15029_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "obsidian-codex",
-   "name": "Obsidian Codex"
+   "name": "Obsidian Codex",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15038_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "ocean-hued-clam",
-   "name": "Ocean-Hued Clam"
+   "name": "Ocean-Hued Clam",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15022_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "pale-flame",
-   "name": "Pale Flame"
+   "name": "Pale Flame",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15018_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "prayers-for-destiny",
-   "name": "Prayers for Destiny"
+   "name": "Prayers for Destiny",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15010_3.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "prayers-for-illumination",
-   "name": "Prayers for Illumination"
+   "name": "Prayers for Illumination",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15009_3.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "prayers-for-wisdom",
-   "name": "Prayers for Wisdom"
+   "name": "Prayers for Wisdom",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15011_3.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "prayers-to-springtime",
-   "name": "Prayers to Springtime"
+   "name": "Prayers to Springtime",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15013_3.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "resolution-of-sojourner",
-   "name": "Resolution of Sojourner"
+   "name": "Resolution of Sojourner",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10001_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "retracing-bolide",
-   "name": "Retracing Bolide"
+   "name": "Retracing Bolide",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15015_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "scarlet-proof",
-   "name": "Scarlet Proof"
+   "name": "Scarlet Proof",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15047_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "scholar",
-   "name": "Scholar"
+   "name": "Scholar",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10012_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "scroll-of-the-hero-of-cinder-city",
-   "name": "Scroll of the Hero of Cinder City"
+   "name": "Scroll of the Hero of Cinder City",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15037_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "shimenawa-s-reminiscence",
-   "name": "Shimenawa's Reminiscence"
+   "name": "Shimenawa's Reminiscence",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15019_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "silken-moon-s-serenade",
-   "name": "Silken Moon's Serenade"
+   "name": "Silken Moon's Serenade",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15042_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "song-of-days-past",
-   "name": "Song of Days Past"
+   "name": "Song of Days Past",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15033_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "tenacity-of-the-millelith",
-   "name": "Tenacity of the Millelith"
+   "name": "Tenacity of the Millelith",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15017_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "the-exile",
-   "name": "The Exile"
+   "name": "The Exile",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10009_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "thundering-fury",
-   "name": "Thundering Fury"
+   "name": "Thundering Fury",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15005_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "thundersoother",
-   "name": "Thundersoother"
+   "name": "Thundersoother",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_14002_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "tiny-miracle",
-   "name": "Tiny Miracle"
+   "name": "Tiny Miracle",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10004_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "traveling-doctor",
-   "name": "Traveling Doctor"
+   "name": "Traveling Doctor",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_10013_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "unfinished-reverie",
-   "name": "Unfinished Reverie"
+   "name": "Unfinished Reverie",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15036_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "vermillion-hereafter",
-   "name": "Vermillion Hereafter"
+   "name": "Vermillion Hereafter",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15023_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "viridescent-venerer",
-   "name": "Viridescent Venerer"
+   "name": "Viridescent Venerer",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15002_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "vourukasha-s-glow",
-   "name": "Vourukasha's Glow"
+   "name": "Vourukasha's Glow",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15030_4.png?x-oss-process=image/resize,w_128/format,webp"
   },
   {
    "id": "wanderer-s-troupe",
-   "name": "Wanderer's Troupe"
+   "name": "Wanderer's Troupe",
+   "icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/equip/UI_RelicIcon_15003_4.png?x-oss-process=image/resize,w_128/format,webp"
   }
  ]
 }
