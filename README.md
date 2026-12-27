@@ -84,7 +84,7 @@ Workflow **Perbarui data** berjalan setiap hari di branch utama. Jika ada yang p
 | Isi | Artinya |
 |---|---|
 | `unknown-name` | KQM memakai nama atau istilah yang belum dikenal. Tim itu dilewati. Nama lain bisa ditambahkan di `scripts/names.ts`. |
-| `build-unknown` | Nama senjata atau artefak, atau bagian build, tidak dikenali. Bagian itu dilewati. Senjata baru mungkin perlu `npm run gear`. |
+| `build-unknown` | Nama senjata atau artefak tidak dikenali, jadi dilewati. Senjata baru mungkin perlu `npm run gear`. |
 | `... tidak terbaca lagi, memakai versi ...` | Rotasi, build, atau target ER satu panduan tidak terbaca, jadi data lamanya dipakai. |
 | `koreksi ... tidak dipakai` | Bacaan dari KQM sudah berubah. Periksa lagi koreksi itu di `corrections.json`. |
 | `Detail KQM: jumlah ... turun dari ...` | Hasilnya terlihat rusak, jadi seluruh rotasi dan build lama dipertahankan. |
