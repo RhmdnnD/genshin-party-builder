@@ -156,3 +156,17 @@ test('tombol bahasa mengganti nama tab; hiasan disembunyikan dari pembaca layar'
   expect(tab('Characters')).toBeVisible()
   for (const art of container.querySelectorAll('.sky, .back, .chain, .orn')) expect(art).toHaveAttribute('aria-hidden', 'true')
 })
+
+test('panel yang ukurannya ikut berubah saat ditandai meluap tidak membuat halaman macet', () => {
+  // Tanda meluap mengubah tata letak, sehingga isinya muat lagi; tanpa pengaman, ini berulang tanpa henti.
+  const height = vi.spyOn(Element.prototype, 'scrollHeight', 'get')
+    .mockImplementation(function (this: Element) { return this.hasAttribute('data-more') ? 100 : 110 })
+  const client = vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(100)
+  try {
+    expect(() => render(<Panel side="left" pageKey="a" label="x"><p>isi</p></Panel>)).not.toThrow()
+    expect(screen.getByText('isi')).toBeInTheDocument()
+  } finally {
+    height.mockRestore()
+    client.mockRestore()
+  }
+})

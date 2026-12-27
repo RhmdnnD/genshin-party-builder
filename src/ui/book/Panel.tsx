@@ -14,8 +14,8 @@ export function Panel({ side, pageKey, label, children }: Props) {
     setMore(scrollHeight - clientHeight - scrollTop > 1)
   }
   useLayoutEffect(() => { ref.current!.scrollTop = 0 }, [pageKey])
-  // Tanpa daftar ketergantungan: isi panel bisa berubah di setiap render.
-  useLayoutEffect(measure)
+  // Bukan di setiap render: tanda meluap bisa mengubah tata letak, lalu saling memicu tanpa henti.
+  useLayoutEffect(measure, [children])
   useLayoutEffect(() => {
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(measure)
