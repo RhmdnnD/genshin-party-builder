@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio'
 import { ELEMENTS, type Character, type Element, type Guide, type Slot, type SlotOption, type TeamTemplate } from '../src/shared/schema'
 import { parseVersion } from '../src/shared/versions'
-import { resolveName } from './names'
+import { resolveName } from '../src/shared/names'
 
 export type ParseIssue = {
   slug: string

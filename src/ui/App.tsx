@@ -10,6 +10,8 @@ import { localToday } from './labels'
 import { useAccountPages } from './pages/AccountPages'
 import { useRosterPages } from './pages/RosterPages'
 import { useTeamListPages } from './pages/TeamListPages'
+import { useTeamPages } from './pages/TeamPages'
+import { findTeam, labelOf } from './pages/teams'
 import { countPeople } from './people'
 import { useAccounts } from './useAccounts'
 import { useResults } from './useResults'
@@ -37,8 +39,13 @@ function Pages({ data, today }: { data: GameData; today: string }) {
   const accountPages = useAccountPages({ data, accounts, nav })
   const rosterPages = useRosterPages({ data, accounts, nav })
   const listPages = useTeamListPages({ engine, req, result, accounts, nav })
+  const found = nav.team === null ? null : findTeam(result, nav.team)
+  const teamPages = useTeamPages({
+    team: found?.team ?? null, label: found ? labelOf(found, mode, data, t) : '', showFit: !result.seasonStale,
+    data, today, starred: useMemo(() => new Set(starred), [starred]), nav,
+  })
   const soon: Page[] = [{ key: 'x', title: '', left: null, right: null }]
-  const pages = nav.accounts ? accountPages : nav.tab === 'roster' ? rosterPages : isMode(nav.tab) ? listPages : soon
+  const pages = nav.accounts ? accountPages : nav.tab === 'roster' ? rosterPages : found ? teamPages : isMode(nav.tab) ? listPages : soon
   return <Book nav={nav} pages={pages} footer={null} />
 }
 

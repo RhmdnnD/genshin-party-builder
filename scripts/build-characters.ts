@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs'
 import genshindb from 'genshin-db'
 import { CharacterSchema, ELEMENTS, type Character } from '../src/shared/schema'
 import { iconUrl, TRAVELER_ICON } from './icon'
-import { toId } from './names'
+import { toId } from '../src/shared/names'
 
 const EXCLUDED = new Set(['Aether', 'Lumine', 'Manekin', 'Manekina'])
 const NOT_IN_GACHA = new Set(['Aloy'])

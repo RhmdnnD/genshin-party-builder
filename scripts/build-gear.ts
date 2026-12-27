@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs'
 import genshindb from 'genshin-db'
 import { GearSchema } from '../src/shared/schema'
 import { gearIcon } from './icon'
-import { toId } from './names'
+import { toId } from '../src/shared/names'
 
 const all = { matchCategories: true } as const
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : 1)

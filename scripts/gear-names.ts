@@ -1,5 +1,5 @@
 import { MAX_LABEL, type Gear, type SetChoice, type WeaponChoice } from '../src/shared/schema'
-import { squash } from './names'
+import { squash } from '../src/shared/names'
 
 /** Singkatan dan salah ketik yang ada di panduan KQM. */
 const WEAPON_ALIASES: Record<string, string> = {
