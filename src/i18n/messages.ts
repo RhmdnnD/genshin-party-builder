@@ -14,7 +14,7 @@ const id = {
     save: 'Simpan',
     star: 'andalan',
     landscape: 'Putar HP-mu ke samping',
-    landscapeWhy: 'Buku Panduan Petualang ini lebih bagus dalam posisi landscape.',
+    landscapeWhy: 'Tampilan landscape lebih bagus.',
   },
   tabs: {
     sa: 'Spiral Abyss', so: 'Stygian Onslaught', it: 'Imaginarium Theater', exploration: 'Exploration',
@@ -195,7 +195,7 @@ const en: Messages = {
     save: 'Save',
     star: 'favorite',
     landscape: 'Turn your phone sideways',
-    landscapeWhy: 'This Adventurer Handbook looks better in landscape.',
+    landscapeWhy: 'It looks better in landscape.',
   },
   tabs: { ...id.tabs, roster: 'Characters', gacha: 'Wishes' },
   teams: {
