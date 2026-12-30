@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-30",
  "guides": [
   {
    "slug": "aino-quickguide",
@@ -8679,27 +8679,26 @@
    "url": "https://keqingmains.com/q/chasca-quickguide/",
    "ownerId": "chasca",
    "rotations": {
-    "version": "5.8",
-    "modified": "2026-04-01",
+    "version": "7.2",
+    "modified": "2026-12-29",
     "data": [
      {
-      "team": "Chasca — Bennett — Furina — Iansan",
-      "title": null,
+      "team": "Chasca — Iansan / Ororon / Fischl — Durin — Nicole",
+      "title": "Iansan",
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Bennett EQ (N1)",
-       "Iansan E N1 Q",
-       "Chasca combo",
-       "Bennett E"
+       "Nicole (Q)E",
+       "Durin EEQ",
+       "Iansan E (N1) Q",
+       "Chasca combo"
       ],
       "actors": [
        [
-        "furina"
+        "nicole"
        ],
        [
-        "bennett"
+        "durin"
        ],
        [
         "iansan"
@@ -8710,23 +8709,22 @@
       ]
      },
      {
-      "team": "Chasca — Bennett — Furina — Ororon",
-      "title": null,
+      "team": "Chasca — Iansan / Ororon / Fischl — Durin — Nicole",
+      "title": "Ororon",
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Bennett Q E",
-       "Ororon Q E",
-       "Chasca combo",
-       "Bennett E"
+       "Nicole (Q)E",
+       "Durin EEQ",
+       "Ororon EQ",
+       "Chasca combo"
       ],
       "actors": [
        [
-        "furina"
+        "nicole"
        ],
        [
-        "bennett"
+        "durin"
        ],
        [
         "ororon"
@@ -8737,50 +8735,49 @@
       ]
      },
      {
-      "team": "Chasca — Bennett — Furina — Fischl",
-      "title": null,
+      "team": "Chasca — Iansan / Ororon / Fischl — Durin — Nicole",
+      "title": "Fischl",
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Bennett EQ",
-       "Fischl N2 E/Q",
-       "Chasca combo",
-       "Bennett E"
+       "Nicole E(Q)",
+       "Fischl E/Q",
+       "Durin EEQ",
+       "Chasca combo"
       ],
       "actors": [
        [
-        "furina"
-       ],
-       [
-        "bennett"
+        "nicole"
        ],
        [
         "fischl"
        ],
        [
+        "durin"
+       ],
+       [
         "chasca"
        ]
       ]
      },
      {
-      "team": "Chasca — Bennett — Furina — Mavuika / Xiangling / Pyro Traveler",
-      "title": "Mavuika",
+      "team": "Chasca — Iansan — Chevreuse — Bennett",
+      "title": null,
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Mavuika E",
+       "Chevreuse hE",
+       "Iansan E (N1)Q",
        "Bennett EQ",
-       "Mavuika Q",
-       "Chasca combo"
+       "Chasca combo",
+       "Bennett E"
       ],
       "actors": [
        [
-        "furina"
+        "chevreuse"
        ],
        [
-        "mavuika"
+        "iansan"
        ],
        [
         "bennett"
@@ -8791,8 +8788,87 @@
       ]
      },
      {
-      "team": "Chasca — Bennett — Furina — Mavuika / Xiangling / Pyro Traveler",
-      "title": "Mavuika — With Vaporized Burst",
+      "team": "Chasca — Mona / Citlali — Nicole — Durin",
+      "title": "Citlali",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Nicole (Q)E",
+       "Durin EN1Q",
+       "Citlali EQ",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "nicole"
+       ],
+       [
+        "durin"
+       ],
+       [
+        "citlali"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Mona / Citlali — Nicole — Durin",
+      "title": "Mona",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Nicole (Q)E",
+       "Durin EN1Q",
+       "Mona Q N1 E N4",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "nicole"
+       ],
+       [
+        "durin"
+       ],
+       [
+        "mona"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Mona — Nicole — Vodyanitsa",
+      "title": null,
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Mona EQ N1",
+       "Nicole E",
+       "Mona N3",
+       "Vodyanitsa E",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "mona"
+       ],
+       [
+        "nicole"
+       ],
+       [
+        "vodyanitsa"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Furina / Citlali — Bennett — Mavuika",
+      "title": "Furina",
       "phase": null,
       "kind": "main",
       "steps": [
@@ -8818,203 +8894,14 @@
       ]
      },
      {
-      "team": "Chasca — Bennett — Furina — Mavuika / Xiangling / Pyro Traveler",
-      "title": "Xiangling",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Furina ED Q",
-       "Bennett Q E",
-       "Xiangling Q E",
-       "Chasca combo",
-       "Bennett E",
-       "Xiangling N2"
-      ],
-      "actors": [
-       [
-        "furina"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "xiangling"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Furina — Mavuika / Xiangling / Pyro Traveler",
-      "title": "Pyro Traveler",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Furina ED Q",
-       "Pyro Traveler E Q",
-       "Bennett EQ",
-       "Chasca combo",
-       "Bennett E"
-      ],
-      "actors": [
-       [
-        "furina"
-       ],
-       [
-        "traveler-pyro"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Furina — Xilonen / Kazuha",
-      "title": "Xilonen",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Xilonen E N2 Q",
-       "Furina ED Q",
-       "Bennett EQ (N1)",
-       "Xilonen (N1) E N2",
-       "Chasca E combo"
-      ],
-      "actors": [
-       [
-        "xilonen"
-       ],
-       [
-        "furina"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Furina — Xilonen / Kazuha",
-      "title": "Kazuha",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Furina ED Q",
-       "Kazuha Q",
-       "Bennett EQ (N1)",
-       "Kazuha (N1)tEP",
-       "Chasca E combo",
-       "Kazuha tEP"
-      ],
-      "actors": [
-       [
-        "furina"
-       ],
-       [
-        "kaedehara-kazuha"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Mona — Pyro Traveler",
-      "title": null,
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Pyro Traveler E Q",
-       "Bennett EQ",
-       "Mona EQ",
-       "Chasca E combo"
-      ],
-      "actors": [
-       [
-        "traveler-pyro"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "mona"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Rosaria / Escoffier — Pyro Traveler",
-      "title": "Rosaria",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Rosaria E",
-       "Pyro Traveler tE Q",
-       "Bennett EQ",
-       "Rosaria Q E",
-       "Chasca combo"
-      ],
-      "actors": [
-       [
-        "rosaria"
-       ],
-       [
-        "traveler-pyro"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Rosaria / Escoffier — Pyro Traveler",
-      "title": "Escoffier",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Escoffier E(Q)",
-       "Pyro Traveler tE Q",
-       "Bennett EQ",
-       "Chasca combo"
-      ],
-      "actors": [
-       [
-        "escoffier"
-       ],
-       [
-        "traveler-pyro"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Citlali — Mavuika / Xiangling",
-      "title": "Mavuika",
+      "team": "Chasca — Furina / Citlali — Bennett — Mavuika",
+      "title": "Citlali",
       "phase": null,
       "kind": "main",
       "steps": [
        "Mavuika E",
        "Bennett EQ",
-       "Citlali EQ (N1)",
+       "Citlali EQ N1",
        "Mavuika Q",
        "Chasca combo"
       ],
@@ -9034,108 +8921,26 @@
       ]
      },
      {
-      "team": "Chasca — Bennett — Citlali — Mavuika / Xiangling",
-      "title": "Xiangling",
+      "team": "Chasca — Iansan — Furina — Bennett",
+      "title": null,
       "phase": null,
       "kind": "main",
       "steps": [
-       "Bennett E",
-       "Xiangling E",
-       "Citlali EQ",
-       "Bennett Q E",
-       "Xiangling Q",
-       "Chasca E combo"
-      ],
-      "actors": [
-       [
-        "bennett"
-       ],
-       [
-        "xiangling"
-       ],
-       [
-        "citlali"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Citlali — Rosaria / Escoffier / Shenhe",
-      "title": "Rosaria",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Rosaria EQ",
-       "Bennett EQ",
-       "Citlali EQ",
+       "Furina ED Q N1",
+       "Bennett Q N1",
+       "Iansan E N1 Q N1",
        "Chasca combo",
        "Bennett E"
       ],
       "actors": [
        [
-        "rosaria"
+        "furina"
        ],
        [
         "bennett"
        ],
        [
-        "citlali"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Citlali — Rosaria / Escoffier / Shenhe",
-      "title": "Escoffier",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Escoffier E(Q)",
-       "Bennett EQ",
-       "Citlali EQ",
-       "Chasca combo",
-       "Bennett E"
-      ],
-      "actors": [
-       [
-        "escoffier"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "citlali"
-       ],
-       [
-        "chasca"
-       ]
-      ]
-     },
-     {
-      "team": "Chasca — Bennett — Citlali — Rosaria / Escoffier / Shenhe",
-      "title": "Shenhe",
-      "phase": null,
-      "kind": "main",
-      "steps": [
-       "Shenhe hE(Q)",
-       "Bennett EQ",
-       "Citlali EQ",
-       "Chasca combo",
-       "Bennett E"
-      ],
-      "actors": [
-       [
-        "shenhe"
-       ],
-       [
-        "bennett"
-       ],
-       [
-        "citlali"
+        "iansan"
        ],
        [
         "chasca"
@@ -9197,25 +9002,25 @@
       ]
      },
      {
-      "team": "Chasca — Escoffier — Furina — Citlali / Shenhe",
-      "title": "Citlali",
+      "team": "Chasca — Odette — Yae Miko — Iansan / Escoffier",
+      "title": "Escoffier",
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Citlali E",
-       "Escoffier EQ",
+       "Yae Miko EEE",
+       "Escoffier E",
+       "Odette QE/EE",
        "Chasca combo"
       ],
       "actors": [
        [
-        "furina"
-       ],
-       [
-        "citlali"
+        "yae-miko"
        ],
        [
         "escoffier"
+       ],
+       [
+        "odette"
        ],
        [
         "chasca"
@@ -9223,25 +9028,232 @@
       ]
      },
      {
-      "team": "Chasca — Escoffier — Furina — Citlali / Shenhe",
-      "title": "Shenhe",
+      "team": "Chasca — Odette — Yae Miko — Iansan / Escoffier",
+      "title": "Iansan",
       "phase": null,
       "kind": "main",
       "steps": [
-       "Furina ED Q",
-       "Escoffier EQ",
-       "Shenhe hE(Q)",
+       "Yae Miko EEE",
+       "Iansan E N1 Q",
+       "Odette QE/EE",
+       "Chasca combo",
+       "(Yae Miko Q)"
+      ],
+      "actors": [
+       [
+        "yae-miko"
+       ],
+       [
+        "iansan"
+       ],
+       [
+        "odette"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Odette — Iansan — Nicole",
+      "title": null,
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Nicole (Q)E",
+       "Iansan E N1 Q",
+       "Odette QE/EE",
        "Chasca combo"
       ],
       "actors": [
        [
-        "furina"
+        "nicole"
        ],
        [
-        "escoffier"
+        "iansan"
        ],
        [
-        "shenhe"
+        "odette"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Odette — Iansan — Cryo Traveler",
+      "title": "Rosaria",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Traveler E (N1C)Q",
+       "Iansan E N1 Q",
+       "Odette QE/EE",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "traveler-cryo"
+       ],
+       [
+        "iansan"
+       ],
+       [
+        "odette"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Ineffa — Columbina — Nicole / Iansan / Ororon",
+      "title": "Nicole",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Ineffa E(Q)",
+       "Columbina E(Q)",
+       "Nicole E(Q)",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "ineffa"
+       ],
+       [
+        "columbina"
+       ],
+       [
+        "nicole"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Ineffa — Columbina — Nicole / Iansan / Ororon",
+      "title": "Ororon",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "IColumbina E(Q)",
+       "Ineffa E(Q)",
+       "Ororon EQN1",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "ineffa"
+       ],
+       [
+        "ororon"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Ineffa — Columbina — Nicole / Iansan / Ororon",
+      "title": "Iansan",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Ineffa E(Q)",
+       "Columbina E(Q)",
+       "Iansan E N1Q",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "ineffa"
+       ],
+       [
+        "columbina"
+       ],
+       [
+        "iansan"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Fischl — Columbina — Durin",
+      "title": "Sacrificial Bow Fischl",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Fischl E N1",
+       "Columbina E(Q)",
+       "Durin EEQ",
+       "Fischl Q",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "fischl"
+       ],
+       [
+        "columbina"
+       ],
+       [
+        "durin"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Fischl — Columbina — Durin",
+      "title": null,
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Columbina E(Q)",
+       "Fischl E/Q",
+       "Durin EEQ",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "columbina"
+       ],
+       [
+        "fischl"
+       ],
+       [
+        "durin"
+       ],
+       [
+        "chasca"
+       ]
+      ]
+     },
+     {
+      "team": "Chasca — Ineffa — Aino — Mavuika",
+      "title": "Rosaria",
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Ineffa E(Q)",
+       "Aino EQ",
+       "Mavuika EQ CD",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "ineffa"
+       ],
+       [
+        "aino"
+       ],
+       [
+        "mavuika"
        ],
        [
         "chasca"
@@ -9274,22 +9286,48 @@
         "chasca"
        ]
       ]
+     },
+     {
+      "team": "Chasca — Rosaria — Ororon — Bennett",
+      "title": null,
+      "phase": null,
+      "kind": "main",
+      "steps": [
+       "Ororon QE",
+       "Bennett EQ",
+       "Rosaria EQ",
+       "Chasca combo"
+      ],
+      "actors": [
+       [
+        "ororon"
+       ],
+       [
+        "bennett"
+       ],
+       [
+        "rosaria"
+       ],
+       [
+        "chasca"
+       ]
+      ]
      }
     ]
    },
    "builds": {
-    "version": "5.8",
-    "modified": "2026-04-01",
+    "version": "7.2",
+    "modified": "2026-12-29",
     "data": [
      {
       "label": null,
       "sands": "ATK%",
-      "goblet": "ATK% > DMG%",
+      "goblet": "ATK% ≥ DMG%",
       "circlet": "CRIT",
       "substats": [
        {
         "label": null,
-        "text": "CRIT > ATK% > EM > ER%"
+        "text": "CRIT > ATK% > EM (Melt/Vape)"
        }
       ],
       "sets": [
@@ -9303,15 +9341,15 @@
           ]
          },
          {
-          "label": "4pc Marechaussee Hunter",
+          "label": "4pc Viridescent Venerer",
           "ids": [
-           "marechaussee-hunter"
+           "viridescent-venerer"
           ]
          },
          {
-          "label": "4pc Shimenawa’s Reminiscence",
+          "label": "4pc Marechaussee Hunter",
           "ids": [
-           "shimenawa-s-reminiscence"
+           "marechaussee-hunter"
           ]
          }
         ]
@@ -9325,16 +9363,16 @@
           "id": "astral-vulture-s-crimson-plumage"
          },
          {
+          "id": "aqua-simulacra"
+         },
+         {
+          "id": "the-first-great-magic"
+         },
+         {
           "id": "flower-wreathed-feathers"
          },
          {
           "id": "amos-bow"
-         },
-         {
-          "id": "chain-breaker"
-         },
-         {
-          "id": "hamayumi"
          }
         ]
        }

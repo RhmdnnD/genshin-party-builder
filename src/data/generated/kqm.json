@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-30",
  "guides": [
   {
    "slug": "aino-quickguide",
@@ -10999,35 +10999,36 @@
    "slug": "chasca-quickguide",
    "url": "https://keqingmains.com/q/chasca-quickguide/",
    "ownerId": "chasca",
-   "version": "5.8",
-   "modified": "2026-04-01",
+   "version": "7.2",
+   "modified": "2026-12-29",
    "teammates": [
-    "bennett",
-    "furina",
+    "durin",
+    "nicole",
     "iansan",
-    "ineffa",
+    "bennett",
     "ororon",
     "fischl",
-    "kujou-sara",
-    "mona",
-    "yelan",
-    "barbara",
+    "alyosha",
+    "ineffa",
     "mavuika",
     "chevreuse",
     "traveler-pyro",
-    "xiangling",
-    "xilonen",
-    "kaedehara-kazuha",
     "citlali",
+    "vodyanitsa",
+    "mona",
+    "furina",
+    "yelan",
+    "odette",
+    "yae-miko",
+    "traveler-cryo",
     "escoffier",
-    "rosaria",
-    "shenhe",
-    "diona",
-    "layla"
+    "qiqi",
+    "columbina",
+    "aino"
    ],
    "teams": [
     {
-     "name": "Overvape",
+     "name": "Overload",
      "slots": [
       {
        "label": "Chasca",
@@ -11039,28 +11040,24 @@
        ]
       },
       {
-       "label": "Bennett / Pyro",
+       "label": "Pyro / Electro",
        "options": [
-        {
-         "type": "character",
-         "id": "bennett"
-        },
         {
          "type": "element",
          "element": "Pyro"
+        },
+        {
+         "type": "element",
+         "element": "Electro"
         }
        ]
       },
       {
-       "label": "Furina / Hydro",
+       "label": "Pyro",
        "options": [
         {
-         "type": "character",
-         "id": "furina"
-        },
-        {
          "type": "element",
-         "element": "Hydro"
+         "element": "Pyro"
         }
        ]
       },
@@ -11076,7 +11073,7 @@
      ]
     },
     {
-     "name": "Overvape",
+     "name": "Overload",
      "slots": [
       {
        "label": "Chasca",
@@ -11088,20 +11085,51 @@
        ]
       },
       {
-       "label": "Bennett",
+       "label": "Iansan / Ororon / Fischl",
        "options": [
         {
          "type": "character",
-         "id": "bennett"
+         "id": "iansan"
+        },
+        {
+         "type": "character",
+         "id": "ororon"
+        },
+        {
+         "type": "character",
+         "id": "fischl"
         }
        ]
       },
       {
-       "label": "Furina",
+       "label": "Durin",
        "options": [
         {
          "type": "character",
-         "id": "furina"
+         "id": "durin"
+        }
+       ]
+      },
+      {
+       "label": "Nicole",
+       "options": [
+        {
+         "type": "character",
+         "id": "nicole"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Overload",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
         }
        ]
       },
@@ -11113,18 +11141,13 @@
          "id": "iansan"
         }
        ]
-      }
-     ]
-    },
-    {
-     "name": "Overvape",
-     "slots": [
+      },
       {
-       "label": "Chasca",
+       "label": "Chevreuse",
        "options": [
         {
          "type": "character",
-         "id": "chasca"
+         "id": "chevreuse"
         }
        ]
       },
@@ -11136,29 +11159,11 @@
          "id": "bennett"
         }
        ]
-      },
-      {
-       "label": "Furina",
-       "options": [
-        {
-         "type": "character",
-         "id": "furina"
-        }
-       ]
-      },
-      {
-       "label": "Ororon",
-       "options": [
-        {
-         "type": "character",
-         "id": "ororon"
-        }
-       ]
       }
      ]
     },
     {
-     "name": "Overvape",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11170,61 +11175,11 @@
        ]
       },
       {
-       "label": "Bennett",
+       "label": "Cryo / Hydro",
        "options": [
         {
-         "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Furina",
-       "options": [
-        {
-         "type": "character",
-         "id": "furina"
-        }
-       ]
-      },
-      {
-       "label": "Fischl",
-       "options": [
-        {
-         "type": "character",
-         "id": "fischl"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Vape",
-     "slots": [
-      {
-       "label": "Chasca",
-       "options": [
-        {
-         "type": "character",
-         "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Bennett",
-       "options": [
-        {
-         "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Furina / Hydro",
-       "options": [
-        {
-         "type": "character",
-         "id": "furina"
+         "type": "element",
+         "element": "Cryo"
         },
         {
          "type": "element",
@@ -11233,12 +11188,17 @@
        ]
       },
       {
-       "label": "Pyro / Flex",
+       "label": "Pyro",
        "options": [
         {
          "type": "element",
          "element": "Pyro"
-        },
+        }
+       ]
+      },
+      {
+       "label": "Flex",
+       "options": [
         {
          "type": "flex"
         }
@@ -11247,7 +11207,7 @@
      ]
     },
     {
-     "name": "Vape",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11259,44 +11219,40 @@
        ]
       },
       {
-       "label": "Bennett",
+       "label": "Mona / Citlali",
        "options": [
         {
          "type": "character",
-         "id": "bennett"
+         "id": "mona"
+        },
+        {
+         "type": "character",
+         "id": "citlali"
         }
        ]
       },
       {
-       "label": "Furina",
+       "label": "Nicole",
        "options": [
         {
          "type": "character",
-         "id": "furina"
+         "id": "nicole"
         }
        ]
       },
       {
-       "label": "Mavuika / Xiangling / Pyro Traveler",
+       "label": "Durin",
        "options": [
         {
          "type": "character",
-         "id": "mavuika"
-        },
-        {
-         "type": "character",
-         "id": "xiangling"
-        },
-        {
-         "type": "character",
-         "id": "traveler-pyro"
+         "id": "durin"
         }
        ]
       }
      ]
     },
     {
-     "name": "Vape",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11304,60 +11260,6 @@
         {
          "type": "character",
          "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Bennett",
-       "options": [
-        {
-         "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Furina",
-       "options": [
-        {
-         "type": "character",
-         "id": "furina"
-        }
-       ]
-      },
-      {
-       "label": "Xilonen / Kazuha",
-       "options": [
-        {
-         "type": "character",
-         "id": "xilonen"
-        },
-        {
-         "type": "character",
-         "id": "kaedehara-kazuha"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Vape",
-     "slots": [
-      {
-       "label": "Chasca",
-       "options": [
-        {
-         "type": "character",
-         "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Bennett",
-       "options": [
-        {
-         "type": "character",
-         "id": "bennett"
         }
        ]
       },
@@ -11371,18 +11273,27 @@
        ]
       },
       {
-       "label": "Pyro Traveler",
+       "label": "Nicole",
        "options": [
         {
          "type": "character",
-         "id": "traveler-pyro"
+         "id": "nicole"
+        }
+       ]
+      },
+      {
+       "label": "Vodyanitsa",
+       "options": [
+        {
+         "type": "character",
+         "id": "vodyanitsa"
         }
        ]
       }
      ]
     },
     {
-     "name": "Melt",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11394,110 +11305,12 @@
        ]
       },
       {
-       "label": "Bennett",
+       "label": "Furina / Citlali",
        "options": [
         {
          "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Cryo",
-       "options": [
-        {
-         "type": "element",
-         "element": "Cryo"
-        }
-       ]
-      },
-      {
-       "label": "Pyro / Cryo / Flex",
-       "options": [
-        {
-         "type": "element",
-         "element": "Pyro"
+         "id": "furina"
         },
-        {
-         "type": "element",
-         "element": "Cryo"
-        },
-        {
-         "type": "flex"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Melt",
-     "slots": [
-      {
-       "label": "Chasca",
-       "options": [
-        {
-         "type": "character",
-         "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Bennett",
-       "options": [
-        {
-         "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Rosaria / Escoffier",
-       "options": [
-        {
-         "type": "character",
-         "id": "rosaria"
-        },
-        {
-         "type": "character",
-         "id": "escoffier"
-        }
-       ]
-      },
-      {
-       "label": "Pyro Traveler",
-       "options": [
-        {
-         "type": "character",
-         "id": "traveler-pyro"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Melt",
-     "slots": [
-      {
-       "label": "Chasca",
-       "options": [
-        {
-         "type": "character",
-         "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Bennett",
-       "options": [
-        {
-         "type": "character",
-         "id": "bennett"
-        }
-       ]
-      },
-      {
-       "label": "Citlali",
-       "options": [
         {
          "type": "character",
          "id": "citlali"
@@ -11505,22 +11318,27 @@
        ]
       },
       {
-       "label": "Mavuika / Xiangling",
+       "label": "Bennett",
+       "options": [
+        {
+         "type": "character",
+         "id": "bennett"
+        }
+       ]
+      },
+      {
+       "label": "Mavuika",
        "options": [
         {
          "type": "character",
          "id": "mavuika"
-        },
-        {
-         "type": "character",
-         "id": "xiangling"
         }
        ]
       }
      ]
     },
     {
-     "name": "Melt",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11528,6 +11346,24 @@
         {
          "type": "character",
          "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Iansan",
+       "options": [
+        {
+         "type": "character",
+         "id": "iansan"
+        }
+       ]
+      },
+      {
+       "label": "Furina",
+       "options": [
+        {
+         "type": "character",
+         "id": "furina"
         }
        ]
       },
@@ -11539,81 +11375,11 @@
          "id": "bennett"
         }
        ]
-      },
-      {
-       "label": "Citlali",
-       "options": [
-        {
-         "type": "character",
-         "id": "citlali"
-        }
-       ]
-      },
-      {
-       "label": "Rosaria / Escoffier / Shenhe",
-       "options": [
-        {
-         "type": "character",
-         "id": "rosaria"
-        },
-        {
-         "type": "character",
-         "id": "escoffier"
-        },
-        {
-         "type": "character",
-         "id": "shenhe"
-        }
-       ]
       }
      ]
     },
     {
-     "name": "Freeze and Vapemelt",
-     "slots": [
-      {
-       "label": "Chasca",
-       "options": [
-        {
-         "type": "character",
-         "id": "chasca"
-        }
-       ]
-      },
-      {
-       "label": "Cryo",
-       "options": [
-        {
-         "type": "element",
-         "element": "Cryo"
-        }
-       ]
-      },
-      {
-       "label": "Hydro",
-       "options": [
-        {
-         "type": "element",
-         "element": "Hydro"
-        }
-       ]
-      },
-      {
-       "label": "Pyro / Flex",
-       "options": [
-        {
-         "type": "element",
-         "element": "Pyro"
-        },
-        {
-         "type": "flex"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "Freeze and Vapemelt",
+     "name": "Vape / Melt",
      "slots": [
       {
        "label": "Chasca",
@@ -11658,7 +11424,7 @@
      ]
     },
     {
-     "name": "Freeze and Vapemelt",
+     "name": "Stellar-Conduct / Lunar-Charged",
      "slots": [
       {
        "label": "Chasca",
@@ -11670,40 +11436,297 @@
        ]
       },
       {
-       "label": "Escoffier",
+       "label": "Electro",
        "options": [
         {
-         "type": "character",
-         "id": "escoffier"
+         "type": "element",
+         "element": "Electro"
         }
        ]
       },
       {
-       "label": "Furina",
+       "label": "Hydro / Cryo",
        "options": [
         {
-         "type": "character",
-         "id": "furina"
-        }
-       ]
-      },
-      {
-       "label": "Citlali / Shenhe",
-       "options": [
-        {
-         "type": "character",
-         "id": "citlali"
+         "type": "element",
+         "element": "Hydro"
         },
         {
-         "type": "character",
-         "id": "shenhe"
+         "type": "element",
+         "element": "Cryo"
+        }
+       ]
+      },
+      {
+       "label": "Flex",
+       "options": [
+        {
+         "type": "flex"
         }
        ]
       }
      ]
     },
     {
-     "name": "Freeze and Vapemelt",
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Odette",
+       "options": [
+        {
+         "type": "character",
+         "id": "odette"
+        }
+       ]
+      },
+      {
+       "label": "Yae Miko",
+       "options": [
+        {
+         "type": "character",
+         "id": "yae-miko"
+        }
+       ]
+      },
+      {
+       "label": "Iansan / Escoffier",
+       "options": [
+        {
+         "type": "character",
+         "id": "iansan"
+        },
+        {
+         "type": "character",
+         "id": "escoffier"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Odette",
+       "options": [
+        {
+         "type": "character",
+         "id": "odette"
+        }
+       ]
+      },
+      {
+       "label": "Iansan",
+       "options": [
+        {
+         "type": "character",
+         "id": "iansan"
+        }
+       ]
+      },
+      {
+       "label": "Nicole",
+       "options": [
+        {
+         "type": "character",
+         "id": "nicole"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Odette",
+       "options": [
+        {
+         "type": "character",
+         "id": "odette"
+        }
+       ]
+      },
+      {
+       "label": "Iansan",
+       "options": [
+        {
+         "type": "character",
+         "id": "iansan"
+        }
+       ]
+      },
+      {
+       "label": "Cryo Traveler",
+       "options": [
+        {
+         "type": "character",
+         "id": "traveler-cryo"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Ineffa",
+       "options": [
+        {
+         "type": "character",
+         "id": "ineffa"
+        }
+       ]
+      },
+      {
+       "label": "Columbina",
+       "options": [
+        {
+         "type": "character",
+         "id": "columbina"
+        }
+       ]
+      },
+      {
+       "label": "Nicole / Iansan / Ororon",
+       "options": [
+        {
+         "type": "character",
+         "id": "nicole"
+        },
+        {
+         "type": "character",
+         "id": "iansan"
+        },
+        {
+         "type": "character",
+         "id": "ororon"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Fischl",
+       "options": [
+        {
+         "type": "character",
+         "id": "fischl"
+        }
+       ]
+      },
+      {
+       "label": "Columbina",
+       "options": [
+        {
+         "type": "character",
+         "id": "columbina"
+        }
+       ]
+      },
+      {
+       "label": "Durin",
+       "options": [
+        {
+         "type": "character",
+         "id": "durin"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Stellar-Conduct / Lunar-Charged",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Ineffa",
+       "options": [
+        {
+         "type": "character",
+         "id": "ineffa"
+        }
+       ]
+      },
+      {
+       "label": "Aino",
+       "options": [
+        {
+         "type": "character",
+         "id": "aino"
+        }
+       ]
+      },
+      {
+       "label": "Mavuika",
+       "options": [
+        {
+         "type": "character",
+         "id": "mavuika"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Accessible Teams",
      "slots": [
       {
        "label": "Chasca",
@@ -11729,6 +11752,47 @@
         {
          "type": "character",
          "id": "barbara"
+        }
+       ]
+      },
+      {
+       "label": "Bennett",
+       "options": [
+        {
+         "type": "character",
+         "id": "bennett"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Accessible Teams",
+     "slots": [
+      {
+       "label": "Chasca",
+       "options": [
+        {
+         "type": "character",
+         "id": "chasca"
+        }
+       ]
+      },
+      {
+       "label": "Rosaria",
+       "options": [
+        {
+         "type": "character",
+         "id": "rosaria"
+        }
+       ]
+      },
+      {
+       "label": "Ororon",
+       "options": [
+        {
+         "type": "character",
+         "id": "ororon"
         }
        ]
       },

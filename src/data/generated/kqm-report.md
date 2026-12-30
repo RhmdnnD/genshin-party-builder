@@ -28,3 +28,4 @@
 - ganyu-quickguide: build-unknown: Flower-Wreathed Feather
 - arlecchino-quickguide: build-unknown: 5★ Lumidouce Elegy Symphonist of Scent
 - columbina-quickguide: build-unknown: 5★ Surf’s Up, Tome of Eternal Flow
+- chasca-quickguide: target ER tidak terbaca lagi, memakai versi 5.8
